@@ -1,0 +1,2122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0;font:14px/1.4 -apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Pines Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a field manual. Sticky contents rail on the left, one reading column on the right; each section is a hash-routed view. */
+:root{
+  --paper:#F4F6F3; --panel:#FFFFFF; --ink:#17211C; --muted:#56625B; --line:#D9E0DA;
+  --pine:#2A6649; --pine-ink:#1F4D37; --pine-soft:#E2EEE6;
+  --resin:#8A5A06; --resin-soft:#FAF0DA; --alert:#A13A28; --alert-soft:#F9E5E0;
+  --code-bg:#ECF1ED; --code-ink:#1C2A22;
+  --sky:#2B5F8A; --sky-soft:#E2ECF5; --plum:#6E4A86; --plum-soft:#EFE6F4;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1411; --panel:#141C17; --ink:#E3EBE5; --muted:#9BA9A1; --line:#26332B;
+  --pine:#73C79C; --pine-ink:#9ADBB8; --pine-soft:#173327;
+  --resin:#E2B457; --resin-soft:#2B2414; --alert:#F08D7A; --alert-soft:#3A1E18;
+  --code-bg:#101914; --code-ink:#D5E3DA;
+  --sky:#86B8E0; --sky-soft:#15263A; --plum:#C6A3DD; --plum-soft:#2A1F33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1411; --panel:#141C17; --ink:#E3EBE5; --muted:#9BA9A1; --line:#26332B;
+  --pine:#73C79C; --pine-ink:#9ADBB8; --pine-soft:#173327;
+  --resin:#E2B457; --resin-soft:#2B2414; --alert:#F08D7A; --alert-soft:#3A1E18;
+  --code-bg:#101914; --code-ink:#D5E3DA;
+  --sky:#86B8E0; --sky-soft:#15263A; --plum:#C6A3DD; --plum-soft:#2A1F33; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pine-ink);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-radius:3px}
+
+.masthead{border-bottom:1px solid var(--line);background:var(--panel);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+.masthead-in{max-width:1180px;margin:0 auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--pine)}
+.masthead small{color:var(--muted);font-size:14px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:15px}
+nav.rail details{border:none}
+nav.rail summary{display:none}
+.rail h4{font-family:var(--f-body);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px;font-weight:700}
+.rail h4:first-of-type{margin-top:0}
+.rail ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.rail a{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+.rail a:hover{background:var(--pine-soft)}
+.rail a[aria-current="page"]{background:var(--pine-soft);color:var(--pine-ink);font-weight:600}
+.rail a .t{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono)}
+
+main{min-width:0;max-width:780px}
+.view h1{font-family:var(--f-display);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.view h2{font-family:var(--f-display);font-weight:600;font-size:25px;line-height:1.2;margin:44px 0 10px;text-wrap:balance}
+.view h3{font-size:18px;font-weight:700;margin:28px 0 6px}
+.view p,.view li{max-width:68ch}
+.kicker{font-family:var(--f-mono);font-size:13px;color:var(--pine);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:14px 0 4px;font-family:var(--f-mono)}
+.step-h{display:flex;align-items:baseline;gap:12px}
+.step-h .min{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-weight:400;white-space:nowrap}
+
+code{font-family:var(--f-mono);font-size:.86em;background:var(--code-bg);color:var(--code-ink);padding:.1em .35em;border-radius:4px}
+.codewrap{position:relative;margin:12px 0 16px}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:var(--f-mono);font-size:14px;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+pre .c{color:var(--muted)}
+pre .p{color:var(--pine);user-select:none}
+.copy{position:absolute;top:8px;right:8px;font-family:var(--f-body);font-size:12px;font-weight:600;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:2px 9px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+
+.note,.warn,.todo{border-radius:8px;padding:12px 16px;margin:16px 0;font-size:16px}
+.note{background:var(--pine-soft)}
+.warn{background:var(--resin-soft)}
+.todo{background:transparent;border:1px dashed var(--resin)}
+.note>b:first-child,.warn>b:first-child,.todo>b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.note>b:first-child{color:var(--pine-ink)} .warn>b:first-child,.todo>b:first-child{color:var(--resin)}
+.note p,.warn p,.todo p{margin:4px 0}
+
+.tbl{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--paper)}
+tr:last-child td{border-bottom:none}
+td code{white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--pine)}
+.card b{display:block;font-size:16px;margin-bottom:2px}
+.card span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.card .t{font-family:var(--f-mono);font-size:12px;color:var(--pine);margin-top:8px}
+
+.path{display:flex;flex-direction:column;gap:0;margin:18px 0;border-left:2px solid var(--line);padding-left:18px}
+.path a{color:var(--ink);text-decoration:none;padding:6px 0;display:flex;gap:10px;align-items:baseline}
+.path a:hover b{text-decoration:underline}
+.path .t{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* cluster diagram */
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;overflow-x:auto}
+.dg{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;min-width:520px;font-size:14px}
+.dg .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper)}
+.dg .box b{display:block;font-size:14px}
+.dg .box span{color:var(--muted);font-size:13px}
+.dg .you{border-style:dashed}
+.dg .nodes{display:flex;flex-wrap:wrap;gap:4px}
+.dg .n{font-family:var(--f-mono);font-size:11px;border:1px solid var(--pine);color:var(--pine-ink);border-radius:4px;padding:2px 5px;background:var(--pine-soft)}
+.dg .n.g{border-color:var(--resin);color:var(--resin);background:var(--resin-soft)}
+.dg .arrow{font-family:var(--f-mono);color:var(--muted);font-size:13px}
+
+/* what is slurm: describe -> queue -> node, with cores coloured by owner */
+.slurm{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;display:flex;flex-direction:column;gap:16px}
+.slurm-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.slurm-step{display:flex;flex-direction:column;gap:8px;min-width:0}
+.slurm-step h4{margin:0;font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pine-ink)}
+.slurm-step p{margin:0;font-size:13px;color:var(--muted)}
+.jobc{border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:6px;padding:5px 9px;font-size:13px;line-height:1.3;background:var(--panel)}
+.jobc code{font-weight:600;font-size:12px;background:none;padding:0}.jobc span{display:block;color:var(--muted);font-size:12px}
+.jobc.you{--c:var(--pine);border-color:var(--pine);background:var(--pine-soft)}
+.slurm-q{display:flex;flex-direction:column;gap:6px}
+.slurm-node{border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px}
+.slurm-node b{font-family:var(--f-mono);font-weight:600}
+.cores{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin-top:5px}
+.cores i{height:8px;border-radius:2px;background:var(--line)}
+.cores i.o{background:var(--muted);opacity:.45}.cores i.y{background:var(--pine)}
+.slurm-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);list-style:none;margin:0;padding:0}
+.slurm-key li{display:flex;align-items:center;gap:5px}
+.slurm-key i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.slurm-like{background:var(--sky-soft);border-radius:8px;padding:10px 14px;font-size:14px;margin:0;max-width:none}
+.slurm-like b{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-right:8px}
+
+/* anatomy of an sbatch command: numbered, colour-grouped chips keyed to cards below */
+.anat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;display:flex;flex-direction:column;gap:16px}
+.anat h3{margin:0;font-size:17px}
+.g-run{--c:var(--muted);--c-soft:var(--paper)}
+.g-name{--c:var(--plum);--c-soft:var(--plum-soft)}
+.g-where{--c:var(--sky);--c-soft:var(--sky-soft)}
+.g-needs{--c:var(--pine);--c-soft:var(--pine-soft)}
+.g-out{--c:var(--resin);--c-soft:var(--resin-soft)}
+.anat-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);list-style:none;margin:0;padding:0}
+.anat-legend li{display:flex;align-items:center;gap:6px}
+.anat-legend li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c-soft);border:1.5px solid var(--c)}
+.anat-cmd{display:flex;flex-wrap:wrap;gap:12px 6px;align-items:flex-end;background:var(--code-bg);border-radius:8px;padding:16px 14px 14px}
+.seg{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.seg code{display:block;font-size:14px;background:var(--c-soft);border:1.5px solid var(--c);color:var(--ink);padding:4px 8px;border-radius:5px;white-space:nowrap}
+.anat .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--panel);font:700 11px/1 var(--f-body);flex:none}
+.anat-sub{font-size:14px;color:var(--muted);margin:0}
+.anat-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.key{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:10px 12px;background:var(--paper);min-width:0;font-size:15px;line-height:1.45}
+.key .kh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.key .kh code{font-weight:600}
+.key .short{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.key p{margin:0}
+.key .dflt{margin-top:6px;font-size:13px;color:var(--muted)}
+
+/* checklist + quiz */
+.check{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px;accent-color:var(--pine);width:17px;height:17px;flex:none}
+.progress{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.quiz{display:flex;flex-direction:column;gap:18px;margin:14px 0}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.q p{margin:0 0 8px;font-weight:600}
+.q .opts{display:flex;flex-direction:column;gap:6px}
+.q button{font:inherit;font-size:15px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer}
+.q button:hover{border-color:var(--pine)}
+.q button.right{border-color:var(--pine);background:var(--pine-soft)}
+.q button.wrong{border-color:var(--alert);background:var(--alert-soft)}
+.q .why{font-size:15px;color:var(--muted);margin-top:8px}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.pager a{text-decoration:none}
+.pager a span{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pager .next{text-align:right;margin-left:auto}
+.foot{margin-top:28px;font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:16px 64px}
+  nav.rail{position:static;max-height:none}
+  nav.rail summary{display:block;cursor:pointer;font-weight:700;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  nav.rail details[open] summary{margin-bottom:10px}
+  .view h1{font-size:32px}
+}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+.ex{border-left:4px solid var(--sky);background:var(--sky-soft);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:16px}
+.ex>b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:2px}
+.ex p{margin:4px 0}.ex .codewrap{margin:10px 0}
+code,pre{font-variant-ligatures:none}
+</style>
+
+<header class="masthead"><div class="masthead-in">
+  <a class="brand" href="#start">Pines <span>Field Guide</span></a>
+  <small>Training and reference for the SBP compute cluster · facts checked on the cluster 16 Nov 2026</small>
+</div></header>
+
+<div class="shell">
+<nav class="rail" aria-label="Contents"><details id="navdetails" open><summary>Contents</summary>
+  <h4>Start here</h4>
+  <ul><li><a href="#start">Welcome and training path</a></li></ul>
+  <h4>Basic training</h4>
+  <ul>
+    <li><a href="#command-line">Command-line basics <span class="t">20 min</span></a></li>
+    <li><a href="#getting-started">Module 1 · Getting Started <span class="t">60 min</span></a></li>
+    <li><a href="#first-session">Module 2 · First session on Pines <span class="t">60 min</span></a></li>
+  </ul>
+  <h4>Advanced modules</h4>
+  <ul>
+    <li><a href="#connecting">Connecting and moving data <span class="t">25 min</span></a></li>
+    <li><a href="#storage">Storage and your files <span class="t">25 min</span></a></li>
+    <li><a href="#jobs">Submitting and monitoring jobs <span class="t">45 min</span></a></li>
+    <li><a href="#sizing">Sizing jobs and sharing <span class="t">20 min</span></a></li>
+    <li><a href="#tools">Available tools <span class="t">30 min</span></a></li>
+    <li><a href="#containers">Containers <span class="t">30 min</span></a></li>
+    <li><a href="#gpu">GPU computing <span class="t">20 min</span></a></li>
+    <li><a href="#workflows">Workflow managers <span class="t">30 min</span></a></li>
+  </ul>
+  <h4>Help</h4>
+  <ul><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#recipes">Recipes</a></li></ul>
+  <h4>Reference</h4>
+  <ul>
+    <li><a href="#resources">Compute resources</a></li>
+    <li><a href="#slurm">Slurm reference</a></li>
+    <li><a href="#software">Software catalog</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ul>
+</details></nav>
+
+<main id="main">
+
+<!-- ============================ START ============================ -->
+<section class="view" id="v-start" data-title="Welcome">
+<p class="kicker">Start here</p>
+<h1>Learn to work on Pines</h1>
+<p class="lede">Pines is the institute's shared Linux cluster: 12 CPU nodes, 6 GPU nodes and about 1.5 PB of storage, scheduled by Slurm. This guide teaches you to use it well and is the reference to come back to.</p>
+
+<h2>Your training path</h2>
+<p>Basic training has two modules. <b>Module 1, Getting Started</b>, comes before your Pines account is activated, so it needs no account and has nothing to type: it teaches how a shared cluster works, the five rules that keep it working for everyone, and the commands you will use. <b>Module 2, First session on Pines</b>, comes once your account is active: you log in and do it all yourself, at the keyboard. If you have never used a terminal, read Command-line basics alongside Module 1. Take the advanced modules when your work needs them; each one stands alone.</p>
+<div class="path">
+  <a href="#command-line"><span class="t">20 min</span><span><b>Command-line basics</b> · for anyone new to the terminal. Moving around, looking at and editing files, and where to learn more.</span></a>
+  <a href="#getting-started"><span class="t">60 min</span><span><b>Module 1 · Getting Started</b> · required before access, no account needed. How a shared cluster works, the five rules (keep heavy work off the login node, ask for only what you need, share the queue, look after data, protect your account) and the commands, with one example job explained from start to finish.</span></a>
+  <a href="#first-session"><span class="t">60 min</span><span><b>Module 2 · First session on Pines</b> · required once your account is active. Log in, run your first jobs, then do Module 1's example yourself: test one sample, write the batch job, run all 40 as an array, tidy up, and start Jupyter.</span></a>
+  <a href="#connecting"><span class="t">25 min</span><span><b>Connecting and moving data</b>. SSH keys, an SSH config, copying data in and out, keeping sessions alive.</span></a>
+  <a href="#storage"><span class="t">25 min</span><span><b>Storage and your files</b>. Which volume to use for what, checking usage, cleaning up.</span></a>
+  <a href="#jobs"><span class="t">45 min</span><span><b>Submitting and monitoring jobs</b>. Batch scripts in depth, partitions and priority, arrays, dependencies, reading the queue.</span></a>
+  <a href="#sizing"><span class="t">20 min</span><span><b>Sizing jobs and sharing</b>. What Slurm on Pines does and does not enforce, and how to be a good neighbour.</span></a>
+  <a href="#tools"><span class="t">30 min</span><span><b>Available tools</b>. Installed software, Python and R, conda, environment modules.</span></a>
+  <a href="#containers"><span class="t">30 min</span><span><b>Containers</b>. Running and building Apptainer images, the cache, file paths inside containers.</span></a>
+  <a href="#gpu"><span class="t">20 min</span><span><b>GPU computing</b>. Requesting GPUs correctly and staying on the ones you were given.</span></a>
+  <a href="#workflows"><span class="t">30 min</span><span><b>Workflow managers</b>. Running Nextflow pipelines on Pines.</span></a>
+</div>
+
+<h2>When you need an answer</h2>
+<div class="cards">
+  <a class="card" href="#recipes"><b>Recipes</b><span>Copy-ready job scripts for common tasks, rules of thumb for resources, and the example scripts on Pines.</span></a>
+  <a class="card" href="#troubleshooting"><b>Troubleshooting</b><span>Symptoms, causes and fixes, plus what to send IT.</span></a>
+  <a class="card" href="#resources"><b>Compute resources</b><span>Nodes, GPUs, partitions, storage volumes and scheduler settings.</span></a>
+  <a class="card" href="#slurm"><b>Slurm reference</b><span>Commands, directives, job states, script templates and tutorials.</span></a>
+  <a class="card" href="#software"><b>Software catalog</b><span>What is installed in <code>/opt/apps</code> and how to run it.</span></a>
+</div>
+
+<h2>Getting an account and help</h2>
+<p>Email <b>support@sbpdiscovery.org</b> to request a Pines account, report a problem or ask a question. The <a href="http://pineswiki.burnham.org/" target="_blank" rel="noopener">Pines wiki</a> and the live Grafana dashboards (links under <a href="#resources">Compute resources</a>) are reachable from the institute network or VPN.</p>
+<div class="note"><b>About this guide</b><p>Every number on these pages was checked on the cluster on 16 November 2026 with <code>sinfo</code>, <code>scontrol</code> and <code>df</code>. Where the guide and the wiki disagree, the guide follows the cluster; the differences are listed under <a href="#resources">Compute resources</a>. Boxes marked “To confirm with IT” are policy questions IT has not yet answered in writing.</p></div>
+<p class="foot">Pines Field Guide · draft 6 · December 2026</p>
+</section>
+
+<!-- ============================ COMMAND-LINE BASICS ============================ -->
+<section class="view" id="v-command-line" data-title="Command-line basics" hidden>
+<p class="kicker">Basic training · for anyone new to the terminal</p>
+<h1>Command-line basics</h1>
+<p class="lede">Pines has no desktop: you work by typing commands. This page covers the commands you need for the rest of this guide. If the command line is completely new to you, read it before Getting Started.</p>
+<div class="meta"><span>20 min</span><span>needs: nothing</span><span>then: Getting Started</span></div>
+
+<h2>Open a terminal</h2>
+<p>On macOS, open <b>Terminal</b> (in Applications → Utilities). On Windows, open <b>PowerShell</b> or <b>Windows Terminal</b>. On Linux, open your terminal app. Once your account is active, you log in to Pines with <code>ssh username@pines</code>; everything after that runs on Pines.</p>
+<p>You type a command after the <b>prompt</b> and press Enter. The prompt shows who you are, which machine and which folder: <code>username@pines:~$</code> means user <code>username</code> on <code>pines</code>, in your home folder (<code>~</code>). Commands are case-sensitive, and most stay silent when they succeed.</p>
+
+<h2>Where am I, and what is here?</h2>
+<div class="codewrap"><pre><code><span class="p">$ </span>pwd                       <span class="c"># print working directory: /home/username</span>
+<span class="p">$ </span>ls                        <span class="c"># list files</span>
+<span class="p">$ </span>ls -lh                    <span class="c"># long list: permissions, owner, size (human-readable), date</span>
+<span class="p">$ </span>ls -a                     <span class="c"># include hidden files, whose names start with a dot</span>
+<span class="p">$ </span>cd /data/labs/mylab       <span class="c"># go to a folder</span>
+<span class="p">$ </span>cd project                <span class="c"># go into a subfolder of where you are</span>
+<span class="p">$ </span>cd ..                     <span class="c"># up one level</span>
+<span class="p">$ </span>cd                        <span class="c"># back to your home folder</span></code></pre></div>
+<p>A path that starts with <code>/</code> is <b>absolute</b>: it works from anywhere. Any other path is <b>relative</b> to the folder you are in. <code>.</code> is the current folder, <code>..</code> the one above it and <code>~</code> your home folder. Avoid spaces in file names; use <code>-</code> or <code>_</code> instead.</p>
+
+<h2>Look at files</h2>
+<div class="codewrap"><pre><code><span class="p">$ </span>less notes.txt            <span class="c"># page through a file: Space for the next page, / to search, q to quit</span>
+<span class="p">$ </span>head -n 20 samples.txt    <span class="c"># the first 20 lines</span>
+<span class="p">$ </span>tail sort-1832200.out     <span class="c"># the last 10 lines, handy for job output</span>
+<span class="p">$ </span>wc -l samples.txt         <span class="c"># count lines</span>
+<span class="p">$ </span>zcat reads.fastq.gz | head -n 8    <span class="c"># peek inside a gzipped file without unpacking it</span></code></pre></div>
+
+<h2>Make, copy, move and delete</h2>
+<div class="codewrap"><pre><code><span class="p">$ </span>mkdir -p logs sorted      <span class="c"># make folders (-p: no error if they exist)</span>
+<span class="p">$ </span>cp sort.sh sort-v2.sh     <span class="c"># copy a file</span>
+<span class="p">$ </span>cp -r scripts backup      <span class="c"># copy a folder and everything in it</span>
+<span class="p">$ </span>mv sort-v2.sh old/        <span class="c"># move a file into a folder</span>
+<span class="p">$ </span>mv draft.txt final.txt    <span class="c"># rename</span>
+<span class="p">$ </span>rm test.bam               <span class="c"># delete a file</span>
+<span class="p">$ </span>rm -r old_run             <span class="c"># delete a folder and everything in it</span></code></pre></div>
+<div class="warn"><b>No trash, no undo</b><p><code>rm</code> deletes straight away, and so do <code>mv</code> and <code>cp</code> when they overwrite a file of the same name. Run <code>pwd</code> and <code>ls</code> before you delete, and be especially careful with <code>rm -r</code> and with <code>*</code> patterns.</p></div>
+
+<h2>Edit a file</h2>
+<p><code>nano sort.sh</code> opens a simple editor in the terminal. Type as usual and move with the arrow keys. Save with <b>Ctrl+O</b> then Enter, and quit with <b>Ctrl+X</b>. The shortcuts are listed along the bottom of the screen (<code>^</code> means Ctrl). If you prefer, edit on your own computer and copy the file to Pines, as described in <a href="#connecting">Connecting and moving data</a>.</p>
+
+<h2>Find things and check space</h2>
+<div class="codewrap"><pre><code><span class="p">$ </span>find . -name "*.bam"      <span class="c"># files ending in .bam, in this folder and below</span>
+<span class="p">$ </span>grep -n "ERROR" sort-1832200.out    <span class="c"># lines containing ERROR, with line numbers</span>
+<span class="p">$ </span>df -h /home /data /shares <span class="c"># how full each volume is</span>
+<span class="p">$ </span>du -sh sorted             <span class="c"># total size of a folder</span></code></pre></div>
+<p>On large folders, <code>find</code> and <code>du</code> can take a while and load the file servers. Run them on your own folders rather than on all of <code>/data</code>.</p>
+
+<h2>Combine commands</h2>
+<div class="codewrap"><pre><code><span class="p">$ </span>ls bams | wc -l                        <span class="c"># | (a pipe) sends one command's output to the next</span>
+<span class="p">$ </span>ls bams | sed 's/\.bam$//' &gt; samples.txt   <span class="c"># &gt; writes output to a file, replacing it</span>
+<span class="p">$ </span>echo "S41" &gt;&gt; samples.txt               <span class="c"># &gt;&gt; adds to the end of a file</span>
+<span class="p">$ </span>echo $USER $HOME                       <span class="c"># variables start with $</span></code></pre></div>
+
+<h2>Scripts</h2>
+<p>A script is a text file of commands that run one after another. Job scripts on Pines start with <code>#!/bin/bash</code>, and lines starting with <code>#</code> are comments, except <code>#SBATCH</code> lines, which Slurm reads. Run a script with <code>bash myscript.sh</code>, or hand it to Slurm with <code>sbatch myscript.sh</code>. <a href="#getting-started">Getting Started</a> builds one step by step, and <a href="#recipes">Recipes</a> has ready-made ones.</p>
+
+<h2>Shortcuts and help</h2>
+<div class="tbl"><table>
+<tr><th>Key or command</th><th>What it does</th></tr>
+<tr><td><b>Tab</b></td><td>Completes file, folder and command names; press twice to see the choices</td></tr>
+<tr><td><b>↑</b> and <b>↓</b></td><td>Step through earlier commands</td></tr>
+<tr><td><b>Ctrl+C</b></td><td>Stops the command that is running</td></tr>
+<tr><td><b>Ctrl+R</b></td><td>Searches your earlier commands as you type</td></tr>
+<tr><td><code>man ls</code> · <code>ls --help</code></td><td>The manual, or a short summary of options (<code>q</code> leaves <code>man</code>)</td></tr>
+<tr><td><code>history</code></td><td>Lists the commands you have run</td></tr>
+</table></div>
+
+<h2>Learn more</h2>
+<ul>
+  <li><a href="https://swcarpentry.github.io/shell-novice/" target="_blank" rel="noopener">The Unix Shell</a>, a free lesson from Software Carpentry for complete beginners, taking a few hours. The best place to start.</li>
+  <li><a href="https://carpentries-incubator.github.io/hpc-intro/" target="_blank" rel="noopener">HPC Carpentry: Introduction to High-Performance Computing</a>, the next step: clusters and schedulers.</li>
+  <li><a href="https://explainshell.com/" target="_blank" rel="noopener">explainshell.com</a> takes a command you don't understand and explains each part of it.</li>
+</ul>
+
+<h2>Check your work</h2>
+<p>Once your account is active, try these on Pines.</p>
+<ul class="check" data-store="cli">
+  <li><label><input type="checkbox" id="lc1"> I used <code>pwd</code>, <code>ls</code> and <code>cd</code> to find my lab's folder and come back home.</label></li>
+  <li><label><input type="checkbox" id="lc2"> I made a folder, created a file in it with <code>nano</code>, copied it, and read it with <code>less</code>.</label></li>
+  <li><label><input type="checkbox" id="lc3"> I used Tab completion and ↑ to save typing.</label></li>
+</ul>
+</section>
+
+<!-- ============================ GETTING STARTED ============================ -->
+<section class="view" id="v-getting-started" data-title="Getting Started" hidden>
+<p class="kicker">Module 1 · required before you get access</p>
+<h1>Getting Started</h1>
+<p class="lede">Pines is shared by more than 30 labs. Before your Pines account is activated, this module teaches how a shared cluster works, the five rules that keep it working for everyone, and the commands you will use: what to do, and above all what not to do.</p>
+<div class="meta"><span>8 parts</span><span>60 min</span><span>needs: nothing, no account yet</span><span>then: Module 2, First session on Pines</span></div>
+
+<div class="note"><b>How this module works</b><p>Watch the video or read the eight parts, answer the quick check at the end of each part, take the quiz at the end, and check the boxes for your five commitments. You do not need a Pines account, and there is nothing to type: this module is about understanding how the cluster works and what the commands do. Once your account is active, <a href="#first-session">Module 2, First session on Pines</a>, puts it all into practice.</p><p>Parts 1 and 2 cover the ideas and tools the rest builds on: how the cluster works, and the command line. Parts 3 to 8 are the rules.</p><p>One task runs through the whole module: sorting and indexing 40 BAM files with <code>samtools</code>. Look for the boxes marked <b>Our example</b>. You will see the commands for each step here, and run them yourself in Module 2.</p></div>
+
+<h2 class="step-h">1. Key concepts <span class="min">8 min</span></h2>
+<p>Before the rules, a few ideas the rest of the module builds on: the login and compute nodes, SSH, Slurm, job IDs, and CPUs and GPUs.</p>
+<p>A cluster is many computers, called <b>nodes</b>, working behind one front door. When you log in you land on the <b>login node</b> (also called the head node), a single machine that everyone uses at the same time. The work itself runs on <b>compute nodes</b>: 12 CPU nodes and 6 GPU nodes. You never log in to a compute node directly. You ask <b>Slurm</b>, the scheduler, for the CPUs, memory and GPUs you need, and Slurm starts your work when they are free.</p>
+<div class="diagram" role="img" aria-label="Your laptop connects by SSH to the shared login node, which submits jobs through Slurm to 12 CPU nodes and 6 GPU nodes, all sharing the same storage">
+  <div class="dg">
+    <div class="box you"><b>Your computer</b><span>VPN or institute network</span></div>
+    <div class="arrow">── ssh username@pines ──▶</div>
+    <div class="box"><b>Login node: pines</b><span>shared by everyone · light work only</span></div>
+    <div class="arrow">── sbatch / srun via Slurm ──▶</div>
+    <div class="box"><b>CPU nodes</b><span>64 CPUs, ~500 GB RAM each</span></div>
+    <div class="nodes"><span class="n">n001</span><span class="n">n002</span><span class="n">n003</span><span class="n">n004</span><span class="n">n005</span><span class="n">n006</span><span class="n">n007</span><span class="n">n008</span><span class="n">n009</span><span class="n">n010</span><span class="n">n011</span><span class="n">n012</span></div>
+    <div class="box"><b>GPU nodes</b><span>64 CPUs + 4× RTX 3090 each</span></div>
+    <div class="nodes"><span class="n g">gpu001</span><span class="n g">gpu002</span><span class="n g">gpu003</span><span class="n g">gpu004</span><span class="n g">gpu005</span><span class="n g">gpu006</span></div>
+    <div class="box"><b>Shared storage</b><span>/home · /shares · /data</span></div>
+    <div class="arrow">the same files are visible from every node</div>
+  </div>
+</div>
+<h3>SSH: how you reach Pines</h3>
+<p><b>SSH</b> (Secure Shell) is a program on your own computer that opens an encrypted connection to Pines. Once you are connected, the commands you type run on Pines, not on your laptop, and everything sent, including your password, is scrambled so nobody on the network can read it. Pines has no desktop or web page to log in to, so SSH is the way in: it carries your commands, your file copies (<code>scp</code>, <code>rsync</code>) and the tunnel that connects your browser to Jupyter. It works only from the institute network or the VPN. Mac, Windows and Linux all have <code>ssh</code> built in.</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>ssh username@pines
+username@pines's password:
+<span class="p">username@pines:~$ </span>                  <span class="c"># now you are typing on Pines</span></code></pre></div>
+<p>You run this yourself in <a href="#first-session">Module 2</a>; <a href="#connecting">Connecting and moving data</a> shows how to set up an SSH key.</p>
+<h3>What is Slurm?</h3>
+<p>Slurm is the <b>scheduler</b>: the software that decides whose work runs where, and when.</p>
+<figure class="slurm" role="img" aria-label="Three steps: you describe a job needing 8 CPUs, 32 GB and up to 4 hours; it waits in a queue with other labs' jobs; Slurm starts it on a node with enough free CPUs, and frees them when it ends">
+  <div class="slurm-flow">
+    <div class="slurm-step"><h4>1 · You describe the job</h4>
+      <div class="jobc you"><code>align.sh</code><span>8 CPUs · 32 GB memory · up to 4 hours</span></div>
+      <p>The script, plus what it needs.</p></div>
+    <div class="slurm-step"><h4>2 · It waits in the queue</h4>
+      <div class="slurm-q">
+        <div class="jobc" style="--c:var(--plum)"><code>rnaseq_qc</code><span>Lab A · 4 CPUs · 16 GB</span></div>
+        <div class="jobc you"><code>align</code><span>You · 8 CPUs · 32 GB</span></div>
+        <div class="jobc" style="--c:var(--resin)"><code>assembly</code><span>Lab C · 32 CPUs · 250 GB</span></div>
+        <div class="jobc" style="--c:var(--sky)"><code>stats.R</code><span>Lab D · 1 CPU · 8 GB</span></div>
+      </div></div>
+    <div class="slurm-step"><h4>3 · Slurm starts it where it fits</h4>
+      <div class="slurm-node"><b>n004</b> · 64 CPUs<div class="cores"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="slurm-node"><b>n005</b> · 64 CPUs<div class="cores"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <ul class="slurm-key"><li><i style="background:var(--pine)"></i>your job</li><li><i style="background:var(--muted);opacity:.45"></i>other jobs</li><li><i style="background:var(--line)"></i>free</li></ul>
+      <p>When it ends, the CPUs and memory go back to the pool.</p></div>
+  </div>
+  <p class="slurm-like"><b>Like</b>the booking calendar for a core facility's microscope, except Slurm books CPUs, memory and GPUs, and starts your work for you.</p>
+</figure>
+<p>First you describe your job: the script to run, and how many CPUs, how much memory and how much time it needs. Slurm puts that request in a queue with everyone else's. When it's your turn and a node has enough free room, Slurm sets those resources aside for your job and starts it. When the job ends, they go back to the pool for the next person. You never choose a node yourself. And Slurm never stops working: day and night, it keeps checking the queue and starts each job as soon as there is room, even after you have logged out and gone home. You don't need to stay logged in, or come back to start anything.</p>
+<p>There are two ways to run work on a compute node:</p>
+<ul>
+  <li><b>Batch jobs</b> (<code>sbatch</code>): you write a script, Slurm runs it when resources are free, and you collect the output later. Most work should be batch jobs. They keep running after you log out.</li>
+  <li><b>Interactive jobs</b> (<code>srun --pty bash</code>): Slurm gives you a shell on a compute node, for testing commands and short exploratory work. It ends when you exit or disconnect.</li>
+</ul>
+<h3>Job IDs</h3>
+<p>When you submit a job, Slurm replies with a <b>job ID</b>, a number such as <code>1832200</code> that no other job on the cluster has. It is how you refer to the job from then on:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>sbatch sort.sh
+Submitted batch job 1832200
+<span class="p">$ </span>squeue --me          <span class="c"># is it waiting or running?</span>
+<span class="p">$ </span>scancel 1832200      <span class="c"># stop it</span>
+<span class="p">$ </span>sacct -j 1832200     <span class="c"># how did it end?</span></code></pre></div>
+<p>Output files usually carry the ID in their names (<code>sort-1832200.out</code>), so every run gets its own file. The tasks of a job array share one ID plus a task number: <code>1832300_7</code> is task 7. When you ask IT for help with a job, the job ID is the first thing they need.</p>
+<h3>CPUs and GPUs</h3>
+<p>A <b>CPU core</b> is a general-purpose processor: it can run any program. Each CPU node on Pines has 64 cores, so many jobs share a node, each on its own cores. A <b>GPU</b> (graphics processor) has thousands of small cores that do the same arithmetic at once. For the right work, such as training deep learning models, cryo-EM processing or GPU-accelerated molecular dynamics, it can be many times faster. But a program uses a GPU only if it was written to, and everything else runs on CPUs. Each GPU node has four NVIDIA RTX 3090 cards.</p>
+<p>Most work belongs on CPU nodes. Check your software's documentation before asking for a GPU.</p>
+<div class="ex"><b>Our example, all the way through</b><p>You have 40 BAM files from a sequencing run in your lab's project folder, and each one needs to be sorted and indexed with <code>samtools</code> before you can view or analyse it. The same four steps work for almost any job on a shared cluster:</p><ol><li><b>Test</b> one sample in an interactive job, and measure its time and memory (part 3).</li><li><b>Size</b> the batch job from those numbers (part 4).</li><li><b>Scale up</b>: run all 40 as one job array, a few at a time (part 5).</li><li><b>Tidy up</b>: keep what matters, delete what doesn't (part 6).</li></ol></div>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>How do you reach Pines from your own computer?</p><div class="opts"><button>Open Pines in a web browser</button><button>Connect with <code>ssh</code> from a terminal, on the institute network or VPN</button><button>Log in directly to a compute node</button></div>
+    <div class="why" hidden>Pines has no web page or desktop to log in to. SSH opens an encrypted connection to the login node, and you reach compute nodes only through Slurm.</div></div>
+  <div class="q" data-answer="1"><p>Slurm replies <code>Submitted batch job 1832200</code>. What is 1832200?</p><div class="opts"><button>Your place in the queue</button><button>The job ID: you use it to check, cancel or ask about the job</button><button>How many seconds the job will take</button></div>
+    <div class="why" hidden>Every job gets a unique ID. <code>squeue</code>, <code>scancel</code> and <code>sacct</code> all take it, and IT needs it when you ask for help.</div></div>
+</div>
+
+<h2 class="step-h">2. Command-line basics <span class="min">7 min</span></h2>
+<p>On Pines there are no windows or menus. You work in a <b>shell</b>: you type a command after the <b>prompt</b> and press Enter, and the shell runs it and prints the result. The prompt shows your username, the machine and the folder you are in; <code>~</code> stands for your home directory. This is what it looks like:</p>
+<div class="codewrap"><pre><code><span class="p">username@pines:~$ </span>pwd                             <span class="c"># print the folder you are in</span>
+/home/username
+<span class="p">username@pines:~$ </span>ls                              <span class="c"># list what is in it</span>
+examples  scripts
+<span class="p">username@pines:~$ </span>cd /data/labs/mylab/project     <span class="c"># move to another folder</span>
+<span class="p">username@pines:/data/labs/mylab/project$ </span>ls bams
+S01.bam  S02.bam  S03.bam  …  S40.bam</code></pre></div>
+<h3>Paths: where files live</h3>
+<p>Every file has a <b>path</b>. Folders nest inside each other, starting from the top, written <code>/</code>. An <b>absolute path</b> starts at the top, such as <code>/data/labs/mylab/project</code>; a <b>relative path</b> starts from the folder you are in, so from <code>/data/labs/mylab</code> the same folder is just <code>project</code>. <code>~</code> means your home directory and <code>..</code> means one level up.</p>
+<h3>Reading a command</h3>
+<p>Most commands have three parts, separated by spaces: the <b>command</b> (the program to run), <b>options</b> that change how it works (usually starting with <code>-</code>), and <b>arguments</b>, which are what it works on. In <code>ls -lh /data/labs/mylab</code>, <code>ls</code> lists files, <code>-lh</code> asks for a long listing with readable sizes, and <code>/data/labs/mylab</code> is the folder to list. Capitals matter: <code>ls</code> works, <code>LS</code> does not.</p>
+<h3>Basic Unix commands</h3>
+<div class="tbl"><table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>ls -lh</code></td><td>List files, with sizes</td></tr>
+<tr><td><code>cd folder</code> · <code>cd ..</code> · <code>cd</code></td><td>Move into a folder · up one level · back home</td></tr>
+<tr><td><code>mkdir logs</code></td><td>Make a folder</td></tr>
+<tr><td><code>cp a b</code> · <code>mv a b</code></td><td>Copy · move or rename</td></tr>
+<tr><td><code>rm file</code></td><td>Delete. <b>There is no trash and no undo</b></td></tr>
+<tr><td><code>less file</code> · <code>head file</code></td><td>Read a file (press <code>q</code> to leave <code>less</code>)</td></tr>
+<tr><td><code>nano sort.sh</code></td><td>Edit a text file, such as a job script</td></tr>
+<tr><td><code>df -h</code> · <code>du -sh folder</code></td><td>Free space · size of a folder</td></tr>
+<tr><td><code>man ls</code></td><td>The manual for any command</td></tr>
+</table></div>
+<h3>Keyboard shortcuts that save time</h3>
+<div class="tbl"><table>
+<tr><th>Key</th><th>What it does</th></tr>
+<tr><td><b>Tab</b></td><td>Completes a file, folder or command name: type the first few letters and press Tab. Press it twice to list the choices. If nothing happens, the name is probably misspelled.</td></tr>
+<tr><td><b>↑</b> · <b>↓</b></td><td>Step back and forward through earlier commands. Edit one and press Enter to run it again.</td></tr>
+<tr><td><b>←</b> · <b>→</b></td><td>Move along the line to fix a typo, instead of retyping it.</td></tr>
+<tr><td><b>Ctrl+A</b> · <b>Ctrl+E</b></td><td>Jump to the start · end of the line.</td></tr>
+<tr><td><b>Ctrl+R</b></td><td>Search your earlier commands as you type.</td></tr>
+<tr><td><b>Ctrl+C</b></td><td>Stops the command running in your terminal, or abandons a half-typed line. In a terminal it does <b>not</b> copy, and it does not stop a batch job, which runs on its own: use <code>scancel</code>.</td></tr>
+<tr><td><b>q</b></td><td>Leaves <code>less</code> or <code>man</code>.</td></tr>
+<tr><td><b>Ctrl+D</b> · <code>exit</code></td><td>Logs out. Inside an interactive job, ends the job.</td></tr>
+<tr><td>Copy · paste</td><td><b>⌘C</b> · <b>⌘V</b> on a Mac; <b>Ctrl+Shift+C</b> · <b>Ctrl+Shift+V</b> in most Windows and Linux terminals.</td></tr>
+</table></div>
+<p>New to the command line? Read <a href="#command-line">Command-line basics</a> in this guide, and take <a href="https://swcarpentry.github.io/shell-novice/" target="_blank" rel="noopener">The Unix Shell</a>, a free, self-paced lesson from Software Carpentry for complete beginners that takes a few hours; its Setup page shows how to get a terminal on Mac, Windows or Linux. You can practise before your account is ready: on a Mac, the Terminal app (Applications → Utilities) runs the same commands. Try them in a scratch folder, since <code>rm</code> deletes for good there too.</p>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>You have typed the first few letters of a long file name. What is the quickest way to finish it?</p><div class="opts"><button>Retype the whole name carefully</button><button>Press <b>Tab</b></button><button>Press <b>Ctrl+C</b></button></div>
+    <div class="why" hidden>Tab completes the name for you, and if nothing completes, the name is probably misspelled. Ctrl+C would throw away the line.</div></div>
+</div>
+
+<h2 class="step-h">3. Keep heavy work off the login node <span class="min">7 min</span></h2>
+<p>The login node has 48 cores and 251 GB of memory for every logged-in user at once. One person running an analysis there slows logins, editing and job submission for the whole institute. If you have just logged in, you are on the login node.</p>
+<div class="tbl"><table>
+<tr><th>Fine on the login node</th><th>Run it in a Slurm job instead</th></tr>
+<tr><td>Editing scripts and files</td><td>Analysis in R, Python or MATLAB, even “just a quick test” on real data</td></tr>
+<tr><td>Moving around, listing and viewing files: <code>cd</code>, <code>ls</code>, <code>less</code>, <code>head</code></td><td>Aligners, variant callers, assemblers, <code>samtools sort</code> and similar tools</td></tr>
+<tr><td>Submitting, checking and cancelling jobs</td><td>Compressing, decompressing or archiving large files (<code>gzip</code>, <code>tar</code>, <code>zip</code>)</td></tr>
+<tr><td>Copying a few small files; <code>git</code></td><td>Jupyter or RStudio servers</td></tr>
+<tr><td>Creating a small conda environment or installing a package</td><td>Building containers (<code>apptainer build</code>) or large conda environments</td></tr>
+<tr><td>Short commands that finish in a minute or two</td><td>Pipeline managers such as Nextflow or Snakemake, which run for hours</td></tr>
+</table></div>
+<p>The rule of thumb: if it uses more than one or two CPUs, a lot of memory, or runs for more than a few minutes, it goes in a job. When you need to try things out, you start an interactive job and work there instead. It looks like this:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>srun --cpus-per-task=4 --pty bash   <span class="c"># a shell on a compute node with 4 CPUs</span>
+<span class="p">$ </span>hostname                            <span class="c"># n0xx: now you can work</span>
+<span class="p">$ </span>exit                                <span class="c"># give the CPUs back when you are done</span></code></pre></div>
+<p>Not sure where you are? Run <code>hostname</code>. <code>pines</code> means the login node; <code>n001</code>–<code>n012</code> or <code>gpu001</code>–<code>gpu006</code> mean a compute node.</p>
+<div class="ex"><b>Our example, step 1: test one sample, and measure it</b><p>Before sorting all 40 files, you try one, and you do it in an interactive job, never on the login node: even one sample is real work. Three commands do it:</p>
+<ul><li><code>srun</code> starts an interactive job: a shell on a compute node with 4 CPUs, for up to an hour.</li><li><code>/usr/bin/time -v</code>, put in front of the <code>samtools sort</code> command, records how long it took and its peak memory.</li><li><code>exit</code> leaves the job, so the CPUs go back to the pool.</li></ul><p>Those two numbers size the batch job in part 4. You run these steps yourself in <a href="#first-session">Module 2</a>.</p></div>
+<p><b>Notebooks run in a job, too.</b> Jupyter and RStudio servers never run on the login node. The server runs as a job on a compute node, with the CPUs you asked for, and you reach it from the browser on your own computer through an <b>SSH tunnel</b>: a connection that passes through the login node but does no work there. An idle notebook still holds its CPUs, so cancel the job when you finish. Module 2 sets this up step by step, and the script is under <a href="#recipes">Recipes</a>.</p>
+<div class="todo"><b>To confirm with IT</b><p>Whether heavy processes on the login node are stopped automatically or by an administrator, and whether that happens with or without warning.</p></div>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>You have just logged in, and <code>hostname</code> prints <code>pines</code>. You need to compress a 200 GB folder. What do you do?</p><div class="opts"><button>Run it now: it is just one command</button><button>Run it in a Slurm job, interactive or batch</button><button>Run it on the login node late at night, when it is quiet</button></div>
+    <div class="why" hidden><code>pines</code> is the login node, and compressing 200 GB is heavy work that can take hours. It goes in a job, whatever the time of day.</div></div>
+</div>
+
+<h2 class="step-h">4. Ask for what you need, and no more <span class="min">13 min</span></h2>
+<p>Every job tells Slurm what it needs. Whatever you ask for is set aside for you while the job runs, even if your program never uses it, and nobody else can use it in the meantime. More than 100 jobs are often waiting in the queue, so asking for too much makes other people wait, and makes your own job wait longer to start.</p>
+<figure class="anat" role="group" aria-labelledby="anat-title" style="margin-inline:0">
+  <h3 id="anat-title">Anatomy of an sbatch command</h3>
+  <p class="anat-sub">An alignment job, read left to right: the command, a name, where it runs, what it needs, where its output goes, and the script to run. Each numbered piece is explained below.</p>
+  <ul class="anat-legend">
+    <li class="g-run">Command and script</li><li class="g-name">Name it</li><li class="g-where">Where it runs</li><li class="g-needs">What it needs</li><li class="g-out">Where output goes</li>
+  </ul>
+  <div class="anat-cmd" aria-label="sbatch --job-name=align --partition=normal --cpus-per-task=8 --mem=60G --time=04:00:00 --output=align-%j.out align.sh">
+    <span class="seg g-run"><span class="num">1</span><code>sbatch</code></span>
+    <span class="seg g-name"><span class="num">2</span><code>--job-name=align</code></span>
+    <span class="seg g-where"><span class="num">3</span><code>--partition=normal</code></span>
+    <span class="seg g-needs"><span class="num">4</span><code>--cpus-per-task=8</code></span>
+    <span class="seg g-needs"><span class="num">5</span><code>--mem=60G</code></span>
+    <span class="seg g-needs"><span class="num">6</span><code>--time=04:00:00</code></span>
+    <span class="seg g-out"><span class="num">7</span><code>--output=align-%j.out</code></span>
+    <span class="seg g-run"><span class="num">8</span><code>align.sh</code></span>
+  </div>
+  <p class="anat-sub">For GPU software, change where it runs and add the GPUs:</p>
+  <div class="anat-cmd" aria-label="sbatch --partition=gpu-normal --gres=gpu:1, followed by the other options and the script">
+    <span class="seg g-run"><span class="num">1</span><code>sbatch</code></span>
+    <span class="seg g-where"><span class="num">3</span><code>--partition=gpu-normal</code></span>
+    <span class="seg g-where"><span class="num">9</span><code>--gres=gpu:1</code></span>
+    <span class="seg g-run"><code>…</code></span>
+  </div>
+  <div class="anat-keys">
+    <div class="key g-run"><div class="kh"><span class="num">1</span><code>sbatch</code></div>
+      <p>Hands the job to Slurm's queue and returns straight away with a job ID. The job starts when the resources it asks for are free.</p></div>
+    <div class="key g-name"><div class="kh"><span class="num">2</span><code>--job-name</code><span class="short">-J</span></div>
+      <p>A short name you choose, shown in <code>squeue</code>, so you can tell your jobs apart.</p>
+      <p class="dflt">Left out: the script's file name.</p></div>
+    <div class="key g-where"><div class="kh"><span class="num">3</span><code>--partition</code><span class="short">-p</span></div>
+      <p>Which group of nodes to use: <code>normal</code> for CPU work, <code>gpu-normal</code> for GPU software.</p>
+      <p class="dflt">Left out: <code>normal</code>.</p></div>
+    <div class="key g-needs"><div class="kh"><span class="num">4</span><code>--cpus-per-task</code><span class="short">-c</span></div>
+      <p>CPU cores set aside for you. Set your program's threads to the same number, for example <code>-@ "$SLURM_CPUS_PER_TASK"</code>.</p>
+      <p class="dflt">Left out: 1.</p></div>
+    <div class="key g-needs"><div class="kh"><span class="num">5</span><code>--mem</code></div>
+      <p>Memory the job needs, such as <code>8G</code> or <code>60G</code>. <b>Not enforced on Pines</b>, so also ask for about one core per 7.8 GB: 60 GB means at least 8 cores.</p>
+      <p class="dflt">Left out: nothing is recorded. Include it anyway.</p></div>
+    <div class="key g-needs"><div class="kh"><span class="num">6</span><code>--time</code><span class="short">-t</span></div>
+      <p>The longest the job may run, as <code>hours:minutes:seconds</code> or <code>days-hours:minutes:seconds</code>. A realistic time often starts sooner.</p>
+      <p class="dflt">Left out: no limit.</p></div>
+    <div class="key g-out"><div class="kh"><span class="num">7</span><code>--output</code><span class="short">-o</span></div>
+      <p>The file that collects everything the job prints, including errors. <code>%j</code> becomes the job ID, so every run gets its own file.</p>
+      <p class="dflt">Left out: <code>slurm-&lt;jobid&gt;.out</code> in the folder you submitted from.</p></div>
+    <div class="key g-run"><div class="kh"><span class="num">8</span><code>align.sh</code></div>
+      <p>Your script, always last. Anything after it is not read by Slurm; it is passed to the script as <code>$1</code>, <code>$2</code> and so on.</p></div>
+    <div class="key g-where"><div class="kh"><span class="num">9</span><code>--gres=gpu:N</code></div>
+      <p>The number of GPUs, 1 to 4 per node. Always include it in <code>gpu-normal</code>. The partition only puts your job on a GPU node; <code>--gres</code> is what reserves a GPU for it. Without it, Slurm reserves no GPU for you, but your program can still see the node's GPUs, so it may end up using a card that belongs to someone else's job.</p>
+      <p class="dflt">Left out: no GPU.</p></div>
+  </div>
+</figure>
+<p>The same options can live inside the script as <code>#SBATCH</code> lines, which is easier to keep and share. This script, submitted with just <code>sbatch align.sh</code>, asks for exactly the same job:</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=align
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=60G
+#SBATCH --time=04:00:00
+#SBATCH --output=align-%j.out
+
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted.bam input.bam</code></pre></div>
+<p>An option given on the command line overrides the same <code>#SBATCH</code> line in the script, which is handy for a one-off change such as <code>sbatch --time=08:00:00 align.sh</code>.</p>
+
+<h3>Match your program to your request</h3>
+<p>Most tools have a threads option. Set it from the number of CPUs Slurm gave you, so the two always agree:</p>
+<div class="codewrap"><pre><code>#SBATCH --cpus-per-task=8
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted.bam input.bam</code></pre></div>
+<p>If you ask for 16 cores and run a single-threaded program, 15 sit idle while others wait. If you run 16 threads on 2 cores, they fight over those 2 and your job slows down. And if you leave <code>--cpus-per-task</code> out altogether, Slurm gives you <b>one CPU</b>, so a tool that starts many threads squeezes them all onto that one core and runs many times slower than it could.</p>
+<p><b>How many CPUs should you ask for?</b></p>
+<ol>
+  <li><b>Does the program use threads?</b> Look in its help or manual for an option such as <code>-t</code>, <code>-@</code>, <code>-p</code> or <code>--threads</code>. No such option, and no parallel code in your script? It uses one CPU, so ask for 1. An R or Python script without parallel code is in this group.</li>
+  <li><b>If it does, start with 4 to 8</b>, and set the option from <code>$SLURM_CPUS_PER_TASK</code>. Most tools gain little beyond 8 to 16.</li>
+  <li><b>Check that it used them.</b> <code>/usr/bin/time -v</code> (below) reports “Percent of CPU this job got”: 380% means about 4 cores were busy. Far below your request? Ask for fewer next time.</li>
+  <li><b>Then add cores for memory</b> if it needs more than 7.8 GB per core, as the next section explains.</li>
+</ol>
+
+<h3>Memory: request cores in proportion</h3>
+<p>Each CPU node has about 7.8 GB of memory per core. Because memory is not enforced, ask for enough cores to cover the memory you need, so that jobs on the same node cannot run it out of memory:</p>
+<div class="codewrap"><pre><code>cores to request = max(cores your program uses, memory needed in GB ÷ 7.8)</code></pre></div>
+<p>A single-threaded job that needs 60 GB should ask for 8 cores. If a node runs out of memory, the jobs of everyone on it can fail, not just yours.</p>
+
+<h3>Start small, measure, then scale up</h3>
+<p>You will rarely know exactly what a job needs the first time. Run one sample or a small subset first, measure it, and size the full run from what you measured. Here is how:</p>
+<ol>
+  <li><b>Start an interactive job</b> with roughly what you expect to need, for example <code>srun --cpus-per-task=4 --time=01:00:00 --pty bash</code>.</li>
+  <li><b>Run one sample under <code>/usr/bin/time -v</code></b>, sending its report to a file, then read three lines of it:</li>
+</ol>
+<div class="codewrap"><pre><code><span class="p">$ </span>/usr/bin/time -v samtools sort -@ 4 -o test.bam bams/S01.bam 2> time.log
+<span class="p">$ </span>grep -E "Elapsed|Maximum resident|Percent of CPU" time.log
+	Percent of CPU this job got: 372%                    <span class="c"># about 4 cores busy</span>
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:12.40 <span class="c"># run time</span>
+	Maximum resident set size (kbytes): 3412880          <span class="c"># peak memory, about 3.4 GB</span></code></pre></div>
+<ol start="3">
+  <li><b>Size the real job from those numbers.</b> Time: what you measured plus at least 50%, sized by your biggest sample. Memory: the peak (kilobytes ÷ 1,000,000 ≈ GB) plus about 50%. CPUs: the cores it kept busy (percent ÷ 100), and at least one per 7.8 GB of memory. If your samples vary in size, test two or three, including the biggest.</li>
+</ol>
+<p>Pines does not record memory use in <code>sacct</code> (its <code>MaxRSS</code> column stays empty), so <code>/usr/bin/time -v</code> is the way to find it. <a href="#sizing">Sizing jobs and sharing</a> has more.</p>
+<div class="ex"><b>Our example, step 2: size the job</b><p>Suppose the test from part 3 measured about <b>6 minutes</b> and a peak of <b>3.4 GB</b> for one sample. Then each sample asks for <b>4 CPUs</b> (to match the 4 threads), <b>8 GB</b> (headroom over 3.4) and <b>one hour</b> (a generous margin over 6 minutes): room to spare, nothing hoarded. As a batch script, <code>sort.sh</code>, it looks like this:</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort-S01
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=4             <span class="c"># matches the 4 threads below</span>
+#SBATCH --mem=8G                      <span class="c"># measured 3.4 GB, plus headroom</span>
+#SBATCH --time=01:00:00               <span class="c"># measured 6 minutes, plus a generous margin</span>
+#SBATCH --output=sort-%j.out
+set -euo pipefail                     <span class="c"># stop at the first error</span>
+
+export PATH=/opt/apps/samtools-1.20/bin:$PATH
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted/S01.bam bams/S01.bam
+samtools index sorted/S01.bam</code></pre></div>
+<p>The first line says to run it with <code>bash</code>, the <code>#SBATCH</code> lines are the request, and the rest are the commands, exactly as you would type them. It would be submitted with <code>sbatch sort.sh</code>. You write and submit it in Module 2.</p></div>
+<h3>A job's life, and the commands that follow it</h3>
+<div class="tbl"><table>
+<tr><th>Stage</th><th>Command</th><th>What you see</th></tr>
+<tr><td>Submitted</td><td><code>sbatch sort.sh</code></td><td>A job ID, such as <code>Submitted batch job 1832200</code>. It identifies the job from then on.</td></tr>
+<tr><td>Pending</td><td><code>squeue --me</code></td><td><code>ST</code> is <code>PD</code>, and the last column says why: <code>(Priority)</code> means others are ahead of you, <code>(Resources)</code> means you are next but the resources are not free yet.</td></tr>
+<tr><td>Running</td><td><code>squeue --me</code> · <code>tail sort-1832200.out</code></td><td><code>ST</code> is <code>R</code>, and the output file fills up as it works.</td></tr>
+<tr><td>Finished</td><td><code>sacct -j 1832200</code></td><td><code>COMPLETED</code> or <code>FAILED</code>, and the exit code: <code>0:0</code> means success.</td></tr>
+<tr><td>Any time</td><td><code>scancel 1832200</code></td><td>Stops the job.</td></tr>
+</table></div>
+
+<h3>Rules of thumb for common jobs</h3>
+<div class="tbl"><table>
+<tr><th>Job</th><th>CPUs</th><th>Memory</th><th>Time</th></tr>
+<tr><td>R or Python script without parallel code</td><td>1</td><td>2–7 GB</td><td>what you measured, plus 50%</td></tr>
+<tr><td>R or Python with parallel workers</td><td>1 per worker</td><td>as measured</td><td>what you measured, plus 50%</td></tr>
+<tr><td>Multithreaded tool: <code>samtools</code>, <code>fastp</code>, <code>bwa</code></td><td>4–8</td><td>8–32 GB</td><td>1–12 hours</td></tr>
+<tr><td>Big aligner on a human genome, such as STAR</td><td>8–16</td><td>32–64 GB</td><td>2–12 hours</td></tr>
+<tr><td>Nextflow head job (Slurm executor)</td><td>1–2</td><td>4–8 GB</td><td>the whole run, often days</td></tr>
+<tr><td>Jupyter or RStudio session</td><td>2–4</td><td>8–16 GB</td><td>a working day, <code>08:00:00</code></td></tr>
+<tr><td>Interactive testing (<code>srun</code>)</td><td>1–4</td><td>4–16 GB</td><td>1–2 hours</td></tr>
+</table></div>
+<p>These are starting points, not limits. Measure your own jobs and adjust. Whatever the table says, keep at least one core for every 7.8 GB of memory, and never ask for a whole node “just in case”.</p>
+<div class="note"><b>The <code>high</code> partition is the same as <code>normal</code></b><p>Despite its name, <code>high</code> has the same 12 nodes as <code>normal</code>, and Slurm ranks jobs there exactly like jobs in <code>normal</code>, so they start no sooner. It gives no advantage: use <code>normal</code>.</p></div>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>Your tool has a threads option, and your script leaves out <code>--cpus-per-task</code>. What happens?</p><div class="opts"><button>Slurm gives the job all 64 cores of a node</button><button>The job gets 1 CPU, and all its threads share it</button><button>Slurm rejects the job</button></div>
+    <div class="why" hidden>With no request, Slurm sets aside one CPU. Ask for the cores you need, and set the threads option from <code>$SLURM_CPUS_PER_TASK</code> so the two match.</div></div>
+  <div class="q" data-answer="1"><p>How do you find the peak memory of a test run on Pines?</p><div class="opts"><button>Read <code>MaxRSS</code> in <code>sacct</code></button><button>Run it under <code>/usr/bin/time -v</code> and read “Maximum resident set size”</button><button>Ask for 500 GB, to be safe</button></div>
+    <div class="why" hidden>Pines does not record memory use, so <code>sacct</code>'s <code>MaxRSS</code> stays empty. <code>/usr/bin/time -v</code> reports the peak in kilobytes; size the job from that, plus about 50%.</div></div>
+</div>
+
+<h2 class="step-h">5. Share the queue fairly <span class="min">6 min</span></h2>
+<h3>Two ways to work in parallel</h3>
+<ul>
+  <li><b>Threads: one job, many cores.</b> One sample, sorted with 4 threads on 4 CPUs (<code>--cpus-per-task=4</code> and <code>-@ "$SLURM_CPUS_PER_TASK"</code>). This only helps if the program is written to use threads.</li>
+  <li><b>Arrays: many jobs, one per sample.</b> 40 samples become 40 array tasks, each with its own number in <code>$SLURM_ARRAY_TASK_ID</code>.</li>
+</ul>
+<p>Combine them: 10 array tasks of 4 CPUs each use at most 40 cores. A script with no parallel code gets nothing from extra CPUs, so give it one CPU and get your speed from an array instead.</p>
+<div class="ex"><b>Our example, step 3: all 40 samples as one array</b><p>You write one script, sized for one sample as in step 2, and submit it once. Slurm turns it into 40 numbered tasks and runs at most 10 at a time. Every task runs the same script, but each gets its own number in <code>$SLURM_ARRAY_TASK_ID</code>, and uses it to pick its sample from a list. It looks like this:</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort
+#SBATCH --array=1-40%10               <span class="c"># 40 tasks, at most 10 running at once</span>
+#SBATCH --cpus-per-task=4             <span class="c"># each task: sized for one sample, as before</span>
+#SBATCH --mem=8G
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/sort-%A_%a.out  <span class="c"># %A = array job ID, %a = task number</span>
+set -euo pipefail
+
+export PATH=/opt/apps/samtools-1.20/bin:$PATH
+S=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)   <span class="c"># line N of the sample list</span>
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted/$S.bam bams/$S.bam
+samtools index sorted/$S.bam</code></pre></div>
+<p><code>samples.txt</code> is a list of sample names, one per line, and <code>sed -n "Np"</code> picks line N of it, so task 7 sorts the seventh sample. In Module 2 you make the list, test one task, then submit all 40.</p></div>
+<h3>Share the queue</h3>
+<ul>
+  <li><b>Throttle large batches.</b> Submit many similar tasks as one job array with a limit on how many run at once, for example <code>--array=1-500%20</code>. Do not submit hundreds of separate jobs in a loop.</li>
+  <li><b>Do not hold resources you are not using.</b> Exit interactive sessions and shut down Jupyter servers when you step away. An idle session still holds its CPUs.</li>
+  <li><b>Do not ask for a whole node “just in case”.</b> A 64-core request waits a long time and blocks everyone else from that node.</li>
+  <li><b>Cancel jobs you no longer need</b> with <code>scancel</code>, including ones you submitted by mistake.</li>
+  <li><b>Look before you launch something big.</b> Grafana is a set of web dashboards that show, live, how busy Pines is: CPUs in use, jobs running and waiting, and each node's load and memory. If the <a href="http://pines:53000/d/bX7jn6dZk/slurm-dashboard" target="_blank" rel="noopener">SLURM dashboard</a> shows the cluster is full, start a few jobs and add more later. Links to all the dashboards are under <a href="#resources">Compute resources</a>.</li>
+</ul>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>Your Jupyter session is open, and you are leaving for lunch and an afternoon of meetings. What do you do?</p><div class="opts"><button>Leave it running: an idle notebook uses nothing</button><button>Save your work and cancel the job; start a new one later</button><button>Ask for more CPUs next time, so it is faster</button></div>
+    <div class="why" hidden>An idle session still holds every CPU it asked for, and nobody else can use them. Starting a new job later takes a minute.</div></div>
+</div>
+
+<h2 class="step-h">6. Look after the data <span class="min">6 min</span></h2>
+<p>Pines storage is shared, nearly full and not a safe place for the only copy of anything. On 16 November 2026 <code>/home</code> was 96% full, <code>/data</code> 98% and <code>/shares</code> 91%. When a volume fills up, everyone's jobs that write to it fail.</p>
+<div class="tbl"><table>
+<tr><th>Path</th><th>Use it for</th><th>Shared with</th></tr>
+<tr><td><code>/home/username</code></td><td>Scripts, configuration, small personal files</td><td>Only you</td></tr>
+<tr><td><code>/shares/labname</code></td><td>Your lab's primary data</td><td>Your lab</td></tr>
+<tr><td><code>/data/labs/labname</code></td><td>Lab project data, pipeline outputs and work directories</td><td>Your lab</td></tr>
+</table></div>
+<div class="ex"><b>Our example, step 4: tidy up</b><p>The BAM files, the sorted copies and the logs all live in the lab's project folder under <code>/data/labs</code>. Once the sorted, indexed files are checked, and the originals are safely kept elsewhere, the unsorted copies and old logs go: they are clutter on a volume that is 98% full.</p></div>
+<h3>Do</h3>
+<ul>
+  <li><b>Put lab data in lab space</b>, not your home directory, so your lab can reach it and it stays with the lab when you leave.</li>
+  <li><b>Keep the original copy of raw data somewhere else as well</b>, such as the sequencing core's archive or institute storage your lab already uses. Backups of <code>/home</code> are intended but not guaranteed, and no backup is promised for <code>/shares</code> or <code>/data</code>.</li>
+  <li><b>Clean up as you go.</b> Delete intermediate files and pipeline work directories once a run has finished and its results are checked.</li>
+  <li><b>Store data compactly.</b> Keep FASTQ files gzipped, prefer BAM or CRAM to SAM, and link to shared reference files instead of copying them.</li>
+  <li><b>Check free space before writing anything large</b> with <code>df -h /home /data /shares</code>.</li>
+  <li><b>Hand your data over before you leave.</b> Make sure your PI knows where your results are and can read them.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+  <li><b>Don't bring sensitive data onto Pines without approval</b>, such as identifiable patient data or data under a restrictive use agreement.</li>
+  <li><b>Don't open your files to everyone.</b> Never use <code>chmod 777</code> or make your home directory world-readable. Share through your lab's directory.</li>
+  <li><b>Don't keep duplicate copies</b> of large datasets in several places.</li>
+  <li><b>Don't move large datasets with many parallel <code>scp</code> or <code>rsync</code> commands on the login node.</b> Use the transfer tools in <a href="#connecting">Connecting and moving data</a>.</li>
+</ul>
+<p>Each lab's standard allocation is <b>20 TB</b>, counting <code>/home</code> and <code>/shares</code> together. Extra space can be bought.</p>
+<div class="todo"><b>To confirm with IT</b><p>Which kinds of data are allowed on Pines and the acceptable-use policy; what is backed up, how often and for how long; and whether the 20 TB allocation includes <code>/data/labs</code>. Until there is a written answer, ask IT and your PI before copying sensitive data to Pines.</p></div>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>Where do your lab's project data and pipeline outputs belong?</p><div class="opts"><button>In your home directory</button><button>In your lab's space, such as <code>/data/labs/labname</code></button><button>On your laptop, copied back and forth</button></div>
+    <div class="why" hidden>Lab space is shared with your lab and stays with it when you leave. Home is for scripts and small personal files.</div></div>
+</div>
+
+<h2 class="step-h">7. Protect your account <span class="min">2 min</span></h2>
+<ul>
+  <li><b>One person, one account.</b> Never share your password or let anyone else work under your login. A lab member who needs access requests their own account.</li>
+  <li><b>Use an SSH key with a passphrase</b> once you are set up. <a href="#connecting">Connecting and moving data</a> shows how.</li>
+  <li><b>Keep secrets out of shared folders.</b> Passwords, API tokens and cloud keys belong in your home directory with permissions only you can read.</li>
+  <li><b>Report anything odd straight away</b>, such as logins you did not make or files you did not change.</li>
+</ul>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>A labmate's account is not ready yet, and they ask to use your login for a day. What do you say?</p><div class="opts"><button>Yes, just for today</button><button>No: help them request their own account</button><button>Yes, if they change the password afterwards</button></div>
+    <div class="why" hidden>One person, one account. Everything done under your login is your responsibility, and IT can set up their own account.</div></div>
+</div>
+
+<h2 class="step-h">8. Getting help <span class="min">3 min</span></h2>
+<p><b>You don't have to write scripts from scratch.</b> <a href="#recipes">Recipes</a> has complete, copy-ready scripts for common jobs: sorting and indexing BAM files, an array over samples, R and Python scripts, Jupyter with an SSH tunnel and a Nextflow pipeline. The <a href="#slurm">Slurm reference</a> has more templates. On Pines, IT keeps a few small example scripts and test data in <code>/opt/SBP/examples</code>; <a href="#first-session">Module 2</a> starts with them.</p>
+<p>When something goes wrong, start with <a href="#troubleshooting">Troubleshooting</a>, which lists common symptoms and fixes. For cluster problems, email <b>support@sbpdiscovery.org</b> with your username, the job ID, the node name, the exact error message and when it happened. When you are unsure whether something is allowed, ask first.</p>
+<div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
+  <div class="q" data-answer="1"><p>Your job failed with an error you don't understand. What do you send to support?</p><div class="opts"><button>“My job doesn't work”</button><button>Your username, the job ID, the node name, the exact error and when it happened</button><button>Your password, so they can log in as you</button></div>
+    <div class="why" hidden>Those details let IT find the job and see what went wrong. Never send your password to anyone, IT included.</div></div>
+</div>
+
+<h2>The rules on one page</h2>
+<div class="tbl"><table>
+<tr><th>Do</th><th>Don't</th></tr>
+<tr><td>Run real work in Slurm jobs</td><td>Run analysis, compression or servers on the login node</td></tr>
+<tr><td>Ask for the CPUs, memory, GPUs and time you need</td><td>Ask for a whole node, or more cores than your program uses</td></tr>
+<tr><td>Set your program's threads from <code>$SLURM_CPUS_PER_TASK</code></td><td>Pick the <code>high</code> partition hoping for priority: it is the same as <code>normal</code></td></tr>
+<tr><td>Include <code>--gres=gpu:N</code> on every GPU job</td><td>Use a GPU node for CPU-only work</td></tr>
+<tr><td>Throttle arrays and cancel jobs you don't need</td><td>Leave idle interactive sessions or Jupyter servers running</td></tr>
+<tr><td>Keep lab data in lab space and a copy of raw data elsewhere</td><td>Store sensitive data without approval, or open files to everyone</td></tr>
+<tr><td>Delete intermediate files when a run is done</td><td>Share your account or password</td></tr>
+</table></div>
+
+<h2>Quiz</h2>
+<p>Pick an answer to see whether it is right and why.</p>
+<div class="quiz" id="quiz">
+  <div class="q" data-answer="1"><p>You want to check that your R script works on one sample before running all 200. It takes about 10 minutes. Where do you run it?</p><div class="opts">
+    <button>On the login node, since it is only one sample</button><button>In an interactive job: <code>srun --cpus-per-task=1 --pty bash</code></button><button>On a GPU node, because they are faster</button></div>
+    <div class="why" hidden>Even a test on real data is analysis, so it belongs on a compute node. A plain R script uses one CPU and no GPU.</div></div>
+  <div class="q" data-answer="2"><p>Your script runs a single-threaded Python program that needs about 4 GB of memory. What do you ask for?</p><div class="opts">
+    <button><code>--cpus-per-task=64</code>, so it gets a whole node to itself</button><button><code>--cpus-per-task=16</code>, to be safe</button><button><code>--cpus-per-task=1</code> and <code>--mem=4G</code></button></div>
+    <div class="why" hidden>One thread uses one core, and 4 GB fits within one core's share of about 7.8 GB. Anything more sits idle while other people wait.</div></div>
+  <div class="q" data-answer="0"><p>A single-threaded job needs 80 GB of memory. How many CPUs should it ask for on Pines?</p><div class="opts">
+    <button>About 11, because Slurm does not enforce memory</button><button>1, because the program uses one thread</button><button>64, because memory jobs need whole nodes</button></div>
+    <div class="why" hidden>80 GB ÷ 7.8 GB per core ≈ 11 cores. Because Slurm does not track memory, asking for cores in proportion stops jobs from over-filling a node.</div></div>
+  <div class="q" data-answer="1"><p>You ask for <code>--cpus-per-task=8</code> and run <code>samtools sort -@ 32</code>. What happens?</p><div class="opts">
+    <button>Slurm gives you 32 cores automatically</button><button>Your 32 threads share 8 cores and your job runs slower</button><button>The job is rejected</button></div>
+    <div class="why" hidden>Slurm pins your job to the cores you asked for. Use <code>-@ "$SLURM_CPUS_PER_TASK"</code> so the two always match.</div></div>
+  <div class="q" data-answer="2"><p>You need to run the same analysis on 600 samples. What is the best way?</p><div class="opts">
+    <button>A loop that calls <code>sbatch</code> 600 times</button><button>Submit them to the <code>high</code> partition so they finish sooner</button><button>One job array with a limit, such as <code>--array=1-600%25</code></button></div>
+    <div class="why" hidden>An array is one submission, and the %25 limit keeps 25 running at a time so others can still get onto the cluster. The <code>high</code> partition would not make them finish sooner: it is the same as <code>normal</code>.</div></div>
+  <div class="q" data-answer="1"><p>You type <code>rm results.csv</code> in the wrong folder and delete a file you needed. How do you get it back?</p><div class="opts">
+    <button>Take it out of the trash</button><button>You can't: <code>rm</code> has no trash and no undo, so keep copies of anything important</button><button>Press Ctrl+Z</button></div>
+    <div class="why" hidden>The command line deletes immediately. Check the folder with <code>pwd</code> and <code>ls</code> before you delete, and keep important data somewhere else as well.</div></div>
+  <div class="q" data-answer="1"><p>You start a Nextflow pipeline that submits each of its tasks to Slurm. What should the head job that runs Nextflow ask for?</p><div class="opts">
+    <button>64 CPUs, because the pipeline is big</button><button>1–2 CPUs and a few GB, for as long as the whole pipeline runs</button><button>Nothing: run it on the login node</button></div>
+    <div class="why" hidden>The head job only coordinates; each task gets its own Slurm job with its own resources. It must keep running until the pipeline finishes, which is often days, and like any long-running program it belongs in a job, not on the login node.</div></div>
+  <div class="q" data-answer="0"><p>In a job array over 40 samples, how does each task know which sample to process?</p><div class="opts">
+    <button>Slurm gives each task a number in <code>$SLURM_ARRAY_TASK_ID</code>, and the script picks that line from a sample list</button><button>Every task processes all 40 samples</button><button>You submit each task separately with a different sample name</button></div>
+    <div class="why" hidden>One submission, 40 tasks. <code>sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt</code> turns task number 7 into the seventh sample name.</div></div>
+  <div class="q" data-answer="0"><p>Your pipeline has finished and you have checked the results. Its work directory holds 3 TB of intermediate files. What now?</p><div class="opts">
+    <button>Delete the work directory</button><button>Keep it in case you need it some day</button><button>Copy it to your home directory to keep it safe</button></div>
+    <div class="why" hidden>Storage is over 90% full on every volume. Once results are checked, intermediate files are clutter that can fill a volume and stop everyone's jobs.</div></div>
+  <div class="q" data-answer="1"><p>A collaborator sends you sequencing data from identifiable patients. What do you do first?</p><div class="opts">
+    <button>Copy it to <code>/shares</code> so the lab can use it</button><button>Ask your PI and IT whether it may be stored on Pines</button><button>Put it in your home directory, where only you can see it</button></div>
+    <div class="why" hidden>Sensitive data needs approval before it goes onto the cluster, wherever on the cluster you put it.</div></div>
+  <div class="q" data-answer="2"><p>A new lab member's account has not been set up yet and they have a deadline. What do you do?</p><div class="opts">
+    <button>Give them your password until their account is ready</button><button>Run their jobs under your account</button><button>Help them request their own account from support@sbpdiscovery.org</button></div>
+    <div class="why" hidden>One person, one account. Sharing a login makes you responsible for everything done with it.</div></div>
+</div>
+
+<h2>Your commitments</h2>
+<p>Check each one to finish basic training. Your checks are saved in this browser only.</p>
+<ul class="check" id="basics-check" data-progress="basics-progress" data-done="basic training complete">
+  <li><label><input type="checkbox" id="ak1"> I will run analysis in Slurm jobs, not on the login node.</label></li>
+  <li><label><input type="checkbox" id="ak2"> I will ask for the CPUs, memory, GPUs and time my work needs, and set my program's threads to match.</label></li>
+  <li><label><input type="checkbox" id="ak3"> I will throttle large batches, cancel jobs I don't need and not leave idle sessions running.</label></li>
+  <li><label><input type="checkbox" id="ak4"> I will keep lab data in lab space, clean up after my runs, and ask before storing sensitive data.</label></li>
+  <li><label><input type="checkbox" id="ak5"> I will not share my account, and I will report anything suspicious.</label></li>
+</ul>
+<p class="progress" id="basics-progress">0 of 5 done</p>
+<p>As soon as your account is active, continue with <a href="#first-session">Module 2, First session on Pines</a>.</p>
+</section>
+
+<!-- ============================ FIRST SESSION ============================ -->
+<section class="view" id="v-first-session" data-title="First session on Pines" hidden>
+<p class="kicker">Module 2 · once your account is active</p>
+<h1>First session on Pines</h1>
+<p class="lede">Module 1, put into practice at the keyboard: log in, run your first jobs, then work through the example yourself, from one test sample to all 40 as an array.</p>
+<div class="meta"><span>7 parts</span><span>60 min</span><span>needs: a Pines account, VPN or institute network</span><span>after: Module 1, Getting Started</span></div>
+
+<div class="note"><b>How this module works</b><p>Watch the video with a terminal open beside it, or work down this page. Each video slide stops when it ends: type the commands, check the result, then press Next. Check the boxes at the bottom as you go.</p><p>Parts 3 to 6 run the example from Module 1: sorting and indexing 40 BAM files. If you don't have BAM files of your own yet, read those parts and try them later; the same steps work for almost any per-sample task. Use your own lab's folder name wherever you see <code>mylab</code>.</p></div>
+
+<h2 class="step-h">1. Log in and look around <span class="min">5 min</span></h2>
+<p>Connect to the VPN if you are off-site. Open a terminal (Terminal on macOS, a Linux shell, or PowerShell on Windows) and log in with your Pines username:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>ssh username@pines
+<span class="p">$ </span>hostname        <span class="c"># pines.burnham.org: the login node, light work only</span>
+<span class="p">$ </span>pwd             <span class="c"># your home directory, /home/username</span>
+<span class="p">$ </span>sinfo           <span class="c"># the partitions and the state of every node</span></code></pre></div>
+<p>If <code>ssh</code> hangs or times out, you are probably not on the VPN. See <a href="#troubleshooting">Troubleshooting</a>. Then find your storage:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>df -h /home /data /shares          <span class="c"># how full each volume is</span>
+<span class="p">$ </span>ls /shares /data/labs              <span class="c"># find your lab's directories</span>
+<span class="p">$ </span>cd /data/labs/mylab                <span class="c"># your lab's project space</span>
+<span class="p">$ </span>ls -lh</code></pre></div>
+
+<h2 class="step-h">2. Your first jobs <span class="min">10 min</span></h2>
+<h3>Run an example in an interactive job</h3>
+<p>IT provides example scripts with test data. Copy them to your home directory, then start an interactive job and run one on a compute node:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>cp -r /opt/SBP/examples ~/examples
+<span class="p">$ </span>cd ~/examples
+<span class="p">$ </span>srun --cpus-per-task=1 --time=00:15:00 --pty bash
+<span class="p">$ </span>hostname                <span class="c"># n0xx: a compute node</span>
+<span class="p">$ </span>./validate_fastq.sh     <span class="c"># checks a small test FASTQ file</span>
+<span class="p">$ </span>exit                    <span class="c"># back to the login node; the CPU is free again</span></code></pre></div>
+<h3>Write and submit a batch job</h3>
+<p>Create <code>hello.sh</code> with <code>nano hello.sh</code> and type or paste this in:</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=hello
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=1G
+#SBATCH --time=00:05:00
+#SBATCH --output=hello-%j.out
+
+echo "Running on $(hostname) as job $SLURM_JOB_ID"
+sleep 60
+echo "Done"</code></pre></div>
+<p>Save with Ctrl+O, Enter, then leave with Ctrl+X, and submit it:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>sbatch hello.sh
+Submitted batch job 1832200</code></pre></div>
+<p>The number is the <b>job ID</b>. <code>%j</code> in the output file name becomes the job ID, so the output goes to <code>hello-1832200.out</code>.</p>
+<h3>Watch it, read it, cancel one</h3>
+<div class="codewrap"><pre><code><span class="p">$ </span>squeue --me                      <span class="c"># PD pending, R running</span>
+<span class="p">$ </span>cat hello-1832200.out            <span class="c"># its output; use your own job ID</span>
+<span class="p">$ </span>sacct -j 1832200                 <span class="c"># COMPLETED, exit code 0:0</span>
+<span class="p">$ </span>sbatch hello.sh                  <span class="c"># submit it again...</span>
+<span class="p">$ </span>scancel 1832201                  <span class="c"># ...and cancel the new job</span></code></pre></div>
+<div class="note"><b>About the example scripts</b><p>The scripts in <code>/opt/SBP/examples</code> have no <code>#SBATCH</code> resource lines, so if you <code>sbatch</code> them as they are, Slurm uses its defaults and writes output to <code>slurm-&lt;jobid&gt;.out</code>. Give the resources on the command line instead: <code>sbatch --cpus-per-task=1 --time=00:15:00 validate_fastq.sh</code>. <code>gpu_example.sh</code> also needs <code>--partition=gpu-normal --gres=gpu:1</code>.</p></div>
+
+<h2 class="step-h">3. Our example: test one sample <span class="min">10 min</span></h2>
+<p>Go to the project folder that holds the <code>bams/</code> folder, start an interactive job with 4 CPUs for up to an hour, put <code>samtools</code> on your path (it is installed under <code>/opt/apps</code> but not on the path by default), and sort one sample, wrapped in <code>/usr/bin/time -v</code>:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>cd /data/labs/mylab/project
+<span class="p">$ </span>srun --cpus-per-task=4 --time=01:00:00 --pty bash
+<span class="p">$ </span>export PATH=/opt/apps/samtools-1.20/bin:$PATH
+<span class="p">$ </span>/usr/bin/time -v samtools sort -@ 4 -o test.bam bams/S01.bam 2&gt; time.log
+<span class="p">$ </span>exit                                <span class="c"># give the CPUs back</span></code></pre></div>
+<p>Then read the two numbers that matter (example output; yours will differ):</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>grep -E "Maximum resident|Elapsed" time.log
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:12.40
+	Maximum resident set size (kbytes): 3412880        <span class="c"># about 3.4 GB</span></code></pre></div>
+<p>Six minutes and 3.4 GB means each sample asks for 4 CPUs, 8 GB and one hour, as in Module 1. Size the job from your own numbers.</p>
+
+<h2 class="step-h">4. Our example: the batch job <span class="min">10 min</span></h2>
+<p>Create <code>sort.sh</code> with <code>nano sort.sh</code>, paste this in, and change the CPUs, memory and time to what you measured:</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort-S01
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=4             <span class="c"># matches the 4 threads below</span>
+#SBATCH --mem=8G                      <span class="c"># measured 3.4 GB, plus headroom</span>
+#SBATCH --time=01:00:00               <span class="c"># measured 6 minutes, plus a generous margin</span>
+#SBATCH --output=sort-%j.out
+set -euo pipefail                     <span class="c"># stop at the first error</span>
+
+export PATH=/opt/apps/samtools-1.20/bin:$PATH
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted/S01.bam bams/S01.bam
+samtools index sorted/S01.bam</code></pre></div>
+<p>Make the output folder first (Slurm will not create it, and the job fails without it), then submit and watch:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>mkdir -p sorted
+<span class="p">$ </span>sbatch sort.sh
+Submitted batch job 1832200
+<span class="p">$ </span>squeue --me                <span class="c"># ST: PD pending (last column says why), R running</span>
+<span class="p">$ </span>tail sort-1832200.out      <span class="c"># what it has printed so far</span>
+<span class="p">$ </span>sacct -j 1832200           <span class="c"># COMPLETED or FAILED, and the exit code (0:0 is success)</span>
+<span class="p">$ </span>ls -lh sorted              <span class="c"># S01.bam and S01.bam.bai</span></code></pre></div>
+
+<h2 class="step-h">5. Our example: all 40 samples as an array <span class="min">10 min</span></h2>
+<p>Save this as <code>sort-array.sh</code>:</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort
+#SBATCH --array=1-40%10               <span class="c"># 40 tasks, at most 10 running at once</span>
+#SBATCH --cpus-per-task=4             <span class="c"># each task: sized for one sample, as before</span>
+#SBATCH --mem=8G
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/sort-%A_%a.out  <span class="c"># %A = array job ID, %a = task number</span>
+set -euo pipefail
+
+export PATH=/opt/apps/samtools-1.20/bin:$PATH
+S=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)   <span class="c"># line N of the sample list</span>
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted/$S.bam bams/$S.bam
+samtools index sorted/$S.bam</code></pre></div>
+<p>Make the list of samples, test one task, then submit them all. <code>|</code> (a pipe) sends one command's output to the next and <code>&gt;</code> saves it in a file. An option on the command line, such as <code>--array=1</code>, overrides the same line in the script:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>ls bams | sed 's/\.bam$//' &gt; samples.txt   <span class="c"># S01, S02, … one per line</span>
+<span class="p">$ </span>wc -l samples.txt                         <span class="c"># 40: must match --array=1-40</span>
+<span class="p">$ </span>mkdir -p logs sorted                      <span class="c"># Slurm will not create folders</span>
+<span class="p">$ </span>sbatch --array=1 sort-array.sh            <span class="c"># test task 1 first</span>
+<span class="p">$ </span>sbatch sort-array.sh                      <span class="c"># then all 40</span>
+Submitted batch job 1832300
+<span class="p">$ </span>squeue --me                               <span class="c"># the array shows as one job</span>
+<span class="p">$ </span>scancel 1832300_7                         <span class="c"># cancel task 7; scancel 1832300 cancels them all</span></code></pre></div>
+
+<h2 class="step-h">6. Check and tidy up <span class="min">5 min</span></h2>
+<div class="codewrap"><pre><code><span class="p">$ </span>sacct -j 1832300 -X                 <span class="c"># one line per task: all COMPLETED, exit code 0:0</span>
+<span class="p">$ </span>ls sorted/*.bai | wc -l             <span class="c"># 40 indexes</span>
+<span class="p">$ </span>du -sh bams sorted logs             <span class="c"># what each folder takes up</span>
+<span class="p">$ </span>rm test.bam time.log                <span class="c"># the test files</span>
+<span class="p">$ </span>rm -r logs                          <span class="c"># the logs, once you are done with them</span></code></pre></div>
+<div class="warn"><b>Before you delete the originals</b><p>Delete the unsorted BAM files only when you know a copy of the originals is kept somewhere else. <code>rm</code> has no trash and no undo.</p></div>
+
+<h2 class="step-h">7. Jupyter in a job <span class="min">10 min</span></h2>
+<p>Copy the Jupyter script from <a href="#recipes">Recipes</a> and submit it with <code>sbatch jupyter.sh</code>. When it starts, its log shows the node, port and token:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>cat jupyter-&lt;jobid&gt;.log               <span class="c"># on Pines: node, port and token</span>
+<span class="p">$ </span>ssh -N -L 9123:n003:9123 username@pines  <span class="c"># on your computer, in a second terminal</span></code></pre></div>
+<p>Open <code>localhost:9123</code> in your browser and paste the token. When you are done, <code>scancel</code> the job so its CPUs go back to the pool.</p>
+
+<h2>Check your work</h2>
+<p>Check each item when you have done it on Pines. Your checks are saved in this browser only.</p>
+<ul class="check" id="first-check" data-progress="first-progress" data-done="ready to work on Pines">
+  <li><label><input type="checkbox" id="bc1"> I logged in with <code>ssh username@pines</code> and ran <code>hostname</code>.</label></li>
+  <li><label><input type="checkbox" id="bc2"> I ran <code>df -h /home /data /shares</code> and found my lab's space.</label></li>
+  <li><label><input type="checkbox" id="bc3"> I ran an example in an interactive job, saw a compute node's name, and exited.</label></li>
+  <li><label><input type="checkbox" id="bc4"> I submitted <code>hello.sh</code> with <code>sbatch</code> and read its output file.</label></li>
+  <li><label><input type="checkbox" id="bc5"> I found my job in <code>sacct</code> and cancelled a job with <code>scancel</code>.</label></li>
+  <li><label><input type="checkbox" id="bc6"> I tested one sample in an interactive job and measured its time and memory.</label></li>
+  <li><label><input type="checkbox" id="bc7"> I sized, submitted and checked a batch job, then ran an array with a limit.</label></li>
+  <li><label><input type="checkbox" id="bc8"> I checked my results and deleted the files I no longer needed.</label></li>
+</ul>
+<p class="progress" id="first-progress">0 of 8 done</p>
+<p>You are ready to use Pines. Start new work from <a href="#recipes">Recipes</a>, and take an advanced module when your work calls for it, starting with <a href="#jobs">Submitting and monitoring jobs</a> and <a href="#sizing">Sizing jobs and sharing</a>.</p>
+</section>
+
+<!-- ============================ CONNECTING ============================ -->
+<section class="view" id="v-connecting" data-title="Connecting and moving data" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Connecting and moving data</h1>
+<p class="lede">Log in without typing a password, give Pines a short name, copy data in and out efficiently, and keep long sessions alive.</p>
+<div class="meta"><span>25 min</span><span>after: Getting Started</span></div>
+
+<h2>Network requirements</h2>
+<p>Pines is reachable only from an institute device on the institute network or VPN. The name <code>pines</code> resolves on that network; the full name is <code>pines.burnham.org</code>.</p>
+
+<h2>Log in with an SSH key</h2>
+<p>A key saves typing your password and is needed by tools that connect for you, such as VS Code Remote and <code>rsync</code> in scripts. On your own computer (macOS, Linux or Windows PowerShell):</p>
+<div class="codewrap"><pre><code><span class="c"># 1. Make a key pair, if you do not already have ~/.ssh/id_ed25519</span>
+ssh-keygen -t ed25519 -C "username@pines"
+
+<span class="c"># 2. Copy the public key to Pines (macOS and Linux)</span>
+ssh-copy-id username@pines
+
+<span class="c"># 2. On Windows PowerShell, instead:</span>
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh username@pines "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"</code></pre></div>
+<p>Set a passphrase on the key. On macOS, the config below stores it in your keychain so you type it once.</p>
+
+<h3>A short name with ~/.ssh/config</h3>
+<p>Add this block to <code>~/.ssh/config</code> on your computer:</p>
+<div class="codewrap"><pre><code>Host pines
+  HostName pines.burnham.org
+  User username
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 60
+  AddKeysToAgent yes
+  UseKeychain yes        <span class="c"># macOS only; delete this line elsewhere</span></code></pre></div>
+<p>Now <code>ssh pines</code>, <code>scp file pines:</code> and <code>rsync … pines:</code> all work without your username. <code>ServerAliveInterval</code> stops idle connections from dropping.</p>
+
+<h2>Copying data in and out</h2>
+<p>Run these on <b>your computer</b>, not on Pines. Bundle many small files into one archive first; transfers of thousands of small files are slow.</p>
+<div class="codewrap"><pre><code><span class="c"># one file to your home directory</span>
+scp results.csv pines:
+
+<span class="c"># a folder to lab space, resumable and only copying what changed</span>
+rsync -avP data/ pines:/shares/labname/project/data/
+
+<span class="c"># results back to your computer</span>
+rsync -avP pines:/data/labs/labname/project/output/ ./output/
+
+<span class="c"># bundle a folder first (on Pines), then copy one file</span>
+tar -czf output.tar.gz output/</code></pre></div>
+<p>For very large or external transfers, Pines has Globus, Aspera, rclone and the AWS CLI; see the <a href="#software">software catalog</a>. Run big transfers inside a Slurm job or a <code>tmux</code> session so they survive a dropped connection.</p>
+
+<h2>Keep sessions alive with tmux</h2>
+<p><code>tmux</code> keeps a terminal running on the login node after you disconnect. It is for light work: watching jobs, editing, running transfers. Heavy work still goes in Slurm jobs.</p>
+<div class="codewrap"><pre><code>tmux new -s work        <span class="c"># start a session named work</span>
+<span class="c"># ... detach with Ctrl+B, then D ...</span>
+tmux ls                 <span class="c"># list sessions</span>
+tmux attach -t work     <span class="c"># reattach later, even from another computer</span></code></pre></div>
+
+<h2>Jupyter on a compute node</h2>
+<p>Run the notebook server as a batch job and reach it through an SSH tunnel. Python 3.13.7 in <code>/opt/apps</code> includes Jupyter.</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=jupyter
+#SBATCH --cpus-per-task=4
+#SBATCH --time=08:00:00
+#SBATCH --output=jupyter-%j.log
+
+export PATH=/opt/apps/Python-3.13.7/bin:$PATH
+unset XDG_RUNTIME_DIR
+PORT=9123                       <span class="c"># pick your own number between 9000 and 9999</span>
+echo "Node: $(hostname)  Port: $PORT"
+jupyter lab --no-browser --ip=$(hostname -i) --port=$PORT</code></pre></div>
+<p>After <code>sbatch jupyter.sh</code>, read the node name and the token from <code>jupyter-&lt;jobid&gt;.log</code>. Then, on your computer:</p>
+<div class="codewrap"><pre><code>ssh -N -L 9123:n003:9123 pines     <span class="c"># use your node and port</span></code></pre></div>
+<p>Open <code>http://localhost:9123</code> and paste the token. When finished, <code>scancel</code> the job so its CPUs are freed. If the page never loads, someone else is probably using your port; pick another.</p>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="conn">
+  <li><label><input type="checkbox" id="cc1"> <code>ssh pines</code> logs me in without a password prompt.</label></li>
+  <li><label><input type="checkbox" id="cc2"> I copied a folder to my lab space with <code>rsync -avP</code>.</label></li>
+  <li><label><input type="checkbox" id="cc3"> I detached from and reattached to a <code>tmux</code> session.</label></li>
+</ul>
+</section>
+
+<!-- ============================ STORAGE ============================ -->
+<section class="view" id="v-storage" data-title="Storage and your files" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Storage and your files</h1>
+<p class="lede">Pines has three storage systems with different jobs. Knowing which is which keeps your data safe and keeps the volumes from filling up.</p>
+<div class="meta"><span>25 min</span><span>after: Getting Started</span></div>
+
+<h2>The volumes</h2>
+<div class="tbl"><table>
+<tr><th>Path</th><th>Real location</th><th>Size · used (16 Nov 2026)</th><th>Use it for</th></tr>
+<tr><td><code>/home/username</code></td><td>NFS server fs001 (<code>/net/fs001/pool0/home</code>)</td><td class="num">159 TB · 96%</td><td>Scripts, configs, small personal files, software you install</td></tr>
+<tr><td><code>/shares/labname</code></td><td>BeeGFS parallel file system (<code>/mnt/beegfs/shares</code>)</td><td class="num">1.5 PB · 91%</td><td>Lab primary data; the wiki asks labs to keep primary data here</td></tr>
+<tr><td><code>/data/labs/labname</code></td><td>NFS server fs002 (<code>/net/fs002/data</code>)</td><td class="num">230 TB · 98%</td><td>Lab project data, references, pipeline work and output directories</td></tr>
+<tr><td><code>/tmp</code> on a compute node</td><td>The node's local disk</td><td class="num">~860 GB per node, shared by all jobs on it</td><td>Short-lived scratch files during a job; delete them before the job ends</td></tr>
+</table></div>
+<p>There is no cluster-wide <code>/scratch</code>. 34 labs have a folder in <code>/shares</code> and 35 in <code>/data/labs</code>.</p>
+<div class="warn"><b>Symlinks matter inside containers</b><p><code>/home</code> and <code>/data</code> are symbolic links to <code>/net/fs001/…</code> and <code>/net/fs002/…</code>. Some containerised tools only see the real path. If a tool in a container says it cannot find a file under <code>/data</code>, give it the <code>/net/fs002/data/…</code> path instead. See <a href="#containers">Containers</a>.</p></div>
+
+<h2>Allocation and backups</h2>
+<p>The wiki gives each lab a standard 20 TB in total across <code>/home</code> and <code>/shares</code>, with more available to buy. It says home directories under 1 TB are meant to be backed up, but backups are not guaranteed.</p>
+<div class="todo"><b>To confirm with IT</b><p>Whether the 20 TB allocation also covers <code>/data/labs</code>; whether anything is backed up now that <code>/home</code> moved to the fs001 NFS server; how to check your lab's usage against its allocation. Until then, treat nothing on Pines as backed up: keep a copy of irreplaceable data elsewhere.</p></div>
+
+<h2>Check usage</h2>
+<div class="codewrap"><pre><code>df -h /home /data /shares                 <span class="c"># how full each volume is</span>
+du -sh ~                                  <span class="c"># total size of your home directory</span>
+du -h --max-depth=1 /data/labs/labname | sort -h | tail -15   <span class="c"># biggest folders</span>
+find /data/labs/labname -user $USER -size +10G -printf '%s\t%p\n' | sort -n | tail   <span class="c"># your biggest files</span></code></pre></div>
+<p><code>du</code> on a big lab folder can take many minutes. Run it in an interactive job, not on the login node.</p>
+
+<h2>Cleanup habits</h2>
+<ul>
+  <li>Delete pipeline work directories once a run has finished and its outputs are checked. A single genomics run can leave tens of gigabytes behind.</li>
+  <li>Compress text outputs you keep: <code>gzip</code> or <code>bgzip</code> for VCF and FASTQ, <code>tar -czf</code> for folders.</li>
+  <li>Keep one copy of each reference genome per lab, not one per person.</li>
+  <li>Clean your container and package caches now and then: <code>apptainer cache clean</code>, <code>conda clean --all</code>, <code>pip cache purge</code>.</li>
+</ul>
+
+<h2>Permissions and sharing</h2>
+<div class="codewrap"><pre><code>ls -l file                       <span class="c"># owner, group and permissions</span>
+chmod g+rw file                  <span class="c"># let your lab group read and write</span>
+chmod -R g+rX folder/            <span class="c"># let the group read a folder tree</span>
+id                               <span class="c"># your user and the groups you belong to</span></code></pre></div>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="stor">
+  <li><label><input type="checkbox" id="sc1"> I know the path of my lab's folder in both <code>/shares</code> and <code>/data/labs</code>.</label></li>
+  <li><label><input type="checkbox" id="sc2"> I listed the 15 biggest folders in my lab space from an interactive job.</label></li>
+</ul>
+</section>
+
+<!-- ============================ JOBS ============================ -->
+<section class="view" id="v-jobs" data-title="Submitting and monitoring jobs" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Submitting and monitoring jobs</h1>
+<p class="lede">Write batch scripts that ask for exactly what they need, choose a partition, run hundreds of similar tasks as one array, chain jobs, and read what the queue is telling you.</p>
+<div class="meta"><span>45 min</span><span>after: Getting Started</span><span>Slurm 21.08.5</span></div>
+
+<h2>Anatomy of a batch script</h2>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=align-S01          <span class="c"># name shown in squeue</span>
+#SBATCH --partition=normal            <span class="c"># normal (default) or gpu-normal</span>
+#SBATCH --cpus-per-task=8             <span class="c"># CPU cores for this job</span>
+#SBATCH --mem=60G                     <span class="c"># memory you expect to use (see Sizing)</span>
+#SBATCH --time=06:00:00               <span class="c"># expected run time, HH:MM:SS or D-HH:MM:SS</span>
+#SBATCH --output=logs/%x-%j.out       <span class="c"># %x = job name, %j = job ID</span>
+#SBATCH --error=logs/%x-%j.err        <span class="c"># omit to send errors to the .out file</span>
+
+set -euo pipefail                     <span class="c"># stop at the first error</span>
+echo "Job $SLURM_JOB_ID on $(hostname), $SLURM_CPUS_PER_TASK CPUs"
+
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o S01.sorted.bam S01.bam</code></pre></div>
+<p>The <code>logs</code> folder must exist before you submit; Slurm will not create it. Use <code>$SLURM_CPUS_PER_TASK</code> to tell your program how many threads to use, so the request and the program never disagree.</p>
+<p>Any <code>#SBATCH</code> option can also go on the command line, where it overrides the script: <code>sbatch --cpus-per-task=16 align.sh</code>. For a one-line command, skip the script: <code>sbatch -c 4 --wrap "gzip big.vcf"</code>.</p>
+
+<h2>Partitions and priority</h2>
+<p>Use <code>normal</code> (the default) for CPU work and <code>gpu-normal</code> for GPU work. Two more CPU partitions, <code>low</code> and <code>high</code>, contain the <b>same 12 nodes</b> as <code>normal</code> and, today, behave exactly like it.</p>
+<div class="tbl"><table>
+<tr><th>Partition</th><th>Nodes</th><th>Use it for</th></tr>
+<tr><td><code>normal</code> (default)</td><td>n001–n012</td><td>All CPU work</td></tr>
+<tr><td><code>gpu-normal</code></td><td>gpu001–gpu006</td><td>Jobs that use GPUs</td></tr>
+<tr><td><code>low</code></td><td>n001–n012</td><td>Nothing yet: no lower priority in practice</td></tr>
+<tr><td><code>high</code></td><td>n001–n012</td><td>Nothing: the same as <code>normal</code>, with no higher priority in practice</td></tr>
+</table></div>
+<p><b>Why <code>low</code> and <code>high</code> make no difference.</b> Each partition is configured with a QOS (quality of service) whose priority looks like it should matter: 10 for <code>low</code>, 50 for <code>normal</code>, 100 for <code>high</code>. But Slurm 21.08 ranks a job by the QOS the <em>job</em> carries, not the partition's, and every account on Pines may only use QOS <code>normal</code>. So every job gets the same QOS score, about 50,000 of its priority. A test in November 2026 confirmed it: identical jobs submitted to <code>low</code>, <code>normal</code> and <code>high</code> all received the same priority.</p>
+<p><b>What does decide your place in the queue.</b> Fair share comes first: users who have run less recently go ahead of heavy users, and the effect fades with a 7-day half-life. After that, the time a job has waited counts a little. Most of the time, though, a job waits because no single node has room for it, not because of priority. See your own standing with <code>sprio -u $USER</code> (pending jobs) and <code>sshare -U</code> (your fair-share factor).</p>
+<div class="todo"><b>To confirm with IT</b><p>What <code>low</code> and <code>high</code> are meant for, and who may use <code>high</code>. Making them work would need a change to the Slurm setup. Until then, use <code>normal</code>, and throttle big batches with an array limit instead.</p></div>
+
+<h2>Interactive work</h2>
+<div class="codewrap"><pre><code>srun -c 4 --pty bash                         <span class="c"># a shell on a compute node with 4 CPUs</span>
+srun -p gpu-normal --gres=gpu:1 -c 8 --pty bash   <span class="c"># a shell with one GPU</span>
+salloc -c 8 --time=2:00:00                   <span class="c"># reserve CPUs, then run steps with srun</span></code></pre></div>
+
+<h2>Job arrays: many similar tasks</h2>
+<p>An array runs the same script many times with a different <code>$SLURM_ARRAY_TASK_ID</code> each time. It is one submission, one line in <code>squeue</code> and easy to cancel. Arrays on Pines can have up to 1,001 tasks (indices 0–1000).</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=fastqc
+#SBATCH --array=1-24%8                <span class="c"># tasks 1 to 24, at most 8 running at once</span>
+#SBATCH --cpus-per-task=2
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/%x-%A_%a.out    <span class="c"># %A = array job ID, %a = task index</span>
+
+SAMPLE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)   <span class="c"># line N of samples.txt</span>
+/opt/apps/FastQC/fastqc -t 2 -o qc/ "fastq/${SAMPLE}.fastq.gz"</code></pre></div>
+<p>The <code>%8</code> throttle keeps one array from filling the cluster. Cancel one task with <code>scancel 1832300_7</code>, or the whole array with <code>scancel 1832300</code>.</p>
+
+<h2>Dependencies: run B after A</h2>
+<div class="codewrap"><pre><code>A=$(sbatch --parsable step1.sh)
+B=$(sbatch --parsable --dependency=afterok:$A step2.sh)    <span class="c"># only if step1 succeeded</span>
+sbatch --dependency=afterany:$B cleanup.sh                  <span class="c"># whatever happened to step2</span></code></pre></div>
+<p><code>--parsable</code> makes <code>sbatch</code> print only the job ID. A job whose dependency failed stays pending with reason <code>DependencyNeverSatisfied</code>; cancel it.</p>
+
+<h2>Reading the queue</h2>
+<div class="codewrap"><pre><code>squeue -u $USER                                 <span class="c"># your jobs</span>
+squeue -u $USER -o "%.10i %.20j %.8T %.10M %.4C %R"   <span class="c"># ID, name, state, run time, CPUs, node or reason</span>
+squeue -p normal -t PD | wc -l                  <span class="c"># how many jobs are waiting in normal</span>
+squeue -u $USER --start                         <span class="c"># Slurm's estimate of when pending jobs start</span>
+scontrol show job 1832200                       <span class="c"># everything about one job</span>
+sinfo -N -o "%N %T %C"                          <span class="c"># each node: state and CPUs allocated/idle/other/total</span></code></pre></div>
+<p>Common reasons a job is pending:</p>
+<div class="tbl"><table>
+<tr><th>Reason</th><th>Meaning</th><th>What to do</th></tr>
+<tr><td><code>Priority</code></td><td>Higher-priority jobs are ahead</td><td>Wait</td></tr>
+<tr><td><code>Resources</code></td><td>You are next; the CPUs, memory or GPUs are not free yet</td><td>Wait, or ask for less</td></tr>
+<tr><td><code>Dependency</code></td><td>Waiting for another job</td><td>Wait</td></tr>
+<tr><td><code>DependencyNeverSatisfied</code></td><td>The job it depends on failed</td><td>Cancel and fix the first job</td></tr>
+<tr><td><code>ReqNodeNotAvail</code></td><td>A node you asked for is down or drained</td><td>Remove <code>--nodelist</code>, or add <code>--exclude</code></td></tr>
+</table></div>
+
+<h2>After a job ends</h2>
+<div class="codewrap"><pre><code>sacct -j 1832200                                          <span class="c"># state and exit code</span>
+sacct -u $USER -S today -o JobID,JobName%20,State,ExitCode,Elapsed,NCPUS,NodeList
+sacct -u $USER -S 2026-11-01 -s FAILED                     <span class="c"># failures since a date</span></code></pre></div>
+<p><code>ExitCode 0:0</code> means success. The first number is your program's exit code; the second is the signal that killed it, if any. Pines does not record memory use, so <code>sacct</code>'s <code>MaxRSS</code> column is always empty; <a href="#sizing">Sizing</a> shows how to measure memory yourself.</p>
+
+<h2>Changing and cancelling jobs</h2>
+<div class="codewrap"><pre><code>scancel 1832200                     <span class="c"># one job</span>
+scancel -u $USER -t PENDING         <span class="c"># all your pending jobs</span>
+scancel -n align-S01                <span class="c"># by name</span>
+scontrol hold 1832200               <span class="c"># keep a pending job from starting</span>
+scontrol release 1832200
+scontrol update job 1832200 TimeLimit=12:00:00   <span class="c"># you can shorten, not lengthen</span></code></pre></div>
+
+<h2>The live dashboard</h2>
+<p>Grafana is a set of web dashboards that graph the state of Pines live and over time: CPU allocation, node load and memory, and running and waiting jobs. Open the <a href="http://pines:53000/d/bX7jn6dZk/slurm-dashboard" target="_blank" rel="noopener">SLURM dashboard</a> to see how busy the cluster is, and <a href="http://pines:53000/d/rYdddlPWj/node-analysis" target="_blank" rel="noopener">Node Analysis</a> to see a node's real memory use while your job runs. IT can give you the read-only login. All the dashboards are listed, with links, under <a href="#resources">Compute resources</a>.</p>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="jobs">
+  <li><label><input type="checkbox" id="jc1"> I ran a 10-task array with a throttle and found each task's output file.</label></li>
+  <li><label><input type="checkbox" id="jc2"> I chained two jobs with <code>--dependency=afterok</code>.</label></li>
+  <li><label><input type="checkbox" id="jc3"> I listed today's jobs with <code>sacct</code> and read their exit codes.</label></li>
+  <li><label><input type="checkbox" id="jc4"> I found a running job's node in Grafana.</label></li>
+</ul>
+</section>
+
+<!-- ============================ SIZING ============================ -->
+<section class="view" id="v-sizing" data-title="Sizing jobs and sharing" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Sizing jobs and sharing</h1>
+<p class="lede">Slurm on Pines enforces less than on most clusters. That makes it easy to start jobs and easy to hurt other people's. Here is what is and is not enforced, and how to size jobs well.</p>
+<div class="meta"><span>20 min</span><span>after: Submitting and monitoring jobs</span></div>
+
+<h2>What Slurm enforces here</h2>
+<div class="tbl"><table>
+<tr><th>Resource</th><th>On Pines</th><th>What it means for you</th></tr>
+<tr><td>CPUs</td><td><b>Allocated and pinned</b> (<code>CR_CPU</code>, cgroups)</td><td>You get the cores you ask for; extra threads share those cores and slow you down</td></tr>
+<tr><td>Memory</td><td><b>Not allocated, not limited, not measured</b> (no default, accounting off)</td><td>Slurm will put jobs on a node whatever their memory; a job can use more than it asked for and starve its neighbours</td></tr>
+<tr><td>Time</td><td><b>No limit</b> and no default</td><td>Jobs run until they finish; set <code>--time</code> anyway</td></tr>
+<tr><td>GPUs</td><td><b>Allocated, not isolated</b></td><td>See <a href="#gpu">GPU computing</a>: you must stay on the GPUs you were given</td></tr>
+<tr><td>Jobs per user</td><td>No per-user limit; 10,000 jobs cluster-wide</td><td>Throttle arrays and pipelines yourself</td></tr>
+</table></div>
+
+<h2>Sizing memory without enforcement</h2>
+<p>Each CPU node has 64 cores and about 503 GB of usable memory, roughly <b>7.8 GB per core</b>. Because Slurm does not track memory, the safe habit is to ask for CPUs in proportion to the memory you need:</p>
+<div class="codewrap"><pre><code>cores to request = max(cores your program uses, memory needed in GB ÷ 7.8)</code></pre></div>
+<p>A single-threaded job that needs 60 GB should ask for 8 CPUs. That keeps the node from being packed with more memory demand than it has. Still put <code>--mem</code> in your scripts: it documents your intent and will start to matter if IT turns memory tracking on.</p>
+
+<h3>Measure what you actually use</h3>
+<p>Since <code>sacct</code> cannot tell you, wrap the command:</p>
+<div class="codewrap"><pre><code>/usr/bin/time -v samtools sort -@ 8 -o out.bam in.bam 2&gt; time.log
+grep -E "Maximum resident|Elapsed" time.log</code></pre></div>
+<p>“Maximum resident set size” is the peak memory in kilobytes. Run a small test first, then size the full job from it. While a job runs, <code>srun --jobid=&lt;jobid&gt; --overlap top -b -n1 -u $USER</code> or Grafana's <a href="http://pines:53000/d/rYdddlPWj/node-analysis" target="_blank" rel="noopener">Node Analysis</a> dashboard show live use.</p>
+
+<h2>Sizing CPUs</h2>
+<ul>
+  <li>Most tools stop speeding up past 8–16 threads. Two 16-CPU jobs usually finish sooner than one 32-CPU job doing the same work.</li>
+  <li>Smaller requests start sooner on a busy cluster: a 4-CPU job fits in gaps a 32-CPU job cannot.</li>
+  <li>A whole node (<code>-c 64</code>) can wait a long time; ask for one only if you need it.</li>
+</ul>
+
+<h2>Being a good neighbour</h2>
+<ul>
+  <li>Throttle arrays (<code>--array=1-500%20</code>) and pipeline managers so one person does not hold every core.</li>
+  <li>Throttle big batches with an array limit, such as <code>%25</code>. (The <code>low</code> partition doesn't lower your priority, so it is no substitute.)</li>
+  <li>Cancel jobs you no longer need, including forgotten interactive sessions and Jupyter servers.</li>
+  <li>Keep node-local <code>/tmp</code> clean: delete what your job wrote there before it ends.</li>
+  <li>Check the <a href="http://pines:53000/d/bX7jn6dZk/slurm-dashboard" target="_blank" rel="noopener">SLURM dashboard</a> in Grafana before launching hundreds of jobs; if the cluster is full, start a few and add more later.</li>
+</ul>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="size">
+  <li><label><input type="checkbox" id="zc1"> I measured a program's peak memory with <code>/usr/bin/time -v</code> and sized a job from it.</label></li>
+</ul>
+</section>
+
+<!-- ============================ TOOLS ============================ -->
+<section class="view" id="v-tools" data-title="Available tools" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Available tools</h1>
+<p class="lede">Find the software already installed on Pines, set up Python and R, install your own packages, and use environment modules for compilers and MPI.</p>
+<div class="meta"><span>30 min</span><span>after: Getting Started</span></div>
+
+<h2>Where software lives</h2>
+<p>Shared software is in <code>/opt/apps</code>, one folder per tool and version, and is visible from every node. Some tools are run through small wrapper commands in <code>/opt/apps/bin</code>, many of which start an Apptainer container for you. None of this is on your <code>PATH</code> by default. The full list is in the <a href="#software">software catalog</a>.</p>
+<div class="codewrap"><pre><code>ls /opt/apps                       <span class="c"># everything installed</span>
+ls /opt/apps/bin                   <span class="c"># wrapper commands</span>
+/opt/apps/samtools-1.20/bin/samtools --version    <span class="c"># run a tool by its full path</span></code></pre></div>
+
+<h2>Set up your PATH once</h2>
+<p>Add the tools you use to <code>~/.bashrc</code>, then run <code>source ~/.bashrc</code> or log in again:</p>
+<div class="codewrap"><pre><code><span class="c"># in ~/.bashrc</span>
+export PATH=/opt/apps/bin:/opt/apps/Python-3.13.7/bin:/opt/apps/R-4.5.0/bin:$PATH
+export PATH=/opt/apps/samtools-1.20/bin:/opt/apps/bcftools-1.21/bin:$PATH</code></pre></div>
+<p>Batch jobs inherit the environment you submit from, so tools on your <code>PATH</code> at submission are on it in the job. Writing full paths in job scripts makes them reproducible regardless.</p>
+
+<h2>Python</h2>
+<p>The system Python is <code>/usr/bin/python3</code> (Ubuntu 22.04). Newer versions are in <code>/opt/apps</code>: 3.8.1, 3.11.11, 3.12.2 and 3.13.7. Use a <b>virtual environment</b> for your own packages:</p>
+<div class="codewrap"><pre><code>/opt/apps/Python-3.13.7/bin/python3 -m venv ~/venvs/rnaseq
+source ~/venvs/rnaseq/bin/activate
+pip install pandas scanpy
+<span class="c"># in job scripts: source ~/venvs/rnaseq/bin/activate before running python</span></code></pre></div>
+<div class="warn"><b>Wiki correction</b><p>The wiki suggests <code>pip install --target ~/python_local</code>. That works only if you also set <code>export PYTHONPATH=~/python_local:$PYTHONPATH</code>. A virtual environment is simpler.</p></div>
+
+<h2>R</h2>
+<p>R 4.5.0 and 4.3.2 are in <code>/opt/apps</code>. Many packages are preinstalled; list them with <code>Rscript -e 'writeLines(rownames(installed.packages()))'</code>. Packages you install go in your personal library under <code>~/R</code>. Run R scripts in jobs with <code>/opt/apps/R-4.5.0/bin/Rscript analysis.R</code>.</p>
+
+<h2>Conda</h2>
+<p>Miniforge (conda 24.11) is installed at <code>/opt/apps/miniforge3</code>. Create environments in your own space; you cannot write to the shared install.</p>
+<div class="codewrap"><pre><code>source /opt/apps/miniforge3/etc/profile.d/conda.sh
+conda create -p /data/labs/labname/envs/scvi -c conda-forge -c bioconda python=3.11 scvi-tools
+conda activate /data/labs/labname/envs/scvi</code></pre></div>
+<p>Environments are large; putting them in lab space (<code>-p</code>) instead of <code>~/.conda</code> keeps your home directory small and lets lab members share one environment. In job scripts, repeat the <code>source</code> and <code>conda activate</code> lines.</p>
+
+<h2>Environment modules</h2>
+<p>Compilers and MPI libraries are provided as modules. The <code>module</code> command exists only in login shells, so it works when you are logged in but not in a plain job script.</p>
+<div class="codewrap"><pre><code>module avail                       <span class="c"># openmpi, AMD AOCC, Intel oneAPI (compilers, MKL, MPI)</span>
+module list                        <span class="c"># openmpi/4.1.5_gnu is loaded by default</span>
+module load mkl/latest</code></pre></div>
+<p>In a batch script, start with <code>#!/bin/bash -l</code> (a login shell) so <code>module</code> is defined.</p>
+
+<h2>Java</h2>
+<p>The default <code>java</code> is OpenJDK 11. Java 17 is provided as a container at <code>/opt/apps/java17/java</code>. Tools that need Java 17 or newer on the host, such as current Nextflow, need their own JDK; see <a href="#workflows">Workflow managers</a>.</p>
+
+<h2>Installing your own software</h2>
+<p>You do not have administrator rights. Your options, in order of preference:</p>
+<ol>
+  <li>Check <code>/opt/apps</code> and the <a href="#software">catalog</a>.</li>
+  <li>Use a container from Docker Hub, Quay or BioContainers (see <a href="#containers">Containers</a>). Most bioinformatics tools have one.</li>
+  <li>Install with conda or pip into your own environment.</li>
+  <li>Build from source into <code>~/.local</code> (<code>./configure --prefix=$HOME/.local</code>).</li>
+  <li>Ask IT to install it for everyone if many people will use it.</li>
+</ol>
+<div class="todo"><b>To confirm with IT</b><p>How to request a shared install, and whether there is a maintained list of installed software and versions.</p></div>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="tools">
+  <li><label><input type="checkbox" id="tc1"> I created a Python virtual environment, installed a package and imported it in a batch job.</label></li>
+  <li><label><input type="checkbox" id="tc2"> I listed the available modules.</label></li>
+</ul>
+</section>
+
+<!-- ============================ CONTAINERS ============================ -->
+<section class="view" id="v-containers" data-title="Containers" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Containers</h1>
+<p class="lede">Apptainer (formerly Singularity) runs software packaged with everything it needs, without administrator rights. It is the most reliable way to get a tool working on Pines.</p>
+<div class="meta"><span>30 min</span><span>after: Available tools</span><span>Apptainer 1.2.5</span></div>
+
+<h2>Run a tool from a container</h2>
+<div class="codewrap"><pre><code><span class="c"># pull an image once into a .sif file (do this in a job or interactive session)</span>
+apptainer pull samtools_1.21.sif docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0
+
+<span class="c"># run a command inside it</span>
+apptainer exec samtools_1.21.sif samtools --version
+
+<span class="c"># open a shell inside it to look around</span>
+apptainer shell samtools_1.21.sif</code></pre></div>
+<p>Keep your <code>.sif</code> files in lab space, for example <code>/data/labs/labname/containers/</code>, so the lab shares one copy.</p>
+
+<h2>Files inside the container</h2>
+<p>Your home directory, the current directory and <code>/tmp</code> are mounted automatically. Mount other folders with <code>--bind</code> (or <code>-B</code>):</p>
+<div class="codewrap"><pre><code>apptainer exec -B /net/fs002/data,/mnt/beegfs samtools_1.21.sif \
+    samtools view /net/fs002/data/labs/labname/sample.bam | head</code></pre></div>
+<div class="warn"><b>Use real paths, not symlinks</b><p><code>/data</code> is a link to <code>/net/fs002/data</code>, and <code>/shares</code> to <code>/mnt/beegfs/shares</code>. Bind the real path and give the tool the real path. A tool given <code>/data/…</code> as a text argument (a config value, for example) may not find it even when the folder is mounted. This caused SnpEff and Funcotator to fail in a pipeline run in November 2026.</p></div>
+
+<h2>The image cache</h2>
+<p>Pulling a <code>docker://</code> image builds it in a cache, by default <code>~/.apptainer/cache</code> in your home directory. Two things to know:</p>
+<ul>
+  <li><b>Never pull the same image from many jobs at once.</b> Parallel pulls into one cache corrupt it, with errors like <code>EOF</code> or <code>no descriptor found for reference</code>. Pull each image once, one at a time, before launching parallel jobs. Workflow managers that pull images at run time are the usual culprit.</li>
+  <li>The cache grows. Move it off <code>/home</code> and clean it now and then:</li>
+</ul>
+<div class="codewrap"><pre><code><span class="c"># in ~/.bashrc</span>
+export APPTAINER_CACHEDIR=/data/labs/labname/$USER/apptainer-cache
+
+apptainer cache list
+apptainer cache clean</code></pre></div>
+
+<h2>Containers in batch jobs</h2>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort
+#SBATCH --cpus-per-task=8
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x-%j.out
+
+IMG=/data/labs/labname/containers/samtools_1.21.sif
+apptainer exec -B /net/fs002/data $IMG \
+    samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted.bam input.bam</code></pre></div>
+
+<h2>GPUs in containers</h2>
+<p>Add <code>--nv</code> to pass the node's NVIDIA driver into the container: <code>apptainer exec --nv pytorch.sif python train.py</code>. See <a href="#gpu">GPU computing</a>.</p>
+
+<h2>Building your own image</h2>
+<p>You can build images on Pines without root using <code>--fakeroot</code>. A definition file:</p>
+<div class="codewrap"><pre><code>Bootstrap: docker
+From: ubuntu:22.04
+
+%post
+    apt-get update &amp;&amp; apt-get install -y --no-install-recommends python3-pip
+    pip3 install --no-cache-dir numpy==2.1.3
+
+%runscript
+    exec python3 "$@"</code></pre></div>
+<div class="codewrap"><pre><code>apptainer build --fakeroot mytool.sif mytool.def</code></pre></div>
+<p>For experiments, a writable sandbox folder works too: <code>apptainer build --sandbox ubuntu22/ docker://ubuntu:22.04</code>, then <code>apptainer shell --fakeroot --writable ubuntu22/</code>. Build a <code>.sif</code> from the final recipe so others can reproduce it.</p>
+<div class="note"><b>No Docker</b><p>Docker is not available on Pines. Apptainer runs Docker images directly through the <code>docker://</code> prefix.</p></div>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="cont">
+  <li><label><input type="checkbox" id="kc1"> I pulled an image into lab space and ran it in a batch job with a <code>-B</code> bind.</label></li>
+  <li><label><input type="checkbox" id="kc2"> I set <code>APPTAINER_CACHEDIR</code> outside my home directory.</label></li>
+</ul>
+</section>
+
+<!-- ============================ GPU ============================ -->
+<section class="view" id="v-gpu" data-title="GPU computing" hidden>
+<p class="kicker">Advanced module</p>
+<h1>GPU computing</h1>
+<p class="lede">Six nodes each have four NVIDIA RTX 3090 cards. Request them correctly and make sure your program uses only the cards Slurm gave you.</p>
+<div class="meta"><span>20 min</span><span>after: Submitting and monitoring jobs</span></div>
+
+<h2>The hardware</h2>
+<div class="tbl"><table>
+<tr><th>Nodes</th><th>GPUs per node</th><th>GPU memory</th><th>CPUs and RAM</th><th>Driver</th></tr>
+<tr><td>gpu001–gpu006</td><td class="num">4 × RTX 3090</td><td class="num">24 GB each</td><td>64 cores (2 × AMD EPYC 7513), ~503 GB</td><td>NVIDIA 535.104.05</td></tr>
+</table></div>
+<p>The login node has no GPU, so <code>nvidia-smi</code> fails there. The CUDA compiler <code>nvcc</code> is not installed on the GPU nodes; use a container with the CUDA toolkit (for example an official PyTorch or NVIDIA CUDA image) when you need it.</p>
+
+<h2>Request GPUs explicitly</h2>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=train
+#SBATCH --partition=gpu-normal
+#SBATCH --gres=gpu:1                  <span class="c"># number of GPUs, 1 to 4</span>
+#SBATCH --cpus-per-task=8
+#SBATCH --time=12:00:00
+#SBATCH --output=logs/%x-%j.out
+
+echo "Slurm gave this job GPU(s): $CUDA_VISIBLE_DEVICES"
+apptainer exec --nv /data/labs/labname/containers/pytorch.sif python train.py</code></pre></div>
+<p>For an interactive GPU session: <code>srun -p gpu-normal --gres=gpu:1 -c 8 --pty bash</code>.</p>
+
+<div class="warn"><b>Stay on your own GPUs</b><p>On Pines, Slurm tells your job which GPUs are yours through <code>CUDA_VISIBLE_DEVICES</code>, but it does not hide the others: <code>nvidia-smi</code> inside a one-GPU job lists all four cards. Frameworks such as PyTorch and TensorFlow respect <code>CUDA_VISIBLE_DEVICES</code>, so they are safe. Code that picks devices itself (for example <code>cuda:2</code>, or tools with a <code>--gpu</code> number option) can land on someone else's card. Use device 0 inside your job, which maps to your first assigned GPU.</p>
+<p>Always pass <code>--gres=gpu:N</code>. A job in <code>gpu-normal</code> without it gets no GPU assigned and can grab cards other jobs are using. The wiki's <code>sbatch -p gpu-normal</code> examples omit it.</p></div>
+
+<h2>Monitoring</h2>
+<div class="codewrap"><pre><code>nvidia-smi                                   <span class="c"># inside your job: utilisation and memory</span>
+srun --jobid=&lt;jobid&gt; --overlap nvidia-smi       <span class="c"># check a running batch job from the login node</span>
+/opt/apps/bin/nvtop                          <span class="c"># live view, inside a GPU job; Ctrl+C to quit</span></code></pre></div>
+<p>If utilisation stays low, the GPU is probably waiting on data: ask for more CPUs for data loading, or put input on the node's local <code>/tmp</code>.</p>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="gpu">
+  <li><label><input type="checkbox" id="gc1"> I ran a one-GPU job and printed <code>$CUDA_VISIBLE_DEVICES</code>.</label></li>
+</ul>
+</section>
+
+<!-- ============================ WORKFLOWS ============================ -->
+<section class="view" id="v-workflows" data-title="Workflow managers" hidden>
+<p class="kicker">Advanced module</p>
+<h1>Workflow managers</h1>
+<p class="lede">Pipelines written for Nextflow run well on Pines once a few cluster details are set. These notes come from running two genomics pipelines on Pines in late 2026.</p>
+<div class="meta"><span>30 min</span><span>after: Submitting and monitoring jobs, Containers</span></div>
+
+<h2>Install Nextflow</h2>
+<p>Nextflow is not installed system-wide. Current versions need Java 17 or newer, and the default <code>java</code> on Pines is 11, so install a JDK in your home directory first. SDKMAN is the easiest way:</p>
+<div class="codewrap"><pre><code>curl -s "https://get.sdkman.io" | bash
+source ~/.sdkman/bin/sdkman-init.sh
+sdk install java 17.0.21-tem
+
+mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
+curl -s https://get.nextflow.io | bash        <span class="c"># creates ./nextflow</span>
+nextflow -version</code></pre></div>
+<p>Pin the Nextflow version a pipeline was written for with <code>export NXF_VER=…</code>; Nextflow downloads that version on first use.</p>
+
+<h2>Two ways to run</h2>
+<div class="tbl"><table>
+<tr><th>Mode</th><th>How</th><th>Good for</th></tr>
+<tr><td>Single node</td><td>One Slurm job with many CPUs runs Nextflow with the <code>local</code> executor</td><td>Small pipelines and tests; one queue wait</td></tr>
+<tr><td>Slurm executor</td><td>A small “head” job runs Nextflow, which submits each task as its own Slurm job</td><td>Large pipelines; tasks spread over the cluster</td></tr>
+</table></div>
+<p>Run the head job as a batch job, never on the login node:</p>
+<div class="codewrap"><pre><code>sbatch -J nf-head -c 2 --mem=8G --time=3-00:00:00 -o nf-head-%j.log \
+    --wrap "nextflow run main.nf -c pines.config -params-file params.yaml -profile apptainer -resume"</code></pre></div>
+
+<h2>A Pines config</h2>
+<div class="codewrap"><pre><code><span class="c">// pines.config</span>
+process {
+    executor = 'slurm'
+    queue    = 'normal'
+}
+executor {
+    queueSize       = 50          <span class="c">// at most 50 tasks queued or running at once</span>
+    submitRateLimit = '10/1min'   <span class="c">// be gentle with the scheduler</span>
+}
+apptainer {
+    enabled    = true
+    autoMounts = true
+    cacheDir   = '/data/labs/labname/containers/nextflow'   <span class="c">// shared, off /home</span>
+    runOptions = '-B /net/fs002/data -B /mnt/beegfs'
+}
+workDir = '/data/labs/labname/nextflow-work/myproject'</code></pre></div>
+<ul>
+  <li><b>Work directory on lab space.</b> Work folders get large quickly. Delete them when the run is finished and checked.</li>
+  <li><b>Pull containers before the run.</b> If the pipeline pulls images at run time (<code>apptainer.ociAutoPull = true</code> or <code>docker://</code> URIs), parallel tasks can corrupt the cache. Pull every image once first, one at a time, into <code>cacheDir</code>.</li>
+  <li><b>Real paths.</b> Use <code>/net/fs002/data/…</code> rather than <code>/data/…</code> for reference files passed as parameters, so tools inside containers can find them.</li>
+  <li><b>Memory.</b> Nextflow's <code>memory</code> directive becomes <code>--mem</code>, which Pines does not enforce. Size CPUs so memory per task stays under about 7.8 GB per CPU (see <a href="#sizing">Sizing</a>).</li>
+  <li><b>Throttle.</b> <code>queueSize</code> and <code>submitRateLimit</code> keep one pipeline from flooding the queue.</li>
+</ul>
+<div class="todo"><b>To confirm with IT</b><p>The submission rate and number of queued jobs IT is comfortable with. Ask before raising <code>submitRateLimit</code> or <code>queueSize</code> far above these values.</p></div>
+
+<h2>Resuming and recovering</h2>
+<p>Add <code>-resume</code> to reuse finished tasks after a failure. If a node misbehaves, keep Nextflow off it with <code>process.clusterOptions = '--exclude=n007'</code>. Slurm 21.08 has no environment variable for excluding nodes from every job, so it has to go in the config or the command.</p>
+<p>Software kept in your home directory (Nextflow itself, Java, pipeline code, the Apptainer cache) is exposed to <code>/home</code> outages. A brief “Stale file handle” on <code>/home</code> in November 2026 crashed two running pipelines. If a run dies with odd Java errors such as <code>ClassFormatError</code>, check for a storage problem, then relaunch with <code>-resume</code>.</p>
+
+<h2>GitHub from Pines</h2>
+<p>Pines has no GitHub SSH key until you add one. Either add an SSH key to your GitHub account (the same <code>ssh-keygen</code> steps as in <a href="#connecting">Connecting</a>) or clone over HTTPS. For repositories whose submodules use <code>git@github.com:</code> URLs:</p>
+<div class="codewrap"><pre><code>git -c url."https://github.com/".insteadOf="git@github.com:" clone --recurse-submodules https://github.com/org/pipeline.git</code></pre></div>
+
+<h2>Check your work</h2>
+<ul class="check" data-store="wf">
+  <li><label><input type="checkbox" id="wc1"> I ran <code>nextflow run hello</code> from a batch head job using the Slurm executor.</label></li>
+</ul>
+</section>
+
+<!-- ============================ TROUBLESHOOTING ============================ -->
+<section class="view" id="v-troubleshooting" data-title="Troubleshooting" hidden>
+<p class="kicker">Help</p>
+<h1>Troubleshooting</h1>
+<p class="lede">Find your symptom, check the likely cause, then fix it yourself or send IT what they need.</p>
+
+<h2>Connecting</h2>
+<div class="tbl"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td><code>ssh: connect to host pines … Operation timed out</code> or <code>Could not resolve hostname pines</code></td><td>Not on the institute network or VPN</td><td>Connect the VPN and try again; use <code>pines.burnham.org</code> if the short name does not resolve</td></tr>
+<tr><td><code>Permission denied (publickey,password)</code></td><td>Wrong username or password, or the account is not set up</td><td>Check the username; email support@sbpdiscovery.org to reset</td></tr>
+<tr><td>Key login still asks for a password</td><td>Key not in <code>~/.ssh/authorized_keys</code>, or permissions too open</td><td>On Pines: <code>chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys</code></td></tr>
+<tr><td>Interactive job ends when the laptop sleeps</td><td><code>srun</code> sessions end with the connection</td><td>Use <code>sbatch</code> for long work, or run <code>srun</code> inside <code>tmux</code></td></tr>
+</table></div>
+
+<h2>Jobs</h2>
+<div class="tbl"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td>Job pending for a long time with <code>(Priority)</code> or <code>(Resources)</code></td><td>The cluster is busy</td><td>Ask for fewer CPUs, add <code>--time</code> so backfill can place the job, check <code>squeue -u $USER --start</code> and the <a href="http://pines:53000/d/bX7jn6dZk/slurm-dashboard" target="_blank" rel="noopener">SLURM dashboard</a></td></tr>
+<tr><td>Job is <code>RUNNING</code> but writes nothing; <code>srun --jobid=… --overlap hostname</code> hangs</td><td>The compute node is unhealthy (seen on seven nodes after a Slurm restart in November 2026)</td><td><code>scancel</code> it, resubmit with <code>--exclude=&lt;node&gt;</code>, and report the node to IT</td></tr>
+<tr><td>Cancelled job stuck in <code>CG</code> (completing) for more than a few minutes</td><td>A node problem, not your job</td><td>Report the job ID and node to IT; it does not block your other jobs</td></tr>
+<tr><td><code>unknown userid</code> or <code>Invalid user</code> on one node</td><td>That node's account files are out of date</td><td>Exclude the node and report the exact error and node to IT</td></tr>
+<tr><td>Job fails at once; output says <code>No such file or directory</code> for the log</td><td>The <code>--output</code> folder does not exist</td><td><code>mkdir -p logs</code> before submitting</td></tr>
+<tr><td>Job finished but the program ran slowly</td><td>More threads than CPUs requested, so threads share cores</td><td>Pass <code>$SLURM_CPUS_PER_TASK</code> to the program's thread option</td></tr>
+<tr><td>Job or node becomes very slow, or a program is killed with no clear error</td><td>Memory is not reserved, so jobs on the node may be using more than it has</td><td>Check the node in <a href="http://pines:53000/d/rYdddlPWj/node-analysis" target="_blank" rel="noopener">Node Analysis</a>; ask for CPUs in proportion to memory (see <a href="#sizing">Sizing</a>)</td></tr>
+<tr><td><code>sacct</code> shows no memory use (<code>MaxRSS</code> empty)</td><td>Memory accounting is off on Pines</td><td>Measure with <code>/usr/bin/time -v</code></td></tr>
+<tr><td><code>DependencyNeverSatisfied</code></td><td>The job it waits on failed</td><td>Cancel it, fix the first job, resubmit both</td></tr>
+</table></div>
+
+<h2>Storage</h2>
+<div class="tbl"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td><code>No space left on device</code> or <code>Disk quota exceeded</code></td><td>The volume is full</td><td><code>df -h /home /data /shares</code>; delete work directories and caches; tell your lab and IT</td></tr>
+<tr><td><code>Stale file handle</code> on <code>/home</code> or <code>/data</code></td><td>A brief file-server interruption</td><td>Wait a minute, then <code>cd</code> back into the folder; rerun jobs that crashed (Nextflow: <code>-resume</code>); report the time to IT</td></tr>
+<tr><td>A labmate cannot read your files</td><td>Group permissions</td><td><code>chmod -R g+rX folder/</code></td></tr>
+</table></div>
+
+<h2>Software and containers</h2>
+<div class="tbl"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td><code>command not found</code> for a tool you know is installed</td><td>It is not on your <code>PATH</code></td><td>Use the full path or add it to <code>~/.bashrc</code> (see <a href="#tools">Available tools</a>)</td></tr>
+<tr><td><code>module: command not found</code> in a job</td><td>Modules load only in login shells</td><td>Start the script with <code>#!/bin/bash -l</code></td></tr>
+<tr><td><code>ModuleNotFoundError</code> after <code>pip install --target</code></td><td><code>PYTHONPATH</code> not set</td><td>Use a virtual environment, or set <code>PYTHONPATH</code></td></tr>
+<tr><td>Apptainer pull fails with <code>EOF</code> or <code>no descriptor found for reference</code></td><td>Several jobs pulled the same image into one cache at once</td><td>Pull each image once, serially; <code>apptainer cache clean</code> if it keeps failing</td></tr>
+<tr><td>A tool inside a container cannot find a file under <code>/data</code> or <code>/shares</code></td><td>Symlinked path not bound, or passed as text</td><td>Bind and use the real path: <code>/net/fs002/data</code>, <code>/mnt/beegfs/shares</code></td></tr>
+<tr><td><code>Unsupported class file major version</code> or a Java version error</td><td>Default Java is 11</td><td>Use a Java 17 JDK (see <a href="#workflows">Workflow managers</a>)</td></tr>
+<tr><td><code>git clone git@github.com:…</code> fails with <code>Permission denied (publickey)</code></td><td>No GitHub key on Pines</td><td>Add a key to GitHub or clone over HTTPS</td></tr>
+</table></div>
+
+<h2>GPUs and Jupyter</h2>
+<div class="tbl"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td><code>nvidia-smi</code> fails on the login node</td><td>The login node has no GPU</td><td>Run it in a GPU job</td></tr>
+<tr><td><code>CUDA out of memory</code> though your model is small</td><td>Your code is on a GPU another job is using</td><td>Request <code>--gres=gpu:N</code> and use only the devices in <code>CUDA_VISIBLE_DEVICES</code></td></tr>
+<tr><td>Jupyter page never loads</td><td>Port already in use, or the tunnel points at the wrong node</td><td>Pick another port; check the node name in the job log</td></tr>
+</table></div>
+
+<h2>Reporting a problem to IT</h2>
+<p>Email support@sbpdiscovery.org. Include everything below so IT does not have to ask:</p>
+<div class="codewrap"><pre><code>Subject: Pines: &lt;one-line summary&gt;
+
+Username:     username
+Job ID(s):    1832200
+Node(s):      n007        (from squeue, sacct -o NodeList, or the error)
+When:         2026-11-16 14:05 PT
+Command:      sbatch align.sh
+What I saw:   &lt;exact error message, copied, not paraphrased&gt;
+What I tried: &lt;e.g. resubmitted with --exclude=n007 and it ran on n003&gt;</code></pre></div>
+</section>
+
+<!-- ============================ RECIPES ============================ -->
+<section class="view" id="v-recipes" data-title="Recipes" hidden>
+<p class="kicker">Help</p>
+<h1>Recipes</h1>
+<p class="lede">Complete job scripts for things people often do on Pines. Copy one, change the names and paths, and size it from a small test.</p>
+<div class="note"><b>Before you copy</b><p>Replace <code>labname</code>, file names and paths with your own. The resource requests are starting points from the rules of thumb below; run one small test first and adjust, as in <a href="#getting-started">Getting Started</a>. Create any <code>logs</code> folder a script writes to before you submit it, because Slurm will not create it.</p></div>
+
+<h2>Rules of thumb for resource requests</h2>
+<div class="tbl"><table>
+<tr><th>Job</th><th>CPUs</th><th>Memory</th><th>Time</th></tr>
+<tr><td>R or Python script without parallel code</td><td>1</td><td>2–7 GB</td><td>what you measured, plus 50%</td></tr>
+<tr><td>R or Python with parallel workers</td><td>1 per worker</td><td>as measured</td><td>what you measured, plus 50%</td></tr>
+<tr><td>Multithreaded tool: <code>samtools</code>, <code>fastp</code>, <code>bwa</code></td><td>4–8</td><td>8–32 GB</td><td>1–12 hours</td></tr>
+<tr><td>Big aligner on a human genome, such as STAR</td><td>8–16</td><td>32–64 GB</td><td>2–12 hours</td></tr>
+<tr><td>Nextflow head job (Slurm executor)</td><td>1–2</td><td>4–8 GB</td><td>the whole run, often days</td></tr>
+<tr><td>Jupyter or RStudio session</td><td>2–4</td><td>8–16 GB</td><td>a working day, <code>08:00:00</code></td></tr>
+<tr><td>Interactive testing (<code>srun</code>)</td><td>1–4</td><td>4–16 GB</td><td>1–2 hours</td></tr>
+</table></div>
+<p>These are starting points, not limits. Measure your own jobs and adjust. Whatever the table says, keep at least one core for every 7.8 GB of memory, and never ask for a whole node “just in case”.</p>
+
+<h2>Example scripts on Pines</h2>
+<p>IT keeps a few small examples on the cluster. They are minimal: they show that a job runs, not how to size one.</p>
+<div class="tbl"><table>
+<tr><th>Path</th><th>What it is</th></tr>
+<tr><td><code>/opt/SBP/examples/validate_fastq.sh</code></td><td>Checks a small test FASTQ file with a Java tool; used in <a href="#first-session">Module 2, First session</a></td></tr>
+<tr><td><code>/opt/SBP/examples/gpu_example.sh</code> and <code>gpu.py</code></td><td>Runs a small Python GPU test and <code>nvidia-smi</code>; submit with <code>--partition=gpu-normal --gres=gpu:1</code></td></tr>
+<tr><td><code>/opt/SBP/examples/ls.sh</code></td><td>Prints the node name and lists a folder</td></tr>
+<tr><td><code>/opt/SBP/test_data/</code></td><td>The test FASTQ file the examples use</td></tr>
+<tr><td><code>/opt/SBP/slurm_FAQ.txt</code></td><td>IT's short Slurm FAQ</td></tr>
+</table></div>
+<p>Copy them to your home folder with <code>cp -r /opt/SBP/examples ~/examples</code>. None has <code>#SBATCH</code> resource lines, so give the resources on the command line, for example <code>sbatch --cpus-per-task=1 --time=00:15:00 validate_fastq.sh</code>. More templates, including multithreaded, GPU and MPI jobs and chains of dependent steps, are in the <a href="#slurm">Slurm reference</a>.</p>
+<h2>Sort and index one BAM file</h2>
+<p>The example from Getting Started. Submit with <code>sbatch sort.sh</code>.</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort-S01
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=4             <span class="c"># matches the 4 threads below</span>
+#SBATCH --mem=8G                      <span class="c"># measured 3.4 GB, plus headroom</span>
+#SBATCH --time=01:00:00               <span class="c"># measured 6 minutes, plus a generous margin</span>
+#SBATCH --output=sort-%j.out
+set -euo pipefail                     <span class="c"># stop at the first error</span>
+
+export PATH=/opt/apps/samtools-1.20/bin:$PATH
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted/S01.bam bams/S01.bam
+samtools index sorted/S01.bam</code></pre></div>
+<h2>Sort and index many BAM files as an array</h2>
+<p>One task per sample, at most 10 running at once. Each task is sized for one sample.</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=sort
+#SBATCH --array=1-40%10               <span class="c"># 40 tasks, at most 10 running at once</span>
+#SBATCH --cpus-per-task=4             <span class="c"># each task: sized for one sample, as before</span>
+#SBATCH --mem=8G
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/sort-%A_%a.out  <span class="c"># %A = array job ID, %a = task number</span>
+set -euo pipefail
+
+export PATH=/opt/apps/samtools-1.20/bin:$PATH
+S=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)   <span class="c"># line N of the sample list</span>
+samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted/$S.bam bams/$S.bam
+samtools index sorted/$S.bam</code></pre></div>
+<p>Make the sample list and folders, test one task, then run them all:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>ls bams | sed 's/\.bam$//' &gt; samples.txt   <span class="c"># S01, S02, … one per line</span>
+<span class="p">$ </span>wc -l samples.txt                         <span class="c"># 40: must match --array=1-40</span>
+<span class="p">$ </span>mkdir -p logs sorted                      <span class="c"># Slurm will not create folders</span>
+<span class="p">$ </span>sbatch --array=1 sort-array.sh            <span class="c"># test task 1 first</span>
+<span class="p">$ </span>sbatch sort-array.sh                      <span class="c"># then all 40</span>
+Submitted batch job 1832300
+<span class="p">$ </span>squeue --me                               <span class="c"># the array shows as one job</span>
+<span class="p">$ </span>scancel 1832300_7                         <span class="c"># cancel task 7; scancel 1832300 cancels them all</span></code></pre></div><h2>Run an R or Python script</h2>
+<p>A script without parallel code uses one CPU, however many you ask for. Install your own Python packages in a virtual environment (see <a href="#tools">Available tools</a>).</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=analysis
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=6G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+
+<span class="c"># Python, with packages from your virtual environment</span>
+source ~/venvs/myproject/bin/activate
+python3 analysis.py input.csv results.csv
+
+<span class="c"># or R</span>
+<span class="c"># /opt/apps/R-4.5.0/bin/Rscript analysis.R input.csv results.csv</span></code></pre></div>
+<p>To run the same script on many inputs, use an array, as in the BAM recipe above, rather than more CPUs.</p>
+<h2>Python or R with parallel workers</h2>
+<p>If your code runs several workers at once, ask for one CPU per worker and read the number from Slurm, so the request and the code always agree.</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=parallel
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+
+source ~/venvs/myproject/bin/activate
+python3 parallel_analysis.py</code></pre></div>
+<p>Inside the code:</p>
+<div class="codewrap"><pre><code><span class="c"># Python: parallel_analysis.py (process_one and items are your own function and list)</span>
+import os
+from multiprocessing import Pool
+workers = int(os.environ.get("SLURM_CPUS_PER_TASK", "1"))
+with Pool(workers) as pool:
+    results = pool.map(process_one, items)
+
+<span class="c"># R</span>
+library(parallel)
+workers &lt;- as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1"))
+results &lt;- mclapply(items, process_one, mc.cores = workers)</code></pre></div>
+<p>Never use <code>multiprocessing.cpu_count()</code> or <code>detectCores()</code>: they report all 64 cores of the node, not the ones Slurm gave you.</p>
+<h2>Jupyter Lab on a compute node</h2>
+<p>Run the notebook server as a batch job and reach it through an SSH tunnel. Python 3.13.7 in <code>/opt/apps</code> includes Jupyter.</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=jupyter
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=08:00:00
+#SBATCH --output=jupyter-%j.log
+
+export PATH=/opt/apps/Python-3.13.7/bin:$PATH
+unset XDG_RUNTIME_DIR
+PORT=9123                       <span class="c"># pick your own number between 9000 and 9999</span>
+echo "Node: $(hostname)  Port: $PORT"
+jupyter lab --no-browser --ip=$(hostname -i) --port=$PORT</code></pre></div>
+<p>After <code>sbatch jupyter.sh</code>, wait until <code>squeue --me</code> shows it running, then read the node name and the token in <code>jupyter-&lt;jobid&gt;.log</code>. On your own computer, open the tunnel, using your node and port:</p>
+<div class="codewrap"><pre><code>ssh -N -L 9123:n003:9123 username@pines     <span class="c"># leave this running; it prints nothing</span></code></pre></div>
+<p>Open <code>http://localhost:9123</code> in your browser and paste the token. When you finish, stop the tunnel with Ctrl+C and <code>scancel</code> the job so its CPUs are freed. If the page never loads, someone else is probably using your port; pick another.</p>
+<h2>Compress or archive large files</h2>
+<p>Compression is heavy work, so it goes in a job. For a single command, <code>--wrap</code> saves writing a script.</p>
+<div class="codewrap"><pre><code>sbatch -J gzip -c 1 --mem=2G --time=04:00:00 -o gzip-%j.out --wrap "gzip big.vcf"
+sbatch -J tar  -c 1 --mem=2G --time=08:00:00 -o tar-%j.out \
+    --wrap "tar -czf old_run.tar.gz old_run &amp;&amp; rm -r old_run"</code></pre></div>
+<p>Check the archive with <code>tar -tzf old_run.tar.gz | head</code> before relying on it.</p>
+<h2>Run a Nextflow pipeline</h2>
+<p>A small head job runs Nextflow, which submits each task as its own Slurm job. Set up Nextflow and a Pines config first, as in <a href="#workflows">Workflow managers</a>.</p>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=nf-head
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --time=3-00:00:00             <span class="c"># as long as the whole pipeline</span>
+#SBATCH --output=nf-head-%j.log
+set -euo pipefail
+
+nextflow run main.nf -c pines.config -params-file params.yaml -profile apptainer -resume</code></pre></div>
+<p>The config’s <code>queueSize</code> and <code>submitRateLimit</code> keep the pipeline from flooding the queue. Delete the work directory once the results are checked.</p>
+<h2>Measure time and memory</h2>
+<p>Pines does not record memory use, so measure it yourself on a small test:</p>
+<div class="codewrap"><pre><code>/usr/bin/time -v samtools sort -@ 4 -o test.bam bams/S01.bam 2&gt; time.log
+grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in KB, and run time</span></code></pre></div>
+<p>More ways to watch a running job are in <a href="#sizing">Sizing jobs and sharing</a>.</p>
+</section>
+
+<!-- ============================ RESOURCES ============================ -->
+<section class="view" id="v-resources" data-title="Compute resources" hidden>
+<p class="kicker">Reference</p>
+<h1>Compute resources</h1>
+<p class="lede">The hardware, partitions, storage and scheduler settings of Pines, as read from the cluster on 16 November 2026.</p>
+
+<h2>Nodes</h2>
+<div class="tbl"><table>
+<tr><th>Node</th><th>Count</th><th>CPU</th><th>Cores</th><th>Memory</th><th>GPUs</th><th>Partitions</th></tr>
+<tr><td>n001–n012</td><td class="num">12</td><td>2 × AMD EPYC 7513</td><td class="num">64</td><td class="num">512 GB (503 GB to Slurm)</td><td>none</td><td><code>normal</code>, <code>low</code>, <code>high</code></td></tr>
+<tr><td>gpu001–gpu006</td><td class="num">6</td><td>2 × AMD EPYC 7513</td><td class="num">64</td><td class="num">512 GB (503 GB to Slurm)</td><td class="num">4 × RTX 3090, 24 GB</td><td><code>gpu-normal</code></td></tr>
+<tr><td>pines (login)</td><td class="num">1</td><td>2 × AMD EPYC 7413</td><td class="num">48 (96 threads)</td><td class="num">251 GB</td><td>none</td><td>not schedulable</td></tr>
+</table></div>
+<p>Totals: 768 CPU cores and about 6 TB of memory in the CPU partitions; 384 cores and 24 GPUs in <code>gpu-normal</code>. Each compute node has about 860 GB of local disk, which holds <code>/tmp</code>. Hyper-threading is off on compute nodes: one Slurm CPU is one physical core.</p>
+
+<h2>Partitions and QOS</h2>
+<div class="tbl"><table>
+<tr><th>Partition</th><th>Nodes</th><th>QOS</th><th>QOS priority</th><th>Time limit</th><th>Default</th></tr>
+<tr><td><code>normal</code></td><td>n001–n012</td><td>normal</td><td class="num">50</td><td>none</td><td>yes</td></tr>
+<tr><td><code>low</code></td><td>n001–n012</td><td>low</td><td class="num">10</td><td>none</td><td>no</td></tr>
+<tr><td><code>high</code></td><td>n001–n012</td><td>high</td><td class="num">100</td><td>none</td><td>no</td></tr>
+<tr><td><code>gpu-normal</code></td><td>gpu001–gpu006</td><td>normal</td><td class="num">50</td><td>none</td><td>no</td></tr>
+</table></div>
+<p>The partition QOS priorities have no effect on job priority: Slurm 21.08 uses the job's own QOS, and every account may only use <code>normal</code>. Jobs in <code>low</code>, <code>normal</code> and <code>high</code> are ranked identically (tested November 2026). The partition QOS would apply limits, but none are set.</p>
+
+<h2>Storage</h2>
+<div class="tbl"><table>
+<tr><th>Mount</th><th>Server / system</th><th>Capacity</th><th>Used</th><th>Free</th></tr>
+<tr><td><code>/home</code> → <code>/net/fs001/pool0/home</code></td><td>NFS, fs001</td><td class="num">159 TB</td><td class="num">96%</td><td class="num">6.8 TB</td></tr>
+<tr><td><code>/data</code> → <code>/net/fs002/data</code></td><td>NFS, fs002</td><td class="num">230 TB</td><td class="num">98%</td><td class="num">6.6 TB</td></tr>
+<tr><td><code>/shares</code> → <code>/mnt/beegfs/shares</code></td><td>BeeGFS</td><td class="num">1.5 PB</td><td class="num">91%</td><td class="num">147 TB</td></tr>
+</table></div>
+
+<h2>Scheduler settings</h2>
+<div class="tbl"><table>
+<tr><th>Setting</th><th>Value</th><th>Effect</th></tr>
+<tr><td>Slurm version</td><td><code>21.08.5</code></td><td>Some newer options and variables (for example <code>SBATCH_EXCLUDE</code>) do not exist</td></tr>
+<tr><td>Resource selection</td><td><code>select/cons_res</code>, <code>CR_CPU</code></td><td>CPUs are allocated; memory is not a scheduled resource</td></tr>
+<tr><td>Default / maximum memory</td><td>unlimited / unlimited</td><td><code>--mem</code> is not enforced</td></tr>
+<tr><td>Job accounting gather</td><td><code>jobacct_gather/none</code></td><td><code>sacct</code> records no memory or CPU-use figures</td></tr>
+<tr><td>Process tracking</td><td><code>proctrack/cgroup</code></td><td>Processes are tracked and cleaned up per job</td></tr>
+<tr><td>Scheduler</td><td><code>sched/backfill</code></td><td>Small jobs with a <code>--time</code> can start in gaps</td></tr>
+<tr><td>Priority</td><td>multifactor: QOS 99,999 · fair share 10,000 · age 1,000 · job size 1,000 · partition 1,000</td><td>QOS would dominate, but every job carries QOS <code>normal</code>, so in practice fair share decides the order</td></tr>
+<tr><td>Max array size</td><td class="num">1,001</td><td>Array indices 0–1000</td></tr>
+<tr><td>Max jobs in the system</td><td class="num">10,000</td><td>Cluster-wide, all users</td></tr>
+<tr><td>Accounts</td><td>everyone in account <code>users</code></td><td>Fair share is per user</td></tr>
+</table></div>
+
+<h2>Live dashboards (Grafana)</h2>
+<p>Grafana is a set of web dashboards that graph the state of Pines, live and over the past hours: how many CPUs are in use, how many jobs are running and waiting, and the load and memory of each node. They only show; you cannot change anything from them. They work from the institute network or VPN; IT can give you the read-only login.</p>
+<div class="tbl"><table>
+<tr><th>Dashboard</th><th>What it shows</th><th>Use it to</th></tr>
+<tr><td><a href="http://pines:53000/d/bX7jn6dZk/slurm-dashboard" target="_blank" rel="noopener">SLURM</a></td><td>The whole cluster: CPUs allocated and idle per partition, running and pending jobs, jobs per user, nodes that are down or drained</td><td>See how busy Pines is before launching a big batch, or why jobs are waiting</td></tr>
+<tr><td><a href="http://pines:53000/d/rYdddlPWj/node-analysis" target="_blank" rel="noopener">Node Analysis</a></td><td>One node in detail: CPU, load, memory, disk and network. Choose the node from the <b>Host</b> menu at the top</td><td>See the real memory use of the node your job runs on</td></tr>
+<tr><td><a href="http://pines:53000/d/S-N8BlHVz/node-comparison" target="_blank" rel="noopener">Node Comparison</a></td><td>Several nodes side by side: CPU, memory, load, disk and network</td><td>Spot a node that is overloaded or behaving differently</td></tr>
+<tr><td><a href="http://pines:53000/d/rYdddlPWk/headnode" target="_blank" rel="noopener">HeadNode</a></td><td>The login node: CPU, load and memory</td><td>Check whether the login node is overloaded</td></tr>
+</table></div>
+<p>On a first visit from a new browser, the Grafana home page may list no dashboards. Use the links above, or open the menu, then <b>Dashboards</b>, then <b>General</b>. A fifth dashboard there, Slurm Cgroups, is meant to show each job's CPU and memory use but collected no data in November 2026.</p>
+
+<h2>Operating system and platform</h2>
+<p>Ubuntu 22.04.3 LTS on the login and compute nodes · Apptainer 1.2.5 (also as <code>singularity</code>) · no Docker · environment modules (openmpi, AMD AOCC, Intel oneAPI) · NVIDIA driver 535.104.05 on GPU nodes · Grafana dashboards at <code>http://pines:53000</code> (see above).</p>
+
+<h2>Where this guide differs from the wiki</h2>
+<div class="tbl"><table>
+<tr><th>Wiki says</th><th>The cluster shows</th></tr>
+<tr><td>GPU nodes gpu007–gpu009 with NVIDIA L40S cards</td><td>Slurm knows only gpu001–gpu006 (RTX 3090)</td></tr>
+<tr><td>About 1.7 PB of BeeGFS storage</td><td>1.5 PB (also the figure in <code>/opt/SBP/cluster_info.txt</code>)</td></tr>
+<tr><td>Partitions: <code>normal</code> and <code>gpu-normal</code></td><td><code>low</code> and <code>high</code> also exist</td></tr>
+<tr><td>Storage: <code>/home</code> and <code>/shares</code></td><td>Home is on the fs001 NFS server; <code>/data/labs</code> also exists</td></tr>
+<tr><td>Running Jobs: “use the srun command” for batch, “sbatch” for interactive</td><td>The reverse: <code>sbatch</code> is batch, <code>srun --pty bash</code> is interactive</td></tr>
+<tr><td>nvtop runs as <code>/opt/apps/bin/run_nvtop</code></td><td>The command is <code>/opt/apps/bin/nvtop</code></td></tr>
+<tr><td><code>sbatch -p gpu-normal script.sh</code> to use a GPU</td><td>Also needs <code>--gres=gpu:N</code> to be assigned a GPU</td></tr>
+<tr><td><code>pip install --target ~/python_local</code></td><td>Also needs <code>PYTHONPATH</code>; a virtual environment is simpler</td></tr>
+</table></div>
+</section>
+
+<!-- ============================ SLURM REFERENCE ============================ -->
+<section class="view" id="v-slurm" data-title="Slurm reference" hidden>
+<p class="kicker">Reference</p>
+<h1>Slurm reference</h1>
+<p class="lede">Commands, options, states and ready-to-edit script templates for Slurm 21.08 on Pines, plus tutorials for going further.</p>
+
+<h2>Commands</h2>
+<div class="tbl"><table>
+<tr><th>Command</th><th>What it does</th><th>Example</th></tr>
+<tr><td><code>sbatch</code></td><td>Submit a batch script</td><td><code>sbatch job.sh</code></td></tr>
+<tr><td><code>srun</code></td><td>Run a command or interactive shell on compute nodes</td><td><code>srun -c 4 --pty bash</code></td></tr>
+<tr><td><code>salloc</code></td><td>Reserve resources, then run steps in them</td><td><code>salloc -c 8 --time=2:00:00</code></td></tr>
+<tr><td><code>squeue</code></td><td>Show queued and running jobs</td><td><code>squeue -u $USER</code></td></tr>
+<tr><td><code>sacct</code></td><td>Show finished and running jobs from the accounting database</td><td><code>sacct -u $USER -S today</code></td></tr>
+<tr><td><code>scancel</code></td><td>Cancel jobs</td><td><code>scancel 1832200</code></td></tr>
+<tr><td><code>sinfo</code></td><td>Show partitions and node states</td><td><code>sinfo -N -o "%N %T %C"</code></td></tr>
+<tr><td><code>scontrol</code></td><td>Show or change jobs, nodes, partitions</td><td><code>scontrol show job 1832200</code></td></tr>
+<tr><td><code>sprio</code></td><td>Show priority factors of pending jobs</td><td><code>sprio -u $USER</code></td></tr>
+<tr><td><code>sshare</code></td><td>Show your fair-share standing</td><td><code>sshare -U</code></td></tr>
+<tr><td><code>sstat</code></td><td>Status of a running job's steps</td><td><code>sstat -j 1832200</code></td></tr>
+</table></div>
+<p><code>seff</code>, common on other clusters, is not installed on Pines, and would show no memory data here anyway.</p>
+
+<h2>Common sbatch and srun options</h2>
+<div class="tbl"><table>
+<tr><th>Option</th><th>Short</th><th>Meaning</th></tr>
+<tr><td><code>--job-name=NAME</code></td><td><code>-J</code></td><td>Name shown in the queue</td></tr>
+<tr><td><code>--partition=P</code></td><td><code>-p</code></td><td><code>normal</code>, <code>low</code>, <code>high</code>, <code>gpu-normal</code></td></tr>
+<tr><td><code>--cpus-per-task=N</code></td><td><code>-c</code></td><td>Cores for a multithreaded program</td></tr>
+<tr><td><code>--ntasks=N</code></td><td><code>-n</code></td><td>Number of tasks (processes), for MPI</td></tr>
+<tr><td><code>--nodes=N</code></td><td><code>-N</code></td><td>Number of nodes</td></tr>
+<tr><td><code>--mem=SIZE</code></td><td></td><td>Memory per node, e.g. <code>32G</code> (not enforced on Pines)</td></tr>
+<tr><td><code>--time=T</code></td><td><code>-t</code></td><td>Run time limit: <code>MM</code>, <code>HH:MM:SS</code>, <code>D-HH:MM:SS</code></td></tr>
+<tr><td><code>--gres=gpu:N</code></td><td></td><td>GPUs per node (gpu-normal only)</td></tr>
+<tr><td><code>--output=FILE</code></td><td><code>-o</code></td><td>Standard output file (folder must exist)</td></tr>
+<tr><td><code>--error=FILE</code></td><td><code>-e</code></td><td>Standard error file</td></tr>
+<tr><td><code>--array=SPEC</code></td><td><code>-a</code></td><td>Job array, e.g. <code>1-100%10</code></td></tr>
+<tr><td><code>--dependency=TYPE:ID</code></td><td><code>-d</code></td><td><code>afterok</code>, <code>afterany</code>, <code>afternotok</code>, <code>singleton</code></td></tr>
+<tr><td><code>--exclude=NODES</code></td><td><code>-x</code></td><td>Avoid nodes, e.g. <code>n007,n009</code></td></tr>
+<tr><td><code>--nodelist=NODES</code></td><td><code>-w</code></td><td>Run only on these nodes</td></tr>
+<tr><td><code>--chdir=DIR</code></td><td><code>-D</code></td><td>Working directory for the job</td></tr>
+<tr><td><code>--export=ALL|NONE|VARS</code></td><td></td><td>Which environment variables the job inherits (default ALL)</td></tr>
+<tr><td><code>--mail-type=END,FAIL</code></td><td></td><td>Email on events, with <code>--mail-user</code></td></tr>
+<tr><td><code>--wrap="CMD"</code></td><td></td><td>Submit a command without writing a script</td></tr>
+<tr><td><code>--parsable</code></td><td></td><td>Print only the job ID</td></tr>
+<tr><td><code>--test-only</code></td><td></td><td>Check a submission and estimate its start without submitting</td></tr>
+</table></div>
+<div class="todo"><b>To confirm with IT</b><p>Whether Slurm can send email from Pines (<code>--mail-type</code>).</p></div>
+
+<h2>File name patterns</h2>
+<div class="tbl"><table>
+<tr><th>Pattern</th><th>Becomes</th></tr>
+<tr><td><code>%j</code></td><td>Job ID</td></tr>
+<tr><td><code>%x</code></td><td>Job name</td></tr>
+<tr><td><code>%A</code></td><td>Array job ID</td></tr>
+<tr><td><code>%a</code></td><td>Array task index</td></tr>
+<tr><td><code>%N</code></td><td>First node's name</td></tr>
+<tr><td><code>%u</code></td><td>User name</td></tr>
+</table></div>
+
+<h2>Environment variables in a job</h2>
+<div class="tbl"><table>
+<tr><th>Variable</th><th>Value</th></tr>
+<tr><td><code>SLURM_JOB_ID</code></td><td>Job ID</td></tr>
+<tr><td><code>SLURM_JOB_NAME</code></td><td>Job name</td></tr>
+<tr><td><code>SLURM_CPUS_PER_TASK</code></td><td>Value of <code>--cpus-per-task</code> (unset if you did not give it)</td></tr>
+<tr><td><code>SLURM_NTASKS</code></td><td>Number of tasks</td></tr>
+<tr><td><code>SLURM_JOB_NODELIST</code></td><td>Nodes allocated</td></tr>
+<tr><td><code>SLURM_SUBMIT_DIR</code></td><td>Folder you submitted from</td></tr>
+<tr><td><code>SLURM_ARRAY_JOB_ID</code>, <code>SLURM_ARRAY_TASK_ID</code></td><td>Array job ID and this task's index</td></tr>
+<tr><td><code>SLURM_ARRAY_TASK_COUNT</code>, <code>_MIN</code>, <code>_MAX</code></td><td>Array size and index range</td></tr>
+<tr><td><code>CUDA_VISIBLE_DEVICES</code></td><td>GPUs assigned (with <code>--gres=gpu</code>)</td></tr>
+</table></div>
+
+<h2>Job states</h2>
+<div class="tbl"><table>
+<tr><th>Code</th><th>State</th><th>Meaning</th></tr>
+<tr><td><code>PD</code></td><td>PENDING</td><td>Waiting to start; see the reason column</td></tr>
+<tr><td><code>R</code></td><td>RUNNING</td><td>Running</td></tr>
+<tr><td><code>CG</code></td><td>COMPLETING</td><td>Finishing; long-lasting CG points to a node problem</td></tr>
+<tr><td><code>CD</code></td><td>COMPLETED</td><td>Exited with code 0</td></tr>
+<tr><td><code>F</code></td><td>FAILED</td><td>Exited with a non-zero code</td></tr>
+<tr><td><code>CA</code></td><td>CANCELLED</td><td>Cancelled by you or an administrator</td></tr>
+<tr><td><code>TO</code></td><td>TIMEOUT</td><td>Reached its <code>--time</code></td></tr>
+<tr><td><code>NF</code></td><td>NODE_FAIL</td><td>The node failed</td></tr>
+<tr><td><code>OOM</code></td><td>OUT_OF_MEMORY</td><td>Killed for memory; rare on Pines because memory is not enforced</td></tr>
+</table></div>
+
+<h2>Script templates</h2>
+<h3>Single-threaded</h3>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=count
+#SBATCH --cpus-per-task=1
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+
+zcat reads.fastq.gz | wc -l</code></pre></div>
+<h3>Multithreaded</h3>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=star
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=120G
+#SBATCH --time=08:00:00
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+
+/opt/apps/STAR/STAR --runThreadN "$SLURM_CPUS_PER_TASK" \
+    --genomeDir /data/labs/labname/refs/star_GRCh38 \
+    --readFilesIn R1.fastq.gz R2.fastq.gz --readFilesCommand zcat \
+    --outFileNamePrefix out/S01_</code></pre></div>
+<h3>Array over a sample list</h3>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=fastp
+#SBATCH --array=1-48%12
+#SBATCH --cpus-per-task=4
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x-%A_%a.out
+set -euo pipefail
+
+S=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)
+/opt/apps/fastp/fastp -w "$SLURM_CPUS_PER_TASK" \
+    -i raw/${S}_R1.fastq.gz -I raw/${S}_R2.fastq.gz \
+    -o trimmed/${S}_R1.fastq.gz -O trimmed/${S}_R2.fastq.gz -h qc/${S}.html</code></pre></div>
+<h3>GPU</h3>
+<div class="codewrap"><pre><code>#!/bin/bash
+#SBATCH --job-name=gpu-job
+#SBATCH --partition=gpu-normal
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --time=12:00:00
+#SBATCH --output=logs/%x-%j.out
+
+apptainer exec --nv image.sif python train.py</code></pre></div>
+<h3>MPI across nodes</h3>
+<div class="codewrap"><pre><code>#!/bin/bash -l
+#SBATCH --job-name=mpi
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=64
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/%x-%j.out
+
+module load openmpi/4.1.5_gnu
+srun ./my_mpi_program</code></pre></div>
+<h3>Pipeline of dependent steps</h3>
+<div class="codewrap"><pre><code>#!/bin/bash
+# submit.sh: run on the login node with: bash submit.sh
+set -euo pipefail
+mkdir -p logs
+align=$(sbatch --parsable align.sh)
+call=$(sbatch --parsable --dependency=afterok:$align call.sh)
+sbatch --dependency=afterok:$call report.sh</code></pre></div>
+
+<h2>Slurm 21.08 on Pines: things to know</h2>
+<ul>
+  <li>Documentation online describes the latest Slurm; a few options there do not exist in 21.08. Check <code>man sbatch</code> on Pines when in doubt.</li>
+  <li>There is no <code>SBATCH_EXCLUDE</code> variable; put <code>--exclude</code> in each script or command.</li>
+  <li><code>squeue --me</code> works, as does <code>squeue -u $USER</code>.</li>
+  <li><code>srun --overlap</code> lets you run a command inside one of your running jobs, for example to check its node.</li>
+</ul>
+
+<h2>Learn more</h2>
+<ul>
+  <li><a href="https://carpentries-incubator.github.io/hpc-intro/" target="_blank" rel="noopener">HPC Carpentry: Introduction to High-Performance Computing</a>, a free half-day lesson on clusters and schedulers.</li>
+  <li><a href="https://slurm.schedmd.com/quickstart.html" target="_blank" rel="noopener">Slurm quick start</a> and <a href="https://slurm.schedmd.com/pdfs/summary.pdf" target="_blank" rel="noopener">two-page command summary</a> from SchedMD, Slurm's developers.</li>
+  <li><a href="https://slurm.schedmd.com/rosetta.pdf" target="_blank" rel="noopener">Rosetta stone of schedulers</a>, for people who know PBS, SGE or LSF.</li>
+  <li><a href="https://hpc.llnl.gov/banks-jobs/running-jobs/slurm-quick-start-guide" target="_blank" rel="noopener">LLNL Slurm quick start</a> and the <a href="https://www.carc.usc.edu/user-information/user-guides/hpc-basics/slurm-cheatsheet" target="_blank" rel="noopener">USC Slurm cheatsheet</a>, both recommended in Pines' own FAQ.</li>
+  <li>On Pines: <code>/opt/SBP/slurm_FAQ.txt</code> and the example scripts in <code>/opt/SBP/examples</code>.</li>
+</ul>
+</section>
+
+<!-- ============================ SOFTWARE CATALOG ============================ -->
+<section class="view" id="v-software" data-title="Software catalog" hidden>
+<p class="kicker">Reference</p>
+<h1>Software catalog</h1>
+<p class="lede">What is installed in <code>/opt/apps</code> on 16 November 2026, grouped by use. Paths are the folder or command to run.</p>
+<div class="todo"><b>To confirm with IT</b><p>Who maintains each install and whether versions are updated. Treat this list as a snapshot; <code>ls /opt/apps</code> is the live answer.</p></div>
+
+<h2>Languages and runtimes</h2>
+<div class="tbl"><table>
+<tr><th>Software</th><th>Versions</th><th>Path</th></tr>
+<tr><td>Python</td><td>3.8.1, 3.11.11, 3.12.2, 3.13.7 (system: 3.10)</td><td><code>/opt/apps/Python-3.13.7/bin/python3</code></td></tr>
+<tr><td>R</td><td>4.3.2, 4.5.0</td><td><code>/opt/apps/R-4.5.0/bin/R</code></td></tr>
+<tr><td>Java</td><td>11 (system), 17 (container)</td><td><code>java</code>, <code>/opt/apps/java17/java</code></td></tr>
+<tr><td>Conda</td><td>Miniforge, conda 24.11; also Anaconda 3</td><td><code>/opt/apps/miniforge3</code>, <code>/opt/apps/anaconda3</code></td></tr>
+<tr><td>Jupyter</td><td>with Python 3.13.7</td><td><code>/opt/apps/Python-3.13.7/bin/jupyter</code></td></tr>
+<tr><td>Compilers and MPI</td><td>GCC (system), AMD AOCC 4.0, Intel oneAPI 2023.2, OpenMPI 2.1.6–4.1.5</td><td><code>module avail</code></td></tr>
+</table></div>
+
+<h2>Genomics and sequencing</h2>
+<div class="tbl"><table>
+<tr><th>Software</th><th>Version</th><th>Path</th></tr>
+<tr><td>samtools</td><td>1.20</td><td><code>/opt/apps/samtools-1.20/bin/samtools</code></td></tr>
+<tr><td>bcftools</td><td>1.21</td><td><code>/opt/apps/bcftools-1.21/bin/bcftools</code></td></tr>
+<tr><td>STAR</td><td></td><td><code>/opt/apps/STAR/STAR</code></td></tr>
+<tr><td>Subread / featureCounts</td><td>2.1.1</td><td><code>/opt/apps/subread-2.1.1/bin</code></td></tr>
+<tr><td>fastp</td><td></td><td><code>/opt/apps/fastp/fastp</code></td></tr>
+<tr><td>FastQC</td><td></td><td><code>/opt/apps/FastQC/fastqc</code></td></tr>
+<tr><td>SRA Toolkit</td><td>3.1.1</td><td><code>/opt/apps/sratoolkit.3.1.1-ubuntu64/bin</code></td></tr>
+<tr><td>bamliquidator</td><td></td><td><code>/opt/apps/bin/bamliquidator</code> (container)</td></tr>
+<tr><td>ROSE / ROSE2</td><td></td><td><code>/opt/apps/ROSE2</code>, <code>/opt/apps/bin/rose2</code></td></tr>
+<tr><td>Demuxafy</td><td></td><td><code>/opt/apps/bin/Demuxafy</code> (container)</td></tr>
+<tr><td>Tomtom (MEME suite)</td><td></td><td><code>/opt/apps/bin/tomtom</code></td></tr>
+</table></div>
+
+<h2>Single-cell and spatial</h2>
+<div class="tbl"><table>
+<tr><th>Software</th><th>Version</th><th>Path</th></tr>
+<tr><td>Cell Ranger</td><td>8.0.1</td><td><code>/opt/apps/cellranger-8.0.1/cellranger</code></td></tr>
+<tr><td>Cell Ranger ARC</td><td>2.1.0</td><td><code>/opt/apps/cellranger-arc-2.1.0</code></td></tr>
+<tr><td>Cell Ranger ATAC</td><td>2.1.0</td><td><code>/opt/apps/cellranger-atac-2.1.0</code> (references in <code>/opt/apps/10x-atac-refs</code>)</td></tr>
+<tr><td>CellBender</td><td></td><td><code>/opt/apps/cellbender/runcellbender</code> (container)</td></tr>
+<tr><td>velocyto</td><td></td><td>conda env <code>velocyto</code> in Miniforge</td></tr>
+<tr><td>chromBPNet</td><td></td><td><code>/opt/apps/chrombpnet</code></td></tr>
+<tr><td>GeoMx NGS pipeline</td><td></td><td><code>/opt/apps/geomxngspipeline</code></td></tr>
+<tr><td>CellProfiler</td><td></td><td><code>/opt/apps/cellprofiler.sif</code> (container)</td></tr>
+</table></div>
+
+<h2>Structural biology and chemistry</h2>
+<div class="tbl"><table>
+<tr><th>Software</th><th>Version</th><th>Path</th></tr>
+<tr><td>RELION</td><td></td><td><code>/opt/apps/relion</code>, <code>/opt/apps/bin/relion</code></td></tr>
+<tr><td>Phenix</td><td>1.21.2</td><td><code>/opt/apps/phenix-1.21.2-5419</code></td></tr>
+<tr><td>Amber</td><td></td><td><code>/opt/apps/amber</code></td></tr>
+<tr><td>EMAN2</td><td></td><td>conda env <code>eman2</code> in Miniforge</td></tr>
+</table></div>
+
+<h2>Data transfer and cloud</h2>
+<div class="tbl"><table>
+<tr><th>Software</th><th>Path</th></tr>
+<tr><td>Globus Connect Personal 3.2.3, Globus CLI</td><td><code>/opt/apps/globusconnectpersonal-3.2.3</code>, <code>/opt/apps/bin/globus</code></td></tr>
+<tr><td>IBM Aspera (ascli)</td><td><code>/opt/apps/bin/aspera</code>, <code>/opt/apps/ascli</code></td></tr>
+<tr><td>rclone</td><td><code>/opt/apps/bin/rclone</code> (container)</td></tr>
+<tr><td>AWS CLI v2</td><td><code>/opt/apps/bin/aws</code></td></tr>
+<tr><td>rsync, scp, curl, wget, git</td><td>system</td></tr>
+</table></div>
+
+<h2>Utilities</h2>
+<div class="tbl"><table>
+<tr><th>Software</th><th>Path</th></tr>
+<tr><td>nvtop (GPU monitor)</td><td><code>/opt/apps/bin/nvtop</code></td></tr>
+<tr><td>pbzip2 (parallel bzip2)</td><td><code>/opt/apps/bin/pbzip2</code></td></tr>
+<tr><td>iotop, iftop, nethogs</td><td><code>/opt/apps/bin</code></td></tr>
+<tr><td>tmux, screen, nano, vim</td><td>system</td></tr>
+<tr><td>Apptainer 1.2.5</td><td><code>apptainer</code>, <code>singularity</code></td></tr>
+</table></div>
+</section>
+
+<!-- ============================ GLOSSARY ============================ -->
+<section class="view" id="v-glossary" data-title="Glossary" hidden>
+<p class="kicker">Reference</p>
+<h1>Glossary</h1>
+<div class="tbl"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Array job</td><td>One submission that runs the same script many times, each with its own index</td></tr>
+<tr><td>Backfill</td><td>The scheduler starting a small job early in a gap, if its <code>--time</code> shows it will finish before a bigger job needs the space</td></tr>
+<tr><td>BeeGFS</td><td>The parallel file system behind <code>/shares</code></td></tr>
+<tr><td>Compute node</td><td>A machine in the cluster that runs jobs: n001–n012 and gpu001–gpu006</td></tr>
+<tr><td>Container</td><td>A packaged software environment run with Apptainer; a <code>.sif</code> file</td></tr>
+<tr><td>Core / CPU</td><td>On Pines compute nodes, one Slurm CPU is one physical core</td></tr>
+<tr><td>Fair share</td><td>A priority factor that favours users who have used less of the cluster recently</td></tr>
+<tr><td>GRES</td><td>Generic resource; on Pines, GPUs (<code>--gres=gpu:N</code>)</td></tr>
+<tr><td>Interactive job</td><td>A shell on a compute node, started with <code>srun --pty bash</code></td></tr>
+<tr><td>Job ID</td><td>The number Slurm gives each job</td></tr>
+<tr><td>Login node / head node</td><td><code>pines</code>, where you log in; for light work only</td></tr>
+<tr><td>Module</td><td>A package of environment settings loaded with <code>module load</code></td></tr>
+<tr><td>NFS</td><td>Network File System; the protocol behind <code>/home</code> and <code>/data</code></td></tr>
+<tr><td>Partition</td><td>A named group of nodes with its own settings: <code>normal</code>, <code>low</code>, <code>high</code>, <code>gpu-normal</code></td></tr>
+<tr><td>QOS</td><td>Quality of service: a named set of priority and limits attached to a job. Every job on Pines gets QOS <code>normal</code></td></tr>
+<tr><td>Slurm</td><td>The workload manager that queues and runs jobs on Pines</td></tr>
+<tr><td>Work directory</td><td>Where a workflow manager keeps each task's intermediate files</td></tr>
+</table></div>
+</section>
+
+<nav class="pager" id="pager" aria-label="Previous and next"></nav>
+</main>
+</div>
+
+<script>
+(function(){
+  var order=["start","command-line","getting-started","first-session","connecting","storage","jobs","sizing","tools","containers","gpu","workflows","troubleshooting","recipes","resources","slurm","software","glossary"];
+  var views={};
+  order.forEach(function(id){views[id]=document.getElementById("v-"+id)});
+  var pager=document.getElementById("pager");
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  function show(){
+    var id=(location.hash||"").replace(/^#/,"");
+    if(!views[id])id="start";
+    order.forEach(function(k){views[k].hidden=(k!==id)});
+    document.querySelectorAll(".rail a").forEach(function(a){
+      if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    var i=order.indexOf(id),prev=order[i-1],next=order[i+1],h="";
+    if(prev)h+='<a href="#'+prev+'"><span>Previous</span>'+views[prev].dataset.title+'</a>';
+    if(next)h+='<a class="next" href="#'+next+'"><span>Next</span>'+views[next].dataset.title+'</a>';
+    pager.innerHTML=h;
+    document.title=(id==="start"?"":views[id].dataset.title+" · ")+"Pines Field Guide";
+    window.scrollTo(0,0);
+    if(window.matchMedia("(max-width:900px)").matches)document.getElementById("navdetails").open=false;
+  }
+  window.addEventListener("hashchange",show);
+  if(window.matchMedia("(max-width:900px)").matches)document.getElementById("navdetails").open=false;
+  show();
+
+  // copy buttons
+  document.querySelectorAll(".codewrap").forEach(function(w){
+    var b=document.createElement("button");b.className="copy";b.type="button";b.textContent="Copy";
+    b.addEventListener("click",function(){
+      var pre=w.querySelector("pre").cloneNode(true);
+      pre.querySelectorAll(".p").forEach(function(p){p.remove()});
+      var text=pre.textContent;
+      function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1400)}
+      function fallback(){var r=document.createRange();r.selectNodeContents(w.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected"}
+      try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+    });
+    w.appendChild(b);
+  });
+
+  // checklists (saved per browser)
+  document.querySelectorAll(".check input[type=checkbox]").forEach(function(c){
+    if(store("pfg-"+c.id)==="1")c.checked=true;
+    c.addEventListener("change",function(){store("pfg-"+c.id,c.checked?"1":"0");tally()});
+  });
+  function tally(){
+    document.querySelectorAll(".check[data-progress]").forEach(function(list){
+      var all=list.querySelectorAll("input"),n=0;
+      all.forEach(function(c){if(c.checked)n++});
+      document.getElementById(list.dataset.progress).textContent=n+" of "+all.length+" done"+(n===all.length?" · "+list.dataset.done:"");
+    });
+  }
+  tally();
+
+  // quiz
+  document.querySelectorAll(".q").forEach(function(q){
+    var ans=+q.dataset.answer,btns=q.querySelectorAll("button"),why=q.querySelector(".why");
+    btns.forEach(function(b,i){b.type="button";b.addEventListener("click",function(){
+      btns.forEach(function(x){x.classList.remove("right","wrong")});
+      b.classList.add(i===ans?"right":"wrong");
+      if(i!==ans)btns[ans].classList.add("right");
+      why.hidden=false;
+    })});
+  });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Session on Pines</title>
+<style>
+:root{--paper:#F4F6F3;--panel:#FFFFFF;--ink:#17211C;--muted:#56625B;--line:#D9E0DA;
+--pine:#2A6649;--pine-ink:#1F4D37;--pine-soft:#E2EEE6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E1411;--panel:#141C17;--ink:#E3EBE5;
+--muted:#9BA9A1;--line:#26332B;--pine:#73C79C;--pine-ink:#9ADBB8;--pine-soft:#173327;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E1411;--panel:#141C17;--ink:#E3EBE5;--muted:#9BA9A1;--line:#26332B;
+--pine:#73C79C;--pine-ink:#9ADBB8;--pine-soft:#173327;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3","Segoe UI",-apple-system,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.kick{margin:0;font:600 12px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}
+h1{margin:4px 0 18px;font-size:30px;line-height:1.15;text-wrap:balance}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;background:#000;border-radius:12px;overflow:hidden;cursor:pointer}
+video{display:block;width:100%;height:100%}
+.cap{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);max-width:88%;background:rgba(0,0,0,.76);color:#fff;
+font-size:clamp(13px,1.7vw,21px);line-height:1.35;padding:.3em .7em;border-radius:6px;text-align:center;pointer-events:none}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar button{font:inherit;font-size:15px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}
+.bar button:hover{border-color:var(--pine)}
+.bar button.primary{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+@media (prefers-reduced-motion:no-preference){.bar button.ready{animation:ready 1.6s ease-in-out infinite}}
+@keyframes ready{50%{box-shadow:0 0 0 6px var(--pine-soft)}}
+.bar button[aria-pressed="true"]{background:var(--pine-soft);border-color:var(--pine)}
+.where{flex:1;min-width:180px;color:var(--muted);font-size:15px;text-align:center}
+.where b{color:var(--ink)}
+.segs{display:flex;gap:3px;margin-top:12px}
+.segs button{flex:1;height:10px;padding:0;border:none;border-radius:3px;background:var(--line);cursor:pointer;position:relative;overflow:hidden}
+.segs button.gap{margin-left:6px}
+.segs i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pine)}
+.segs button.done i{width:100%;opacity:.45}
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.chap h2{margin:0 0 8px;font-size:15px}
+.chap ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.chap button{width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:none;color:var(--ink);padding:6px 8px;border-radius:6px;cursor:pointer}
+.chap button:hover{background:var(--pine-soft)}
+.chap button[aria-current="true"]{background:var(--pine-soft);color:var(--pine-ink);font-weight:700}
+.keys{margin:14px 0 0;font-size:13px;color:var(--muted)}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--panel)}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<p class="kick">Pines Field Guide · Module 2 · once your account is active</p>
+<h1>First Session on Pines</h1>
+<div id="dlnote" style="margin:0 0 16px;padding:14px 18px;border:2px solid #C98A2B;border-radius:10px;background:rgba(201,138,43,.14);font-size:15px;line-height:1.45">
+<b>This player can't run inside OneDrive or SharePoint.</b> To use it, download this module's whole folder (the player and all its video files), then open the &ldquo;Open this&rdquo; file from your Downloads in Chrome, Edge, Safari or Firefox. Or simply watch the full video (the .mp4 in the main Pines Training folder), which plays right in OneDrive.</div>
+<script>(function(){var h=location.hostname,n=document.getElementById("dlnote");if(location.protocol==="file:"||!/sharepoint|onedrive|live\.com|office/i.test(h))n.hidden=true;document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("v");if(v)v.addEventListener("error",function(){n.hidden=false})})})();</script>
+<div class="layout">
+  <div>
+    <div class="stage" id="stage">
+      <video id="v" preload="auto" playsinline></video>
+      <div class="cap" id="cap" hidden></div>
+    </div>
+    <div class="segs" id="segs" aria-label="Slides"></div>
+    <div class="bar">
+      <button type="button" id="back" title="Previous slide (←)">◀ Back</button>
+      <button type="button" id="replay" title="Replay this slide (R)">↻ Replay</button>
+      <button type="button" id="pp" title="Play or pause (Space)">▶ Play</button>
+      <span class="where" id="where"></span>
+      <button type="button" id="cc" aria-pressed="true" title="Captions (C)">CC</button>
+      <button type="button" class="primary" id="next" title="Next slide (→)">Next ▶</button>
+    </div>
+    <p class="keys">Press <b>Play</b> to begin. The video stops after each slide; press <b>Next</b> to go on.<br>Keys: <kbd>Space</kbd> play, pause or continue · <kbd>→</kbd> next slide · <kbd>←</kbd> previous · <kbd>R</kbd> replay · <kbd>C</kbd> captions</p>
+  </div>
+  <nav class="chap" aria-label="Sections"><h2>Sections</h2><ol id="chap"></ol></nav>
+</div>
+</div>
+<script>
+(function(){
+var D={"files": ["00-welcome.mp4", "01-log-in-and-look-around.mp4", "02-your-first-jobs.mp4", "03-test-one-sample.mp4", "04-the-batch-job.mp4", "05-all-40-samples-as-an-array.mp4", "06-check-and-tidy-up.mp4", "07-jupyter-in-a-job.mp4", "08-recap.mp4"], "slides": [{"s": 0.0, "e": 18.5, "sec": 0}, {"s": 18.5, "e": 53.74, "sec": 0}, {"s": 53.74, "e": 57.54, "sec": 1}, {"s": 57.54, "e": 87.01, "sec": 1}, {"s": 87.01, "e": 110.01, "sec": 1}, {"s": 110.01, "e": 113.47, "sec": 2}, {"s": 113.47, "e": 143.55, "sec": 2}, {"s": 143.55, "e": 170.67, "sec": 2}, {"s": 170.67, "e": 202.41, "sec": 2}, {"s": 202.41, "e": 207.19, "sec": 3}, {"s": 207.19, "e": 234.13, "sec": 3}, {"s": 234.13, "e": 259.45, "sec": 3}, {"s": 259.45, "e": 263.74, "sec": 4}, {"s": 263.74, "e": 285.57, "sec": 4}, {"s": 285.57, "e": 310.4, "sec": 4}, {"s": 310.4, "e": 315.82, "sec": 5}, {"s": 315.82, "e": 351.99, "sec": 5}, {"s": 351.99, "e": 388.99, "sec": 5}, {"s": 388.99, "e": 392.6, "sec": 6}, {"s": 392.6, "e": 422.83, "sec": 6}, {"s": 422.83, "e": 426.35, "sec": 7}, {"s": 426.35, "e": 457.03, "sec": 7}, {"s": 457.03, "e": 476.85, "sec": 8}, {"s": 476.85, "e": 493.79, "sec": 8}], "sections": ["Welcome", "1. Log in and look around", "2. Your first jobs", "3. Test one sample", "4. The batch job", "5. All 40 samples as an array", "6. Check and tidy up", "7. Jupyter in a job", "Recap"], "cues": [[0.5, 4.439, "Welcome to First session on Pines, the second training module."], [4.439, 8.822, "Your account is active now, so this time you'll work at the keyboard."], [8.822, 11.045, "Open a terminal next to this video."], [11.045, 14.349, "Each slide stops when it ends, so type the commands,"], [14.349, 17.589, "check the result, and press Next when you're ready."], [19.0, 20.486, "There are seven parts."], [20.486, 23.525, "First you'll log in and look around, then run"], [23.525, 26.632, "IT's small example scripts as your first jobs."], [26.632, 30.077, "Then you'll work through the example from Module 1:"], [30.077, 33.521, "sorting and indexing forty BAM files, one test, one"], [33.521, 36.088, "batch job, then all forty as an array."], [36.088, 40.478, "If you don't have BAM files of your own yet, follow along anyway:"], [40.478, 43.923, "the same steps work for almost any per-sample task."], [43.923, 45.949, "The last part sets up Jupyter."], [45.949, 49.596, "Everything here is also written out, ready to copy, on"], [49.596, 52.838, "the First session page of the Pines Field Guide."], [54.24, 54.912, "Part one."], [54.912, 56.631, "Log in and look around."], [58.04, 60.716, "Off-site, connect to the VPN first."], [60.716, 64.232, "Then, in a terminal on your own computer, type"], [64.232, 68.437, "ssh, your username, at, pines, and enter your password."], [68.437, 70.653, "You're now on the login node:"], [70.653, 74.858, "hostname says pines, and pwd shows your home directory."], [74.858, 79.062, "sinfo lists the partitions and the state of every node."], [79.062, 83.496, "If ssh hangs or times out, you're probably not on the VPN;"], [83.496, 86.095, "the Troubleshooting page has more."], [87.51, 89.322, "Next, find your storage."], [89.322, 92.04, "df -h shows how full each volume is."], [92.04, 95.965, "ls lists the lab folders in shares and in data labs;"], [95.965, 98.154, "find your lab's name in each."], [98.154, 103.212, "Then cd into your lab's project space, and look around with ls -lh."], [103.212, 109.101, "Throughout this module, use your own lab's folder name wherever you see mylab."], [110.51, 111.246, "Part two."], [111.246, 112.553, "Your first jobs."], [113.97, 119.121, "IT keeps a few example scripts, with test data, in /opt/SBP/examples."], [119.121, 122.63, "Copy them to your home directory, and go there."], [122.63, 125.393, "Now start your first interactive job:"], [125.393, 128.752, "srun with one CPU, for up to fifteen minutes."], [128.752, 131.813, "When the prompt comes back, run hostname:"], [131.813, 137.039, "it shows a compute node's name, so you're no longer on the login node."], [137.039, 142.639, "Run the FASTQ check, and when it finishes, type exit, to give the CPU back."], [144.05, 145.229, "Now a batch job."], [145.229, 150.312, "Open a new file with nano hello.sh, and type or paste in this script."], [150.312, 155.174, "It asks for one CPU, a gigabyte of memory and five minutes, prints"], [155.174, 159.963, "which node and job it's running as, waits a minute, and finishes."], [159.963, 164.236, "Save it with Ctrl+O and Enter, and leave nano with Ctrl+X."], [164.236, 169.761, "Then submit it with sbatch hello.sh, and note the job ID that Slurm prints."], [171.17, 173.992, "While it runs, squeue --me shows it:"], [173.992, 177.05, "PD while it waits, R once it's running."], [177.05, 180.97, "cat shows its output file, named with your job ID."], [180.97, 185.439, "When it ends, sacct shows COMPLETED, with exit code zero."], [185.439, 187.399, "Then practise cancelling:"], [187.399, 190.849, "submit it again, and scancel the new job ID."], [190.849, 191.554, "One note:"], [191.554, 196.572, "IT's example scripts have no #SBATCH lines, so if you submit one"], [196.572, 201.511, "as a batch job, give the resources on the command line instead."], [202.91, 203.859, "Part three."], [203.859, 204.895, "Our example:"], [204.895, 206.276, "test one sample."], [207.69, 209.873, "Now the example from Module 1."], [209.873, 213.656, "Go to the project folder that holds the bams folder."], [213.656, 217.949, "Start an interactive job with four CPUs, for up to an hour."], [217.949, 223.188, "samtools is installed under /opt/apps but isn't on your path, so add it."], [223.188, 226.826, "Then sort one sample with four threads, wrapped in"], [226.826, 231.191, "/usr/bin/time -v, which writes its measurements to time.log."], [231.191, 233.228, "When it finishes, type exit."], [234.63, 237.557, "grep picks out the two lines that matter:"], [237.557, 240.84, "the elapsed time, and the maximum resident set"], [240.84, 243.981, "size, which is the peak memory in kilobytes."], [243.981, 249.692, "In this example output, it took about six minutes and peaked at about 3.4 GB, so"], [249.692, 254.404, "each sample asks for four CPUs, 8 GB and one hour, as in Module 1."], [254.404, 256.902, "Your own numbers will be different;"], [256.902, 258.544, "size the job from them."], [259.95, 260.75, "Part four."], [260.75, 261.71, "Our example:"], [261.71, 262.83, "the batch job."], [264.24, 267.355, "Open sort.sh in nano and paste in the script;"], [267.355, 270.47, "it's also on the Recipes page, ready to copy."], [270.47, 274.208, "Change the CPUs, memory and time to what you measured."], [274.208, 278.57, "Before submitting, make the sorted folder with mkdir -p sorted:"], [278.57, 281.823, "if a folder the script writes to doesn't exist,"], [281.823, 284.662, "Slurm won't create it, and the job fails."], [286.07, 289.826, "Submit it with sbatch, and Slurm replies with a job ID."], [289.826, 291.26, "squeue --me lists it;"], [291.26, 294.538, "the last column says why it's pending, if it is."], [294.538, 297.475, "tail shows what the job has printed so far."], [297.475, 302.665, "Once it ends, sacct shows whether it completed or failed, and its exit code:"], [302.665, 303.963, "zero means success."], [303.963, 305.465, "Then check the result:"], [305.465, 309.495, "the sorted folder should hold the sorted BAM and its index."], [310.9, 311.669, "Part five."], [311.669, 312.591, "Our example:"], [312.591, 314.898, "all forty samples as an array."], [316.32, 320.79, "Here is the same job, for all forty samples, as one array."], [320.79, 326.955, "The array line asks for forty tasks, and the %10 lets at most ten run at a time."], [326.955, 332.272, "Every task gets the same CPUs, memory and time, sized for one sample."], [332.272, 337.281, "In the output file name, %A becomes the array's job ID and %a the"], [337.281, 342.137, "task number, so each task writes its own log, in a logs folder."], [342.137, 346.683, "The line that sets S picks line number $SLURM_ARRAY_TASK_ID"], [346.683, 351.076, "from samples.txt, so task seven sorts the seventh sample."], [352.49, 354.603, "To run it, first make the list."], [354.603, 356.171, "ls lists the BAM files;"], [356.171, 359.103, "the vertical bar, called a pipe, sends that"], [359.103, 361.966, "list to sed, which strips the .bam ending;"], [361.966, 365.851, "and the greater-than sign saves the names in samples.txt."], [365.851, 370.01, "Count the lines, and check that the number matches the array."], [370.01, 372.737, "Create the folders for logs and results."], [372.737, 374.373, "Then test just task one:"], [374.373, 379.418, "an option given on the command line overrides the same line in the script."], [379.418, 382.008, "When it works, submit the whole array."], [382.008, 385.144, "squeue shows the array as one job, and scancel"], [385.144, 388.075, "can stop a single task, or the whole array."], [389.49, 390.225, "Part six."], [390.225, 391.695, "Check and tidy up."], [393.1, 395.438, "When the array finishes, check it."], [395.438, 398.326, "sacct with dash X shows one line per task:"], [398.326, 401.902, "every one should say COMPLETED, with exit code zero."], [401.902, 403.415, "Count the index files:"], [403.415, 404.927, "there should be forty."], [404.927, 407.816, "du shows how much space each folder takes."], [407.816, 408.71, "Then tidy up:"], [408.71, 413.042, "delete the test files, and the logs once you're done with them."], [413.042, 416.617, "The unsorted BAM files can go too, but only when you"], [416.617, 420.193, "know a copy of the originals is kept somewhere else."], [420.193, 421.912, "Remember, rm has no undo."], [423.33, 424.156, "Part seven."], [424.156, 425.431, "Jupyter in a job."], [426.85, 427.801, "Last, Jupyter."], [427.801, 431.603, "Copy the ready-made Jupyter script from the Recipes page"], [431.603, 434.726, "in the Field Guide, and submit it with sbatch."], [434.726, 440.226, "Once it starts, its log file shows the compute node, the port, and a login token."], [440.226, 443.96, "On your own computer, in a second terminal, open an SSH"], [443.96, 447.83, "tunnel to that node and port, then open localhost in your"], [447.83, 451.632, "browser, with the same port number, and paste the token."], [451.632, 456.113, "When you're done, cancel the job, so its CPUs go back to the pool."], [457.53, 461.901, "You can now log in, find your lab's storage, and check free space."], [461.901, 466.536, "Test your work in an interactive job, and measure its time and memory."], [466.536, 469.45, "Write, submit, watch and cancel a batch job."], [469.45, 472.099, "Run many samples as one throttled array."], [472.099, 475.94, "And check your results, tidy up, and run Jupyter in a job."], [477.35, 480.588, "Open the First session page in the Pines Field Guide,"], [480.588, 483.093, "and check off each step as you finish it."], [483.093, 486.881, "Then, when you need something new, start from the Recipes, and"], [486.881, 490.303, "take the advanced modules when your work calls for them."], [490.303, 492.869, "Thanks for watching, and welcome to Pines."]]}, S=D.slides, F=D.files, O=[], STOP=0.5;  /* stop before the section fade-out; narration ends 0.9 s before a slide does */
+var v=document.getElementById("v"), cap=document.getElementById("cap"), where=document.getElementById("where"),
+    pp=document.getElementById("pp"), nx=document.getElementById("next"), cc=document.getElementById("cc"), segs=document.getElementById("segs"), chap=document.getElementById("chap");
+var i=0, waiting=false, started=false, captions=true;
+try{captions=localStorage.getItem("gs-captions")!=="0"}catch(e){}
+S.forEach(function(s){if(O[s.sec]===undefined)O[s.sec]=s.s});  /* where each section file starts on the overall timeline */
+var cur=0, tok=0, pre=document.createElement("video");pre.preload="auto";pre.muted=true;
+v.src=F[0]+"#t=0.6";  /* show the title frame before Play */
+
+S.forEach(function(s,k){
+  var b=document.createElement("button");b.type="button";b.title="Slide "+(k+1)+": "+D.sections[s.sec];
+  if(k&&S[k-1].sec!==s.sec)b.className="gap";
+  b.appendChild(document.createElement("i"));b.addEventListener("click",function(){go(k)});segs.appendChild(b);
+});
+D.sections.forEach(function(t,n){
+  var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=t;
+  b.addEventListener("click",function(){for(var k=0;k<S.length;k++)if(S[k].sec===n){go(k);break}});
+  li.appendChild(b);chap.appendChild(li);
+});
+
+function render(){
+  var s=S[i];
+  where.innerHTML="Slide <b>"+(i+1)+"</b> of "+S.length+" · "+D.sections[s.sec];
+  segs.querySelectorAll("button").forEach(function(b,k){b.classList.toggle("done",k<i);if(k!==i)b.firstChild.style.width=k<i?"":"0"});
+  chap.querySelectorAll("button").forEach(function(b,n){b.setAttribute("aria-current",n===s.sec?"true":"false")});
+  cc.setAttribute("aria-pressed",captions?"true":"false");
+  pp.textContent=v.paused?"▶ Play":"❚❚ Pause";
+  nx.textContent=waiting&&i===S.length-1?"↻ Watch again":"Next ▶";
+  nx.classList.toggle("ready",waiting);  /* the slide has ended: Next is what to press */
+}
+function play(){
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(err){
+    if(err&&err.name==="AbortError"){  /* interrupted by the jump to a new slide: try again once it lands */
+      v.addEventListener("seeked",function(){v.play().catch(render)},{once:true});
+    }
+    render();
+  });
+}
+function go(k){
+  i=Math.max(0,Math.min(S.length-1,k));waiting=false;started=true;
+  var s=S[i],t=s.s-O[s.sec]+0.02,my=++tok;
+  if(s.sec===cur&&v.readyState>=1){v.currentTime=t;play()}
+  else{cur=s.sec;v.src=F[cur];v.addEventListener("loadedmetadata",function(){if(my!==tok)return;v.currentTime=t;play()},{once:true})}
+  if(F[s.sec+1]&&pre.dataset.f!==F[s.sec+1]){pre.dataset.f=F[s.sec+1];pre.src=F[s.sec+1]}  /* warm up the next section */
+  render();
+}
+function next(){ if(waiting&&i===S.length-1){go(0);return} if(i<S.length-1)go(i+1); }
+function toggle(){
+  if(!started){go(i);return}
+  if(waiting){next();return}
+  if(v.paused)play();else v.pause();
+}
+function tick(){
+  var s=S[i],t=O[cur]+v.currentTime;
+  if(!v.paused&&t>=s.e-STOP){v.pause();waiting=true;render()}
+  if(started){var f=Math.max(0,Math.min(1,(t-s.s)/(s.e-STOP-s.s)));segs.children[i].firstChild.style.width=(f*100)+"%"}
+  var text="";if(captions&&started){for(var k=0;k<D.cues.length;k++){var c=D.cues[k];if(t>=c[0]&&t<c[1]){text=c[2];break}}}
+  if(cap.textContent!==text)cap.textContent=text;cap.hidden=!text;
+  requestAnimationFrame(tick);
+}
+v.addEventListener("play",render);v.addEventListener("pause",render);
+document.getElementById("stage").addEventListener("click",toggle);
+nx.addEventListener("click",next);
+document.getElementById("back").addEventListener("click",function(){go(i-1)});
+document.getElementById("replay").addEventListener("click",function(){go(i)});
+pp.addEventListener("click",toggle);
+cc.addEventListener("click",function(){captions=!captions;try{localStorage.setItem("gs-captions",captions?"1":"0")}catch(e){}render()});
+document.addEventListener("keydown",function(e){
+  if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;
+  if(e.key===" "||e.key==="k"){e.preventDefault();toggle()}
+  else if(e.key==="ArrowRight"||e.key==="n")next();
+  else if(e.key==="ArrowLeft"||e.key==="p")go(i-1);
+  else if(e.key==="r")go(i);
+  else if(e.key==="c")cc.click();
+});
+render();requestAnimationFrame(tick);
+})();
+</script></body></html>
