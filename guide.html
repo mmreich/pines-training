@@ -1815,12 +1815,11 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <tr><td><code>--nodelist=NODES</code></td><td><code>-w</code></td><td>Run only on these nodes</td></tr>
 <tr><td><code>--chdir=DIR</code></td><td><code>-D</code></td><td>Working directory for the job</td></tr>
 <tr><td><code>--export=ALL|NONE|VARS</code></td><td></td><td>Which environment variables the job inherits (default ALL)</td></tr>
-<tr><td><code>--mail-type=END,FAIL</code></td><td></td><td>Email on events, with <code>--mail-user</code></td></tr>
+<tr><td><code>--mail-type=END,FAIL</code></td><td></td><td>Email you when the job ends or fails; add <code>--mail-user=</code> your SBP address. Works on Pines.</td></tr>
 <tr><td><code>--wrap="CMD"</code></td><td></td><td>Submit a command without writing a script</td></tr>
 <tr><td><code>--parsable</code></td><td></td><td>Print only the job ID</td></tr>
 <tr><td><code>--test-only</code></td><td></td><td>Check a submission and estimate its start without submitting</td></tr>
 </table></div>
-<div class="todo"><b>To confirm with IT</b><p>Whether Slurm can send email from Pines (<code>--mail-type</code>).</p></div>
 
 <h2>File name patterns</h2>
 <div class="tbl"><table>
