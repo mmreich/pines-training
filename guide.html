@@ -267,7 +267,7 @@ code,pre{font-variant-ligatures:none}
 
 <h2>Getting an account and help</h2>
 <p>Email <b>support@sbpdiscovery.org</b> to request a Pines account, report a problem or ask a question. The <a href="http://pineswiki.burnham.org/" target="_blank" rel="noopener">Pines wiki</a> and the live Grafana dashboards (links under <a href="#resources">Compute resources</a>) are reachable from the institute network or VPN.</p>
-<div class="note"><b>About this guide</b><p>Every number on these pages was checked on the cluster on 16 November 2026 with <code>sinfo</code>, <code>scontrol</code> and <code>df</code>. Where the guide and the wiki disagree, the guide follows the cluster; the differences are listed under <a href="#resources">Compute resources</a>. Boxes marked “To confirm with IT” are policy questions IT has not yet answered in writing.</p></div>
+<div class="note"><b>About this guide</b><p>Every number on these pages was checked on the cluster on 16 November 2026 (storage figures on 8 December 2026) with <code>sinfo</code>, <code>scontrol</code> and <code>df</code>. Where the guide and the wiki disagree, the guide follows the cluster; the differences are listed under <a href="#resources">Compute resources</a>. Boxes marked “To confirm with IT” are policy questions IT has not yet answered in writing.</p></div>
 <p class="foot">Pines Field Guide · draft 6 · December 2026</p>
 </section>
 
@@ -506,7 +506,7 @@ S01.bam  S02.bam  S03.bam  …  S40.bam</code></pre></div>
 </div>
 
 <h2 class="step-h">4. Ask for what you need, and no more <span class="min">13 min</span></h2>
-<p>Every job tells Slurm what it needs. Whatever you ask for is set aside for you while the job runs, even if your program never uses it, and nobody else can use it in the meantime. More than 100 jobs are often waiting in the queue, so asking for too much makes other people wait, and makes your own job wait longer to start.</p>
+<p>Every job tells Slurm what it needs. Whatever you ask for is set aside for you while the job runs, even if your program never uses it, and nobody else can use it in the meantime. Dozens of jobs are often waiting in the queue, so asking for too much makes other people wait, and makes your own job wait longer to start.</p>
 <figure class="anat" role="group" aria-labelledby="anat-title" style="margin-inline:0">
   <h3 id="anat-title">Anatomy of an sbatch command</h3>
   <p class="anat-sub">An alignment job, read left to right: the command, a name, where it runs, what it needs, where its output goes, and the script to run. Each numbered piece is explained below.</p>
@@ -683,7 +683,7 @@ samtools index sorted/$S.bam</code></pre></div>
 </div>
 
 <h2 class="step-h">6. Look after the data <span class="min">6 min</span></h2>
-<p>Pines storage is shared, nearly full and not a safe place for the only copy of anything. On 16 November 2026 <code>/home</code> was 96% full, <code>/data</code> 98% and <code>/shares</code> 91%. When a volume fills up, everyone's jobs that write to it fail.</p>
+<p>Pines storage is shared, nearly full and not a safe place for the only copy of anything. On 8 December 2026 <code>/home</code> was 97% full, <code>/data</code> was full, with under 1 TB free, and <code>/shares</code> was 91% full. When a volume fills up, everyone's jobs that write to it fail.</p>
 <div class="tbl"><table>
 <tr><th>Path</th><th>Use it for</th><th>Shared with</th></tr>
 <tr><td><code>/home/username</code></td><td>Scripts, configuration, small personal files</td><td>Only you</td></tr>
@@ -1033,9 +1033,9 @@ jupyter lab --no-browser --ip=$(hostname -i) --port=$PORT</code></pre></div>
 <h2>The volumes</h2>
 <div class="tbl"><table>
 <tr><th>Path</th><th>Real location</th><th>Size · used (16 Nov 2026)</th><th>Use it for</th></tr>
-<tr><td><code>/home/username</code></td><td>NFS server fs001 (<code>/net/fs001/pool0/home</code>)</td><td class="num">159 TB · 96%</td><td>Scripts, configs, small personal files, software you install</td></tr>
+<tr><td><code>/home/username</code></td><td>NFS server fs001 (<code>/net/fs001/pool0/home</code>)</td><td class="num">166 TB · 97%</td><td>Scripts, configs, small personal files, software you install</td></tr>
 <tr><td><code>/shares/labname</code></td><td>BeeGFS parallel file system (<code>/mnt/beegfs/shares</code>)</td><td class="num">1.5 PB · 91%</td><td>Lab primary data; the wiki asks labs to keep primary data here</td></tr>
-<tr><td><code>/data/labs/labname</code></td><td>NFS server fs002 (<code>/net/fs002/data</code>)</td><td class="num">230 TB · 98%</td><td>Lab project data, references, pipeline work and output directories</td></tr>
+<tr><td><code>/data/labs/labname</code></td><td>NFS server fs002 (<code>/net/fs002/data</code>)</td><td class="num">230 TB · 100%</td><td>Lab project data, references, pipeline work and output directories</td></tr>
 <tr><td><code>/tmp</code> on a compute node</td><td>The node's local disk</td><td class="num">~860 GB per node, shared by all jobs on it</td><td>Short-lived scratch files during a job; delete them before the job ends</td></tr>
 </table></div>
 <p>There is no cluster-wide <code>/scratch</code>. 34 labs have a folder in <code>/shares</code> and 35 in <code>/data/labs</code>.</p>
@@ -1701,7 +1701,7 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <section class="view" id="v-resources" data-title="Compute resources" hidden>
 <p class="kicker">Reference</p>
 <h1>Compute resources</h1>
-<p class="lede">The hardware, partitions, storage and scheduler settings of Pines, as read from the cluster on 16 November 2026.</p>
+<p class="lede">The hardware, partitions, storage and scheduler settings of Pines, as read from the cluster on 16 November 2026; storage figures from 8 December 2026.</p>
 
 <h2>Nodes</h2>
 <div class="tbl"><table>
@@ -1725,8 +1725,8 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <h2>Storage</h2>
 <div class="tbl"><table>
 <tr><th>Mount</th><th>Server / system</th><th>Capacity</th><th>Used</th><th>Free</th></tr>
-<tr><td><code>/home</code> → <code>/net/fs001/pool0/home</code></td><td>NFS, fs001</td><td class="num">159 TB</td><td class="num">96%</td><td class="num">6.8 TB</td></tr>
-<tr><td><code>/data</code> → <code>/net/fs002/data</code></td><td>NFS, fs002</td><td class="num">230 TB</td><td class="num">98%</td><td class="num">6.6 TB</td></tr>
+<tr><td><code>/home</code> → <code>/net/fs001/pool0/home</code></td><td>NFS, fs001</td><td class="num">166 TB</td><td class="num">97%</td><td class="num">6.0 TB</td></tr>
+<tr><td><code>/data</code> → <code>/net/fs002/data</code></td><td>NFS, fs002</td><td class="num">230 TB</td><td class="num">100%</td><td class="num">790 GB</td></tr>
 <tr><td><code>/shares</code> → <code>/mnt/beegfs/shares</code></td><td>BeeGFS</td><td class="num">1.5 PB</td><td class="num">91%</td><td class="num">147 TB</td></tr>
 </table></div>
 
