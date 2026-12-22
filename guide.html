@@ -249,7 +249,7 @@ code,pre{font-variant-ligatures:none}
   <a href="#connecting"><span class="t">25 min</span><span><b>Connecting and moving data</b>. SSH keys, an SSH config, copying data in and out, keeping sessions alive.</span></a>
   <a href="#storage"><span class="t">25 min</span><span><b>Storage and your files</b>. Which volume to use for what, checking usage, cleaning up.</span></a>
   <a href="#jobs"><span class="t">45 min</span><span><b>Submitting and monitoring jobs</b>. Batch scripts in depth, partitions and priority, arrays, dependencies, reading the queue.</span></a>
-  <a href="#sizing"><span class="t">20 min</span><span><b>Sizing jobs and sharing</b>. What Slurm on Pines does and does not enforce, and how to be a good neighbour.</span></a>
+  <a href="#sizing"><span class="t">20 min</span><span><b>Sizing jobs and sharing</b>. How Slurm on Pines handles CPUs, memory and time, and how to be a good neighbour.</span></a>
   <a href="#tools"><span class="t">30 min</span><span><b>Available tools</b>. Installed software, Python and R, conda, environment modules.</span></a>
   <a href="#containers"><span class="t">30 min</span><span><b>Containers</b>. Running and building Apptainer images, the cache, file paths inside containers.</span></a>
   <a href="#gpu"><span class="t">20 min</span><span><b>GPU computing</b>. Requesting GPUs correctly and staying on the ones you were given.</span></a>
@@ -544,11 +544,11 @@ S01.bam  S02.bam  S03.bam  …  S40.bam</code></pre></div>
       <p>CPU cores set aside for you. Set your program's threads to the same number, for example <code>-@ "$SLURM_CPUS_PER_TASK"</code>.</p>
       <p class="dflt">Left out: 1.</p></div>
     <div class="key g-needs"><div class="kh"><span class="num">5</span><code>--mem</code></div>
-      <p>Memory the job needs, such as <code>8G</code> or <code>60G</code>. <b>Not enforced on Pines</b>, so also ask for about one core per 7.8 GB: 60 GB means at least 8 cores.</p>
+      <p>Memory the job needs, such as <code>8G</code> or <code>60G</code>. Also ask for about one core per 7.8 GB, so the node never runs short: 60 GB means at least 8 cores.</p>
       <p class="dflt">Left out: nothing is recorded. Include it anyway.</p></div>
     <div class="key g-needs"><div class="kh"><span class="num">6</span><code>--time</code><span class="short">-t</span></div>
       <p>The longest the job may run, as <code>hours:minutes:seconds</code> or <code>days-hours:minutes:seconds</code>. A realistic time often starts sooner.</p>
-      <p class="dflt">Left out: no limit.</p></div>
+      <p class="dflt">Left out: none set. Always include it.</p></div>
     <div class="key g-out"><div class="kh"><span class="num">7</span><code>--output</code><span class="short">-o</span></div>
       <p>The file that collects everything the job prints, including errors. <code>%j</code> becomes the job ID, so every run gets its own file.</p>
       <p class="dflt">Left out: <code>slurm-&lt;jobid&gt;.out</code> in the folder you submitted from.</p></div>
@@ -585,7 +585,7 @@ samtools sort -@ "$SLURM_CPUS_PER_TASK" -o sorted.bam input.bam</code></pre></di
 </ol>
 
 <h3>Memory: request cores in proportion</h3>
-<p>Each CPU node has about 7.8 GB of memory per core. Because memory is not enforced, ask for enough cores to cover the memory you need, so that jobs on the same node cannot run it out of memory:</p>
+<p>Each CPU node has about 7.8 GB of memory per core. Ask for enough cores to cover the memory you need, so that jobs on the same node cannot run it out of memory:</p>
 <div class="codewrap"><pre><code>cores to request = max(cores your program uses, memory needed in GB ÷ 7.8)</code></pre></div>
 <p>A single-threaded job that needs 60 GB should ask for 8 cores. If a node runs out of memory, the jobs of everyone on it can fail, not just yours.</p>
 
@@ -758,8 +758,8 @@ samtools index sorted/$S.bam</code></pre></div>
     <button><code>--cpus-per-task=64</code>, so it gets a whole node to itself</button><button><code>--cpus-per-task=16</code>, to be safe</button><button><code>--cpus-per-task=1</code> and <code>--mem=4G</code></button></div>
     <div class="why" hidden>One thread uses one core, and 4 GB fits within one core's share of about 7.8 GB. Anything more sits idle while other people wait.</div></div>
   <div class="q" data-answer="0"><p>A single-threaded job needs 80 GB of memory. How many CPUs should it ask for on Pines?</p><div class="opts">
-    <button>About 11, because Slurm does not enforce memory</button><button>1, because the program uses one thread</button><button>64, because memory jobs need whole nodes</button></div>
-    <div class="why" hidden>80 GB ÷ 7.8 GB per core ≈ 11 cores. Because Slurm does not track memory, asking for cores in proportion stops jobs from over-filling a node.</div></div>
+    <button>About 11: one core per 7.8 GB of memory</button><button>1, because the program uses one thread</button><button>64, because memory jobs need whole nodes</button></div>
+    <div class="why" hidden>80 GB ÷ 7.8 GB per core ≈ 11 cores. Asking for cores in proportion to memory stops jobs from over-filling a node.</div></div>
   <div class="q" data-answer="1"><p>You ask for <code>--cpus-per-task=8</code> and run <code>samtools sort -@ 32</code>. What happens?</p><div class="opts">
     <button>Slurm gives you 32 cores automatically</button><button>Your 32 threads share 8 cores and your job runs slower</button><button>The job is rejected</button></div>
     <div class="why" hidden>Slurm pins your job to the cores you asked for. Use <code>-@ "$SLURM_CPUS_PER_TASK"</code> so the two always match.</div></div>
@@ -1187,21 +1187,21 @@ scontrol update job 1832200 TimeLimit=12:00:00   <span class="c"># you can short
 <section class="view" id="v-sizing" data-title="Sizing jobs and sharing" hidden>
 <p class="kicker">Advanced module</p>
 <h1>Sizing jobs and sharing</h1>
-<p class="lede">Slurm on Pines enforces less than on most clusters. That makes it easy to start jobs and easy to hurt other people's. Here is what is and is not enforced, and how to size jobs well.</p>
+<p class="lede">On a shared cluster, how you size a job affects everyone else's. Here is how Slurm on Pines handles each resource, and how to size jobs well. Limits on memory, run time and other resources will be enforced in the near future, so size jobs well now.</p>
 <div class="meta"><span>20 min</span><span>after: Submitting and monitoring jobs</span></div>
 
-<h2>What Slurm enforces here</h2>
+<h2>How Slurm handles each resource</h2>
 <div class="tbl"><table>
 <tr><th>Resource</th><th>On Pines</th><th>What it means for you</th></tr>
 <tr><td>CPUs</td><td><b>Allocated and pinned</b> (<code>CR_CPU</code>, cgroups)</td><td>You get the cores you ask for; extra threads share those cores and slow you down</td></tr>
-<tr><td>Memory</td><td><b>Not allocated, not limited, not measured</b> (no default, accounting off)</td><td>Slurm will put jobs on a node whatever their memory; a job can use more than it asked for and starve its neighbours</td></tr>
-<tr><td>Time</td><td><b>No limit</b> and no default</td><td>Jobs run until they finish; set <code>--time</code> anyway</td></tr>
+<tr><td>Memory</td><td><b>Not scheduled or measured</b> (accounting off)</td><td>Slurm places jobs by CPUs, not memory, so a job that uses more memory than its cores cover can starve its neighbours. Ask for one core per 7.8 GB</td></tr>
+<tr><td>Time</td><td><b>No default</b></td><td>Always set <code>--time</code>: a realistic time helps a job start sooner and stops a runaway job</td></tr>
 <tr><td>GPUs</td><td><b>Allocated, not isolated</b></td><td>See <a href="#gpu">GPU computing</a>: you must stay on the GPUs you were given</td></tr>
 <tr><td>Jobs per user</td><td>No per-user limit; 10,000 jobs cluster-wide</td><td>Throttle arrays and pipelines yourself</td></tr>
 </table></div>
 
-<h2>Sizing memory without enforcement</h2>
-<p>Each CPU node has 64 cores and about 503 GB of usable memory, roughly <b>7.8 GB per core</b>. Because Slurm does not track memory, the safe habit is to ask for CPUs in proportion to the memory you need:</p>
+<h2>Sizing memory</h2>
+<p>Each CPU node has 64 cores and about 503 GB of usable memory, roughly <b>7.8 GB per core</b>. Slurm places jobs by CPUs, so the safe habit is to ask for CPUs in proportion to the memory you need:</p>
 <div class="codewrap"><pre><code>cores to request = max(cores your program uses, memory needed in GB ÷ 7.8)</code></pre></div>
 <p>A single-threaded job that needs 60 GB should ask for 8 CPUs. That keeps the node from being packed with more memory demand than it has. Still put <code>--mem</code> in your scripts: it documents your intent and will start to matter if IT turns memory tracking on.</p>
 
@@ -1462,7 +1462,7 @@ workDir = '/data/labs/labname/nextflow-work/myproject'</code></pre></div>
   <li><b>Work directory on lab space.</b> Work folders get large quickly. Delete them when the run is finished and checked.</li>
   <li><b>Pull containers before the run.</b> If the pipeline pulls images at run time (<code>apptainer.ociAutoPull = true</code> or <code>docker://</code> URIs), parallel tasks can corrupt the cache. Pull every image once first, one at a time, into <code>cacheDir</code>.</li>
   <li><b>Real paths.</b> Use <code>/net/fs002/data/…</code> rather than <code>/data/…</code> for reference files passed as parameters, so tools inside containers can find them.</li>
-  <li><b>Memory.</b> Nextflow's <code>memory</code> directive becomes <code>--mem</code>, which Pines does not enforce. Size CPUs so memory per task stays under about 7.8 GB per CPU (see <a href="#sizing">Sizing</a>).</li>
+  <li><b>Memory.</b> Nextflow's <code>memory</code> directive becomes <code>--mem</code>. Size CPUs too, so memory per task stays under about 7.8 GB per CPU (see <a href="#sizing">Sizing</a>).</li>
   <li><b>Throttle.</b> <code>queueSize</code> and <code>submitRateLimit</code> keep one pipeline from flooding the queue.</li>
 </ul>
 <div class="note"><b>Checked with IT, December 2026</b><p>These values are fine. Ask IT before raising <code>submitRateLimit</code> or <code>queueSize</code> far above them.</p></div>
@@ -1741,7 +1741,7 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <tr><th>Setting</th><th>Value</th><th>Effect</th></tr>
 <tr><td>Slurm version</td><td><code>21.08.5</code></td><td>Some newer options and variables (for example <code>SBATCH_EXCLUDE</code>) do not exist</td></tr>
 <tr><td>Resource selection</td><td><code>select/cons_res</code>, <code>CR_CPU</code></td><td>CPUs are allocated; memory is not a scheduled resource</td></tr>
-<tr><td>Default / maximum memory</td><td>unlimited / unlimited</td><td><code>--mem</code> is not enforced</td></tr>
+<tr><td>Default / maximum memory</td><td>not set</td><td>Size memory by cores: one core per 7.8 GB</td></tr>
 <tr><td>Job accounting gather</td><td><code>jobacct_gather/none</code></td><td><code>sacct</code> records no memory or CPU-use figures</td></tr>
 <tr><td>Process tracking</td><td><code>proctrack/cgroup</code></td><td>Processes are tracked and cleaned up per job</td></tr>
 <tr><td>Scheduler</td><td><code>sched/backfill</code></td><td>Small jobs with a <code>--time</code> can start in gaps</td></tr>
@@ -1810,7 +1810,7 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <tr><td><code>--cpus-per-task=N</code></td><td><code>-c</code></td><td>Cores for a multithreaded program</td></tr>
 <tr><td><code>--ntasks=N</code></td><td><code>-n</code></td><td>Number of tasks (processes), for MPI</td></tr>
 <tr><td><code>--nodes=N</code></td><td><code>-N</code></td><td>Number of nodes</td></tr>
-<tr><td><code>--mem=SIZE</code></td><td></td><td>Memory per node, e.g. <code>32G</code> (not enforced on Pines)</td></tr>
+<tr><td><code>--mem=SIZE</code></td><td></td><td>Memory per node, e.g. <code>32G</code>; on Pines, also ask for one core per 7.8 GB</td></tr>
 <tr><td><code>--time=T</code></td><td><code>-t</code></td><td>Run time limit: <code>MM</code>, <code>HH:MM:SS</code>, <code>D-HH:MM:SS</code></td></tr>
 <tr><td><code>--gres=gpu:N</code></td><td></td><td>GPUs per node (gpu-normal only)</td></tr>
 <tr><td><code>--output=FILE</code></td><td><code>-o</code></td><td>Standard output file (folder must exist)</td></tr>
@@ -1863,7 +1863,7 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <tr><td><code>CA</code></td><td>CANCELLED</td><td>Cancelled by you or an administrator</td></tr>
 <tr><td><code>TO</code></td><td>TIMEOUT</td><td>Reached its <code>--time</code></td></tr>
 <tr><td><code>NF</code></td><td>NODE_FAIL</td><td>The node failed</td></tr>
-<tr><td><code>OOM</code></td><td>OUT_OF_MEMORY</td><td>Killed for memory; rare on Pines because memory is not enforced</td></tr>
+<tr><td><code>OOM</code></td><td>OUT_OF_MEMORY</td><td>Killed for running out of memory</td></tr>
 </table></div>
 
 <h2>Script templates</h2>
