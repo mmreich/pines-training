@@ -245,7 +245,7 @@ code,pre{font-variant-ligatures:none}
 <div class="path">
   <a href="#command-line"><span class="t">20 min</span><span><b>Command-line basics</b> · for anyone new to the terminal. Moving around, looking at and editing files, and where to learn more.</span></a>
   <a href="#getting-started"><span class="t">60 min</span><span><b>Module 1 · Getting Started</b> · required before access, no account needed. How a shared cluster works, the five rules (keep heavy work off the login node, ask for only what you need, share the queue, look after data, protect your account) and the commands, with one example job explained from start to finish.</span></a>
-  <a href="#first-session"><span class="t">60 min</span><span><b>Module 2 · First session on Pines</b> · required once your account is active. Log in, run your first jobs, then do Module 1's example yourself: test one sample, write the batch job, run all 40 as an array, tidy up, and start Jupyter.</span></a>
+  <a href="#first-session"><span class="t">50 min</span><span><b>Module 2 · First session on Pines</b> · required once your account is active. Log in, run your first jobs, then do Module 1's example yourself: test one sample, write the batch job, run all 40 as an array, and tidy up.</span></a>
   <a href="#connecting"><span class="t">25 min</span><span><b>Connecting and moving data</b>. SSH keys, an SSH config, copying data in and out, keeping sessions alive.</span></a>
   <a href="#storage"><span class="t">25 min</span><span><b>Storage and your files</b>. Which volume to use for what, checking usage, cleaning up.</span></a>
   <a href="#jobs"><span class="t">45 min</span><span><b>Submitting and monitoring jobs</b>. Batch scripts in depth, partitions and priority, arrays, dependencies, reading the queue.</span></a>
@@ -267,7 +267,7 @@ code,pre{font-variant-ligatures:none}
 
 <h2>Getting an account and help</h2>
 <p>Email <b>support@sbpdiscovery.org</b> to request a Pines account, report a problem or ask a question. The <a href="http://pineswiki.burnham.org/" target="_blank" rel="noopener">Pines wiki</a> and the live Grafana dashboards (links under <a href="#resources">Compute resources</a>) are reachable from the institute network or VPN.</p>
-<div class="note"><b>About this guide</b><p>Every number on these pages was checked on the cluster on 16 November 2026 (storage figures on 8 December 2026) with <code>sinfo</code>, <code>scontrol</code> and <code>df</code>. Where the guide and the wiki disagree, the guide follows the cluster; the differences are listed under <a href="#resources">Compute resources</a>. Boxes marked “To confirm with IT” are policy questions IT has not yet answered in writing.</p></div>
+<div class="note"><b>About this guide</b><p>Every number on these pages was checked on the cluster on 16 November 2026 (storage figures on 8 December 2026) with <code>sinfo</code>, <code>scontrol</code> and <code>df</code>. Where the guide and the wiki disagree, the guide follows the cluster; the differences are listed under <a href="#resources">Compute resources</a>. Policy points (login node, allowed data, backups, quotas, partitions, software, VPN) were confirmed with IT in December 2026.</p></div>
 <p class="foot">Pines Field Guide · draft 6 · December 2026</p>
 </section>
 
@@ -499,7 +499,8 @@ S01.bam  S02.bam  S03.bam  …  S40.bam</code></pre></div>
 <div class="ex"><b>Our example, step 1: test one sample, and measure it</b><p>Before sorting all 40 files, you try one, and you do it in an interactive job, never on the login node: even one sample is real work. Three commands do it:</p>
 <ul><li><code>srun</code> starts an interactive job: a shell on a compute node with 4 CPUs, for up to an hour.</li><li><code>/usr/bin/time -v</code>, put in front of the <code>samtools sort</code> command, records how long it took and its peak memory.</li><li><code>exit</code> leaves the job, so the CPUs go back to the pool.</li></ul><p>Those two numbers size the batch job in part 4. You run these steps yourself in <a href="#first-session">Module 2</a>.</p></div>
 <p><b>Notebooks run in a job, too.</b> Jupyter and RStudio servers never run on the login node. The server runs as a job on a compute node, with the CPUs you asked for, and you reach it from the browser on your own computer through an <b>SSH tunnel</b>: a connection that passes through the login node but does no work there. An idle notebook still holds its CPUs, so cancel the job when you finish. Module 2 sets this up step by step, and the script is under <a href="#recipes">Recipes</a>.</p>
-<div class="todo"><b>To confirm with IT</b><p>Whether heavy processes on the login node are stopped automatically or by an administrator, and whether that happens with or without warning.</p></div>
+<p><b>Know what your editor runs.</b> IDEs (code editors) such as VS Code or Visual Studio, connected to Pines over SSH, run their own server, extensions, code checkers and terminals on the login node. Left unmanaged, they can start many heavy processes there, and IT names this as one of the most common problems. Use the IDE to edit files; run analysis in a job, for example by typing <code>srun</code> in the IDE's terminal first; turn off extensions you don't need; and close the remote window when you finish. <code>top -u $USER</code> shows what you are running on the login node.</p>
+<div class="note"><b>What happens if you don't</b><p>Nothing stops heavy processes on the login node automatically. When its load goes above 20, IT gets an alert and contacts whoever is running them. (IT, December 2026)</p></div>
 <div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
   <div class="q" data-answer="1"><p>You have just logged in, and <code>hostname</code> prints <code>pines</code>. You need to compress a 200 GB folder. What do you do?</p><div class="opts"><button>Run it now: it is just one command</button><button>Run it in a Slurm job, interactive or batch</button><button>Run it on the login node late at night, when it is quiet</button></div>
     <div class="why" hidden><code>pines</code> is the login node, and compressing 200 GB is heavy work that can take hours. It goes in a job, whatever the time of day.</div></div>
@@ -639,7 +640,8 @@ samtools index sorted/S01.bam</code></pre></div>
 <tr><td>Interactive testing (<code>srun</code>)</td><td>1–4</td><td>4–16 GB</td><td>1–2 hours</td></tr>
 </table></div>
 <p>These are starting points, not limits. Measure your own jobs and adjust. Whatever the table says, keep at least one core for every 7.8 GB of memory, and never ask for a whole node “just in case”.</p>
-<div class="note"><b>The <code>high</code> partition is the same as <code>normal</code></b><p>Despite its name, <code>high</code> has the same 12 nodes as <code>normal</code>, and Slurm ranks jobs there exactly like jobs in <code>normal</code>, so they start no sooner. It gives no advantage: use <code>normal</code>.</p></div>
+<div class="note"><b>The <code>high</code> partition is the same as <code>normal</code></b><p>Despite its name, <code>high</code> has the same 12 nodes as <code>normal</code>. There is no difference between <code>low</code>, <code>normal</code> and <code>high</code>: all jobs get equal priority, so <code>high</code> starts no sooner. Use <code>normal</code>.</p></div>
+<div class="warn"><b>Limits are coming</b><p>Limits on memory, run time and other resources will be enforced in the near future. You will not always have the cluster to yourself, and jobs may be paused or suspended. Measuring your jobs and asking for what they need now is what will keep them running when the limits arrive.</p></div>
 <div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
   <div class="q" data-answer="1"><p>Your tool has a threads option, and your script leaves out <code>--cpus-per-task</code>. What happens?</p><div class="opts"><button>Slurm gives the job all 64 cores of a node</button><button>The job gets 1 CPU, and all its threads share it</button><button>Slurm rejects the job</button></div>
     <div class="why" hidden>With no request, Slurm sets aside one CPU. Ask for the cores you need, and set the threads option from <code>$SLURM_CPUS_PER_TASK</code> so the two match.</div></div>
@@ -684,6 +686,7 @@ samtools index sorted/$S.bam</code></pre></div>
 
 <h2 class="step-h">6. Look after the data <span class="min">6 min</span></h2>
 <p>Pines storage is shared, nearly full and not a safe place for the only copy of anything. On 8 December 2026 <code>/home</code> was 97% full, <code>/data</code> was full, with under 1 TB free, and <code>/shares</code> was 91% full. When a volume fills up, everyone's jobs that write to it fail.</p>
+<p><b>Know where your data is going, and whether there is room for it.</b> A job that runs out of space or quota may not stop cleanly: it can die partway through a write and leave truncated files that look complete. Check free space before a big run, and know how much your run will write.</p>
 <div class="tbl"><table>
 <tr><th>Path</th><th>Use it for</th><th>Shared with</th></tr>
 <tr><td><code>/home/username</code></td><td>Scripts, configuration, small personal files</td><td>Only you</td></tr>
@@ -694,7 +697,7 @@ samtools index sorted/$S.bam</code></pre></div>
 <h3>Do</h3>
 <ul>
   <li><b>Put lab data in lab space</b>, not your home directory, so your lab can reach it and it stays with the lab when you leave.</li>
-  <li><b>Keep the original copy of raw data somewhere else as well</b>, such as the sequencing core's archive or institute storage your lab already uses. Backups of <code>/home</code> are intended but not guaranteed, and no backup is promised for <code>/shares</code> or <code>/data</code>.</li>
+  <li><b>Keep the original copy of raw data somewhere else as well</b>, such as the sequencing core's archive or institute storage your lab already uses. <code>/home</code> and <code>/data</code> are backed up once a week, so anything newer than the last backup can be lost.</li>
   <li><b>Clean up as you go.</b> Delete intermediate files and pipeline work directories once a run has finished and its results are checked.</li>
   <li><b>Store data compactly.</b> Keep FASTQ files gzipped, prefer BAM or CRAM to SAM, and link to shared reference files instead of copying them.</li>
   <li><b>Check free space before writing anything large</b> with <code>df -h /home /data /shares</code>.</li>
@@ -702,13 +705,12 @@ samtools index sorted/$S.bam</code></pre></div>
 </ul>
 <h3>Don't</h3>
 <ul>
-  <li><b>Don't bring sensitive data onto Pines without approval</b>, such as identifiable patient data or data under a restrictive use agreement.</li>
+  <li><b>Never put protected health information (PHI) on Pines.</b> Pines is not HIPAA-compliant and does not meet the newer dbGaP security requirements. If you need to analyze data like this, contact IT at support@sbpdiscovery.org first. Ask your PI and IT before bringing any other data under a restrictive use agreement.</li>
   <li><b>Don't open your files to everyone.</b> Never use <code>chmod 777</code> or make your home directory world-readable. Share through your lab's directory.</li>
   <li><b>Don't keep duplicate copies</b> of large datasets in several places.</li>
   <li><b>Don't move large datasets with many parallel <code>scp</code> or <code>rsync</code> commands on the login node.</b> Use the transfer tools in <a href="#connecting">Connecting and moving data</a>.</li>
 </ul>
-<p>Each lab's standard allocation is <b>20 TB</b>, counting <code>/home</code> and <code>/shares</code> together. Extra space can be bought.</p>
-<div class="todo"><b>To confirm with IT</b><p>Which kinds of data are allowed on Pines and the acceptable-use policy; what is backed up, how often and for how long; and whether the 20 TB allocation includes <code>/data/labs</code>. Until there is a written answer, ask IT and your PI before copying sensitive data to Pines.</p></div>
+<div class="note"><b>Quotas: manage your own space now, enforced from 2027</b><p>There is no tool yet to check a lab's usage against its allocation, so users and labs manage their own space. Starting in 2027, IT will put a formal quota system in place, with separate quotas for <code>/home</code> and <code>/data</code>, and a disk-usage file in each lab's top folder. Quotas will be enforced, so a job that would go over may fail. (IT, December 2026)</p></div>
 <div class="quiz"><p class="kicker" style="margin:0">Quick check</p>
   <div class="q" data-answer="1"><p>Where do your lab's project data and pipeline outputs belong?</p><div class="opts"><button>In your home directory</button><button>In your lab's space, such as <code>/data/labs/labname</code></button><button>On your laptop, copied back and forth</button></div>
     <div class="why" hidden>Lab space is shared with your lab and stays with it when you leave. Home is for scripts and small personal files.</div></div>
@@ -742,7 +744,7 @@ samtools index sorted/$S.bam</code></pre></div>
 <tr><td>Set your program's threads from <code>$SLURM_CPUS_PER_TASK</code></td><td>Pick the <code>high</code> partition hoping for priority: it is the same as <code>normal</code></td></tr>
 <tr><td>Include <code>--gres=gpu:N</code> on every GPU job</td><td>Use a GPU node for CPU-only work</td></tr>
 <tr><td>Throttle arrays and cancel jobs you don't need</td><td>Leave idle interactive sessions or Jupyter servers running</td></tr>
-<tr><td>Keep lab data in lab space and a copy of raw data elsewhere</td><td>Store sensitive data without approval, or open files to everyone</td></tr>
+<tr><td>Keep lab data in lab space and a copy of raw data elsewhere</td><td>Put PHI on Pines, or open files to everyone</td></tr>
 <tr><td>Delete intermediate files when a run is done</td><td>Share your account or password</td></tr>
 </table></div>
 
@@ -777,12 +779,14 @@ samtools index sorted/$S.bam</code></pre></div>
     <button>Delete the work directory</button><button>Keep it in case you need it some day</button><button>Copy it to your home directory to keep it safe</button></div>
     <div class="why" hidden>Storage is over 90% full on every volume. Once results are checked, intermediate files are clutter that can fill a volume and stop everyone's jobs.</div></div>
   <div class="q" data-answer="1"><p>A collaborator sends you sequencing data from identifiable patients. What do you do first?</p><div class="opts">
-    <button>Copy it to <code>/shares</code> so the lab can use it</button><button>Ask your PI and IT whether it may be stored on Pines</button><button>Put it in your home directory, where only you can see it</button></div>
-    <div class="why" hidden>Sensitive data needs approval before it goes onto the cluster, wherever on the cluster you put it.</div></div>
+    <button>Copy it to <code>/shares</code> so the lab can use it</button><button>Keep it off Pines, and contact IT about where it can be analyzed</button><button>Put it in your home directory, where only you can see it</button></div>
+    <div class="why" hidden>Identifiable patient data (PHI) is not allowed anywhere on Pines, which is not HIPAA-compliant. IT can tell you where it can be analyzed.</div></div>
   <div class="q" data-answer="2"><p>A new lab member's account has not been set up yet and they have a deadline. What do you do?</p><div class="opts">
     <button>Give them your password until their account is ready</button><button>Run their jobs under your account</button><button>Help them request their own account from support@sbpdiscovery.org</button></div>
     <div class="why" hidden>One person, one account. Sharing a login makes you responsible for everything done with it.</div></div>
 </div>
+
+<div class="note"><b>What IT most wants you to know</b><p>Asked what matters most, the IT lead named three things: don't run heavy jobs on the login node; know what your IDE is running, on the login node or on the cluster; and know where your data is going and whether there is space for it, because jobs may not die gracefully when they run out. And pay attention to resource use: limits are coming.</p></div>
 
 <h2>Your commitments</h2>
 <p>Check each one to finish basic training. Your checks are saved in this browser only.</p>
@@ -790,7 +794,7 @@ samtools index sorted/$S.bam</code></pre></div>
   <li><label><input type="checkbox" id="ak1"> I will run analysis in Slurm jobs, not on the login node.</label></li>
   <li><label><input type="checkbox" id="ak2"> I will ask for the CPUs, memory, GPUs and time my work needs, and set my program's threads to match.</label></li>
   <li><label><input type="checkbox" id="ak3"> I will throttle large batches, cancel jobs I don't need and not leave idle sessions running.</label></li>
-  <li><label><input type="checkbox" id="ak4"> I will keep lab data in lab space, clean up after my runs, and ask before storing sensitive data.</label></li>
+  <li><label><input type="checkbox" id="ak4"> I will keep lab data in lab space, check there is room before big runs, clean up after my runs, and never put PHI on Pines.</label></li>
   <li><label><input type="checkbox" id="ak5"> I will not share my account, and I will report anything suspicious.</label></li>
 </ul>
 <p class="progress" id="basics-progress">0 of 5 done</p>
@@ -802,21 +806,26 @@ samtools index sorted/$S.bam</code></pre></div>
 <p class="kicker">Module 2 · once your account is active</p>
 <h1>First session on Pines</h1>
 <p class="lede">Module 1, put into practice at the keyboard: log in, run your first jobs, then work through the example yourself, from one test sample to all 40 as an array.</p>
-<div class="meta"><span>7 parts</span><span>60 min</span><span>needs: a Pines account, VPN or institute network</span><span>after: Module 1, Getting Started</span></div>
+<div class="meta"><span>6 parts</span><span>50 min</span><span>needs: a Pines account; the VPN if you are offsite</span><span>after: Module 1, Getting Started</span></div>
 
 <div class="note"><b>How this module works</b><p>Watch the video with a terminal open beside it, or work down this page. Each video slide stops when it ends: type the commands, check the result, then press Next. Check the boxes at the bottom as you go.</p><p>Parts 3 to 6 run the example from Module 1: sorting and indexing 40 BAM files. If you don't have BAM files of your own yet, read those parts and try them later; the same steps work for almost any per-sample task. Use your own lab's folder name wherever you see <code>mylab</code>.</p></div>
 
 <h2 class="step-h">1. Log in and look around <span class="min">5 min</span></h2>
-<p>Connect to the VPN if you are off-site. Open a terminal (Terminal on macOS, a Linux shell, or PowerShell on Windows) and log in with your Pines username:</p>
+<p>If you're offsite, connect to the VPN first, with the GlobalProtect app (VPN access is off by default: request it with a help-desk ticket at support@sbpdiscovery.org). At SBP, you don't need the VPN. Open a terminal (Terminal on macOS, a Linux shell, or PowerShell on Windows) and log in with your Pines username:</p>
 <div class="codewrap"><pre><code><span class="p">$ </span>ssh username@pines
 <span class="p">$ </span>hostname        <span class="c"># pines.burnham.org: the login node, light work only</span>
 <span class="p">$ </span>pwd             <span class="c"># your home directory, /home/username</span>
 <span class="p">$ </span>sinfo           <span class="c"># the partitions and the state of every node</span></code></pre></div>
-<p>If <code>ssh</code> hangs or times out, you are probably not on the VPN. See <a href="#troubleshooting">Troubleshooting</a>. Then find your storage:</p>
+<p>If <code>ssh</code> hangs or times out, you are probably not on the VPN. See <a href="#troubleshooting">Troubleshooting</a>. To log in without typing your password, set up an SSH key: <a href="#connecting">Connecting and moving data</a> shows how. Then find your storage:</p>
 <div class="codewrap"><pre><code><span class="p">$ </span>df -h /home /data /shares          <span class="c"># how full each volume is</span>
 <span class="p">$ </span>ls /shares /data/labs              <span class="c"># find your lab's directories</span>
 <span class="p">$ </span>cd /data/labs/mylab                <span class="c"># your lab's project space</span>
 <span class="p">$ </span>ls -lh</code></pre></div>
+<table><tr><th>Location</th><th>What it is</th></tr>
+<tr><td><code>/home/username</code></td><td>Your home directory: scripts, settings and small files. Only you use it.</td></tr>
+<tr><td><code>/shares/mylab</code></td><td>Your lab's primary data, such as original sequencing files.</td></tr>
+<tr><td><code>/data/labs/mylab</code></td><td>Your lab's project space: files you are working on, results and pipeline work folders.</td></tr></table>
+<p>Use your own lab's folder name in place of <code>mylab</code>.</p>
 
 <h2 class="step-h">2. Your first jobs <span class="min">10 min</span></h2>
 <h3>Run an example in an interactive job</h3>
@@ -828,7 +837,7 @@ samtools index sorted/$S.bam</code></pre></div>
 <span class="p">$ </span>./validate_fastq.sh     <span class="c"># checks a small test FASTQ file</span>
 <span class="p">$ </span>exit                    <span class="c"># back to the login node; the CPU is free again</span></code></pre></div>
 <h3>Write and submit a batch job</h3>
-<p>Create <code>hello.sh</code> with <code>nano hello.sh</code> and type or paste this in:</p>
+<p>Create <code>hello.sh</code> with <code>vim hello.sh</code>. vim starts in command mode: press <b>i</b> to insert, then type or paste this in:</p>
 <div class="codewrap"><pre><code>#!/bin/bash
 #SBATCH --job-name=hello
 #SBATCH --partition=normal
@@ -840,7 +849,7 @@ samtools index sorted/$S.bam</code></pre></div>
 echo "Running on $(hostname) as job $SLURM_JOB_ID"
 sleep 60
 echo "Done"</code></pre></div>
-<p>Save with Ctrl+O, Enter, then leave with Ctrl+X, and submit it:</p>
+<p>To save and quit, press <b>Esc</b>, type <code>:wq</code> and press Enter. Then submit it:</p>
 <div class="codewrap"><pre><code><span class="p">$ </span>sbatch hello.sh
 Submitted batch job 1832200</code></pre></div>
 <p>The number is the <b>job ID</b>. <code>%j</code> in the output file name becomes the job ID, so the output goes to <code>hello-1832200.out</code>.</p>
@@ -853,8 +862,10 @@ Submitted batch job 1832200</code></pre></div>
 <div class="note"><b>About the example scripts</b><p>The scripts in <code>/opt/SBP/examples</code> have no <code>#SBATCH</code> resource lines, so if you <code>sbatch</code> them as they are, Slurm uses its defaults and writes output to <code>slurm-&lt;jobid&gt;.out</code>. Give the resources on the command line instead: <code>sbatch --cpus-per-task=1 --time=00:15:00 validate_fastq.sh</code>. <code>gpu_example.sh</code> also needs <code>--partition=gpu-normal --gres=gpu:1</code>.</p></div>
 
 <h2 class="step-h">3. Our example: test one sample <span class="min">10 min</span></h2>
-<p>Go to the project folder that holds the <code>bams/</code> folder, start an interactive job with 4 CPUs for up to an hour, put <code>samtools</code> on your path (it is installed under <code>/opt/apps</code> but not on the path by default), and sort one sample, wrapped in <code>/usr/bin/time -v</code>:</p>
-<div class="codewrap"><pre><code><span class="p">$ </span>cd /data/labs/mylab/project
+<p>Make a project folder in your lab's space and copy in the 40 practice BAM files (200 MB). Then start an interactive job with 4 CPUs for up to an hour, put <code>samtools</code> on your path (it is installed under <code>/opt/apps</code> but not on the path by default), and sort one sample, wrapped in <code>/usr/bin/time -v</code>:</p>
+<div class="codewrap"><pre><code><span class="p">$ </span>mkdir -p /data/labs/mylab/project
+<span class="p">$ </span>cd /data/labs/mylab/project
+<span class="p">$ </span>cp -r /home/mreich/pines-training-data/bams .   <span class="c"># 40 practice BAMs</span>
 <span class="p">$ </span>srun --cpus-per-task=4 --time=01:00:00 --pty bash
 <span class="p">$ </span>export PATH=/opt/apps/samtools-1.20/bin:$PATH
 <span class="p">$ </span>/usr/bin/time -v samtools sort -@ 4 -o test.bam bams/S01.bam 2&gt; time.log
@@ -866,7 +877,7 @@ Submitted batch job 1832200</code></pre></div>
 <p>Six minutes and 3.4 GB means each sample asks for 4 CPUs, 8 GB and one hour, as in Module 1. Size the job from your own numbers.</p>
 
 <h2 class="step-h">4. Our example: the batch job <span class="min">10 min</span></h2>
-<p>Create <code>sort.sh</code> with <code>nano sort.sh</code>, paste this in, and change the CPUs, memory and time to what you measured:</p>
+<p>Create <code>sort.sh</code> with <code>vim sort.sh</code> (press <b>i</b>, paste this in, then <b>Esc</b> and <code>:wq</code>), and change the CPUs, memory and time to what you measured:</p>
 <div class="codewrap"><pre><code>#!/bin/bash
 #SBATCH --job-name=sort-S01
 #SBATCH --partition=normal
@@ -889,7 +900,7 @@ Submitted batch job 1832200
 <span class="p">$ </span>ls -lh sorted              <span class="c"># S01.bam and S01.bam.bai</span></code></pre></div>
 
 <h2 class="step-h">5. Our example: all 40 samples as an array <span class="min">10 min</span></h2>
-<p>Save this as <code>sort-array.sh</code>:</p>
+<p>Save this as <code>sort-array.sh</code>, with <code>vim sort-array.sh</code>:</p>
 <div class="codewrap"><pre><code>#!/bin/bash
 #SBATCH --job-name=sort
 #SBATCH --array=1-40%10               <span class="c"># 40 tasks, at most 10 running at once</span>
@@ -919,13 +930,7 @@ Submitted batch job 1832300
 <span class="p">$ </span>du -sh bams sorted logs             <span class="c"># what each folder takes up</span>
 <span class="p">$ </span>rm test.bam time.log                <span class="c"># the test files</span>
 <span class="p">$ </span>rm -r logs                          <span class="c"># the logs, once you are done with them</span></code></pre></div>
-<div class="warn"><b>Before you delete the originals</b><p>Delete the unsorted BAM files only when you know a copy of the originals is kept somewhere else. <code>rm</code> has no trash and no undo.</p></div>
-
-<h2 class="step-h">7. Jupyter in a job <span class="min">10 min</span></h2>
-<p>Copy the Jupyter script from <a href="#recipes">Recipes</a> and submit it with <code>sbatch jupyter.sh</code>. When it starts, its log shows the node, port and token:</p>
-<div class="codewrap"><pre><code><span class="p">$ </span>cat jupyter-&lt;jobid&gt;.log               <span class="c"># on Pines: node, port and token</span>
-<span class="p">$ </span>ssh -N -L 9123:n003:9123 username@pines  <span class="c"># on your computer, in a second terminal</span></code></pre></div>
-<p>Open <code>localhost:9123</code> in your browser and paste the token. When you are done, <code>scancel</code> the job so its CPUs go back to the pool.</p>
+<div class="warn"><b>Before you delete the originals</b><p>Delete the unsorted BAM files only when you know a copy of the originals is kept somewhere else. <code>rm</code> has no trash and no undo. The practice files are only copies: delete them all with <code>rm -r bams sorted</code>.</p></div>
 
 <h2>Check your work</h2>
 <p>Check each item when you have done it on Pines. Your checks are saved in this browser only.</p>
@@ -940,7 +945,7 @@ Submitted batch job 1832300
   <li><label><input type="checkbox" id="bc8"> I checked my results and deleted the files I no longer needed.</label></li>
 </ul>
 <p class="progress" id="first-progress">0 of 8 done</p>
-<p>You are ready to use Pines. Start new work from <a href="#recipes">Recipes</a>, and take an advanced module when your work calls for it, starting with <a href="#jobs">Submitting and monitoring jobs</a> and <a href="#sizing">Sizing jobs and sharing</a>.</p>
+<p>You are ready to use Pines. Start new work from <a href="#recipes">Recipes</a>, and take an advanced module when your work calls for it, starting with <a href="#jobs">Submitting and monitoring jobs</a> and <a href="#sizing">Sizing jobs and sharing</a>. To set up an SSH key, or run Jupyter in a job, see <a href="#connecting">Connecting and moving data</a>.</p>
 </section>
 
 <!-- ============================ CONNECTING ============================ -->
@@ -951,7 +956,7 @@ Submitted batch job 1832300
 <div class="meta"><span>25 min</span><span>after: Getting Started</span></div>
 
 <h2>Network requirements</h2>
-<p>Pines is reachable only from an institute device on the institute network or VPN. The name <code>pines</code> resolves on that network; the full name is <code>pines.burnham.org</code>.</p>
+<p>Pines is reachable only from an institute device on the institute network or VPN. At SBP you don't need the VPN; if you're offsite, connect with the GlobalProtect app first (VPN access is off by default and granted as needed: request it with a help-desk ticket at support@sbpdiscovery.org). The name <code>pines</code> resolves on that network; the full name is <code>pines.burnham.org</code>.</p>
 
 <h2>Log in with an SSH key</h2>
 <p>A key saves typing your password and is needed by tools that connect for you, such as VS Code Remote and <code>rsync</code> in scripts. On your own computer (macOS, Linux or Windows PowerShell):</p>
@@ -1042,8 +1047,9 @@ jupyter lab --no-browser --ip=$(hostname -i) --port=$PORT</code></pre></div>
 <div class="warn"><b>Symlinks matter inside containers</b><p><code>/home</code> and <code>/data</code> are symbolic links to <code>/net/fs001/…</code> and <code>/net/fs002/…</code>. Some containerised tools only see the real path. If a tool in a container says it cannot find a file under <code>/data</code>, give it the <code>/net/fs002/data/…</code> path instead. See <a href="#containers">Containers</a>.</p></div>
 
 <h2>Allocation and backups</h2>
-<p>The wiki gives each lab a standard 20 TB in total across <code>/home</code> and <code>/shares</code>, with more available to buy. It says home directories under 1 TB are meant to be backed up, but backups are not guaranteed.</p>
-<div class="todo"><b>To confirm with IT</b><p>Whether the 20 TB allocation also covers <code>/data/labs</code>; whether anything is backed up now that <code>/home</code> moved to the fs001 NFS server; how to check your lab's usage against its allocation. Until then, treat nothing on Pines as backed up: keep a copy of irreplaceable data elsewhere.</p></div>
+<p><b>Backups.</b> <code>/home</code> and <code>/data</code> are backed up once a week. Snapshots, for finer-grained recovery, are planned. Anything written since the last weekly backup can be lost, so keep a copy of irreplaceable data elsewhere.</p>
+<p><b>Allocation and quotas.</b> The wiki gives each lab a standard 20 TB, with more available to buy. Today there is no tool to check a lab's usage against it, and quotas are informational: users and labs manage their own space. Starting in 2027, IT will enforce a formal quota system, with separate <code>/home</code> and <code>/data</code> quotas and a disk-usage file in each lab's top folder.</p>
+<p><b>Allowed data.</b> No protected health information (PHI): Pines is not HIPAA-compliant and does not meet the newer dbGaP security requirements. Contact IT at support@sbpdiscovery.org if you need to analyze such data.</p>
 
 <h2>Check usage</h2>
 <div class="codewrap"><pre><code>df -h /home /data /shares                 <span class="c"># how full each volume is</span>
@@ -1108,7 +1114,7 @@ samtools sort -@ "$SLURM_CPUS_PER_TASK" -o S01.sorted.bam S01.bam</code></pre></
 </table></div>
 <p><b>Why <code>low</code> and <code>high</code> make no difference.</b> Each partition is configured with a QOS (quality of service) whose priority looks like it should matter: 10 for <code>low</code>, 50 for <code>normal</code>, 100 for <code>high</code>. But Slurm 21.08 ranks a job by the QOS the <em>job</em> carries, not the partition's, and every account on Pines may only use QOS <code>normal</code>. So every job gets the same QOS score, about 50,000 of its priority. A test in November 2026 confirmed it: identical jobs submitted to <code>low</code>, <code>normal</code> and <code>high</code> all received the same priority.</p>
 <p><b>What does decide your place in the queue.</b> Fair share comes first: users who have run less recently go ahead of heavy users, and the effect fades with a 7-day half-life. After that, the time a job has waited counts a little. Most of the time, though, a job waits because no single node has room for it, not because of priority. See your own standing with <code>sprio -u $USER</code> (pending jobs) and <code>sshare -U</code> (your fair-share factor).</p>
-<div class="todo"><b>To confirm with IT</b><p>What <code>low</code> and <code>high</code> are meant for, and who may use <code>high</code>. Making them work would need a change to the Slurm setup. Until then, use <code>normal</code>, and throttle big batches with an array limit instead.</p></div>
+<div class="note"><b>From IT, December 2026</b><p>There is currently no distinction between <code>low</code>, <code>normal</code> and <code>high</code>: all jobs get equal priority. IT plans to bring in a consultant to set a policy. Until then, use <code>normal</code>, and throttle big batches with an array limit.</p></div>
 
 <h2>Interactive work</h2>
 <div class="codewrap"><pre><code>srun -c 4 --pty bash                         <span class="c"># a shell on a compute node with 4 CPUs</span>
@@ -1284,7 +1290,7 @@ module load mkl/latest</code></pre></div>
   <li>Build from source into <code>~/.local</code> (<code>./configure --prefix=$HOME/.local</code>).</li>
   <li>Ask IT to install it for everyone if many people will use it.</li>
 </ol>
-<div class="todo"><b>To confirm with IT</b><p>How to request a shared install, and whether there is a maintained list of installed software and versions.</p></div>
+<div class="note"><b>From IT, December 2026</b><p>Installing software in your own or your lab's folders is fine. If you need packages that depend on many system libraries (Seurat is one example), contact IT at support@sbpdiscovery.org. Shared applications live in <code>/opt/apps</code>.</p></div>
 
 <h2>Check your work</h2>
 <ul class="check" data-store="tools">
@@ -1459,7 +1465,7 @@ workDir = '/data/labs/labname/nextflow-work/myproject'</code></pre></div>
   <li><b>Memory.</b> Nextflow's <code>memory</code> directive becomes <code>--mem</code>, which Pines does not enforce. Size CPUs so memory per task stays under about 7.8 GB per CPU (see <a href="#sizing">Sizing</a>).</li>
   <li><b>Throttle.</b> <code>queueSize</code> and <code>submitRateLimit</code> keep one pipeline from flooding the queue.</li>
 </ul>
-<div class="todo"><b>To confirm with IT</b><p>The submission rate and number of queued jobs IT is comfortable with. Ask before raising <code>submitRateLimit</code> or <code>queueSize</code> far above these values.</p></div>
+<div class="note"><b>Checked with IT, December 2026</b><p>These values are fine. Ask IT before raising <code>submitRateLimit</code> or <code>queueSize</code> far above them.</p></div>
 
 <h2>Resuming and recovering</h2>
 <p>Add <code>-resume</code> to reuse finished tasks after a failure. If a node misbehaves, keep Nextflow off it with <code>process.clusterOptions = '--exclude=n007'</code>. Slurm 21.08 has no environment variable for excluding nodes from every job, so it has to go in the config or the command.</p>
@@ -1484,7 +1490,7 @@ workDir = '/data/labs/labname/nextflow-work/myproject'</code></pre></div>
 <h2>Connecting</h2>
 <div class="tbl"><table>
 <tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
-<tr><td><code>ssh: connect to host pines … Operation timed out</code> or <code>Could not resolve hostname pines</code></td><td>Not on the institute network or VPN</td><td>Connect the VPN and try again; use <code>pines.burnham.org</code> if the short name does not resolve</td></tr>
+<tr><td><code>ssh: connect to host pines … Operation timed out</code> or <code>Could not resolve hostname pines</code></td><td>Not on the institute network or VPN</td><td>Connect the VPN and try again (no VPN access? request it with a help-desk ticket); use <code>pines.burnham.org</code> if the short name does not resolve</td></tr>
 <tr><td><code>Permission denied (publickey,password)</code></td><td>Wrong username or password, or the account is not set up</td><td>Check the username; email support@sbpdiscovery.org to reset</td></tr>
 <tr><td>Key login still asks for a password</td><td>Key not in <code>~/.ssh/authorized_keys</code>, or permissions too open</td><td>On Pines: <code>chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys</code></td></tr>
 <tr><td>Interactive job ends when the laptop sleeps</td><td><code>srun</code> sessions end with the connection</td><td>Use <code>sbatch</code> for long work, or run <code>srun</code> inside <code>tmux</code></td></tr>
@@ -1754,7 +1760,7 @@ grep -E "Maximum resident|Elapsed" time.log     <span class="c"># peak memory in
 <tr><td><a href="http://pines:53000/d/S-N8BlHVz/node-comparison" target="_blank" rel="noopener">Node Comparison</a></td><td>Several nodes side by side: CPU, memory, load, disk and network</td><td>Spot a node that is overloaded or behaving differently</td></tr>
 <tr><td><a href="http://pines:53000/d/rYdddlPWk/headnode" target="_blank" rel="noopener">HeadNode</a></td><td>The login node: CPU, load and memory</td><td>Check whether the login node is overloaded</td></tr>
 </table></div>
-<p>On a first visit from a new browser, the Grafana home page may list no dashboards. Use the links above, or open the menu, then <b>Dashboards</b>, then <b>General</b>. A fifth dashboard there, Slurm Cgroups, is meant to show each job's CPU and memory use but collected no data in November 2026.</p>
+<p>On a first visit from a new browser, the Grafana home page may list no dashboards. Use the links above, or open the menu, then <b>Dashboards</b>, then <b>General</b>. A fifth dashboard there, Slurm Cgroups, is meant to show each job's CPU and memory use but collected no data in November 2026. IT plans to address job memory reporting later.</p>
 
 <h2>Operating system and platform</h2>
 <p>Ubuntu 22.04.3 LTS on the login and compute nodes · Apptainer 1.2.5 (also as <code>singularity</code>) · no Docker · environment modules (openmpi, AMD AOCC, Intel oneAPI) · NVIDIA driver 535.104.05 on GPU nodes · Grafana dashboards at <code>http://pines:53000</code> (see above).</p>
@@ -1948,7 +1954,7 @@ sbatch --dependency=afterok:$call report.sh</code></pre></div>
 <p class="kicker">Reference</p>
 <h1>Software catalog</h1>
 <p class="lede">What is installed in <code>/opt/apps</code> on 16 November 2026, grouped by use. Paths are the folder or command to run.</p>
-<div class="todo"><b>To confirm with IT</b><p>Who maintains each install and whether versions are updated. Treat this list as a snapshot; <code>ls /opt/apps</code> is the live answer.</p></div>
+<div class="note"><b>A snapshot</b><p>Treat this list as a snapshot; <code>ls /opt/apps</code> is the live answer. For a package that needs system libraries, contact IT at support@sbpdiscovery.org.</p></div>
 
 <h2>Languages and runtimes</h2>
 <div class="tbl"><table>

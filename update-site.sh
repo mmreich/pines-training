@@ -12,9 +12,9 @@ SRC=~/projects/pines-guide; DST="$(cd "$(dirname "$0")" && pwd)"
 > "$DST/guide.html"
 if grep -q 'password <code>public' "$DST/guide.html"; then echo "dashboard login still in guide.html" >&2; exit 1; fi
 # Players: the player page plus only the clips listed in its data.
-# Which build each module comes from (Module 1: the Kokoro Sky voice build).
+# Which build each module comes from (both: the Kokoro Sky voice builds).
 for m in 1 2; do
-  case $m in 1) out="$SRC/video/out-m1-sky2";; *) out="$SRC/video/out-m$m";; esac
+  case $m in 1) out="$SRC/video/out-m1-sky-fb";; *) out="$SRC/video/out-m2-sky-it";; esac
   d="$DST/module-$m"; mkdir -p "$d"
   files=$(python3 -c "import re,json,sys;s=open(sys.argv[1]).read();print('\n'.join(json.loads(re.search(r'\"files\": *(\[[^]]*\])',s).group(1))))" "$out/player.html")
   cp "$out/player.html" "$d/index.html"
